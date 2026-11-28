@@ -1,0 +1,63 @@
+# Masques locaux — Dramatic-Wildlife-M
+# Schéma structuré des réglages locaux (non portés par le XMP global).
+# Convention : un preset dont le nom porte le suffixe « -M » requiert ces masques.
+
+preset: Dramatic-Wildlife-M
+source: "Mark Dumbleton — Copy This Editing Style for Dramatic Wildlife Photos"
+requires_masks: true
+
+masks:
+  - id: bg-darken
+    type: radial
+    inverted: true
+    placement: "radial centré sur le sujet, inversé (assombrit le fond)"
+    settings:
+      exposure: -0.45
+      highlights: -15
+    note: "soustraire un dégradé linéaire en bas pour ne pas assombrir le bas"
+
+  - id: bottom-vignette
+    type: linear
+    inverted: false
+    placement: "dégradé linéaire depuis le bas de l'image vers le haut"
+    settings:
+      exposure: -0.30
+    note: "ferme la vignette en bas"
+
+  - id: face-brighten
+    type: subject
+    intersect: radial
+    placement: "sélection sujet ∩ radial centré nez–yeux"
+    settings:
+      exposure: +0.30
+      shadows: +5
+    note: "subtil — l'erreur classique est de le rendre visible"
+
+  - id: eyes
+    type: brush
+    placement: "2 yeux, symétrique, un seul passage chacun"
+    settings:
+      exposure: +0.20
+      whites: +15
+    note: "le blanc de l'œil accroche plus que l'exposition"
+
+  - id: subject-warm
+    type: subject
+    placement: "sélection du sujet"
+    settings:
+      temperature: +15
+      clarity: +15
+      texture: +8
+    note: "c'est ICI que la clarté doit vivre, pas dans le panneau global"
+
+  - id: background-cool
+    type: background
+    placement: "sujet dupliqué puis inversé (frontière identique, pas de liseré)"
+    settings:
+      temperature: -15
+      saturation: -20
+      clarity: -15
+    note: "sujet chaud / fond froid = le cœur du rendu dramatique"
+
+# Dénuitage (hors preset et hors masques) : adapter selon ISO.
+# ≤800 → 0-10 · 1600 → 20-25 · 3200 → 30-40 · 6400 → 45-55 · 12800+ → 60-70

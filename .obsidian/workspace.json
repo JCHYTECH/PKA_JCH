@@ -53,6 +53,96 @@
             }
           }
         ]
+      },
+      {
+        "id": "7e4e07517d00fb6f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "eeb511246846f2f1",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "terminal:terminal",
+              "state": {
+                "terminal:terminal": {
+                  "cwd": "/Users/jchavauxm5/PKA_JCH",
+                  "focus": false,
+                  "profile": {
+                    "args": [
+                      "--login"
+                    ],
+                    "environment": [],
+                    "executable": "/bin/zsh",
+                    "followTheme": false,
+                    "name": "",
+                    "platforms": {
+                      "darwin": true
+                    },
+                    "pythonExecutable": "python3",
+                    "restoreHistory": false,
+                    "rightClickAction": "copyPaste",
+                    "successExitCodes": [
+                      "0",
+                      "SIGINT",
+                      "SIGTERM"
+                    ],
+                    "terminalOptions": {
+                      "documentOverride": null,
+                      "theme": {
+                        "background": "#CFE8CF",
+                        "black": "#1B2A1B",
+                        "blue": "#1565C0",
+                        "brightBlack": "#6B806B",
+                        "brightBlue": "#1E88E5",
+                        "brightCyan": "#00ACC1",
+                        "brightGreen": "#43A047",
+                        "brightMagenta": "#AB47BC",
+                        "brightRed": "#E53935",
+                        "brightWhite": "#FFFFFF",
+                        "brightYellow": "#C9A100",
+                        "cursor": "#1B2A1B",
+                        "cursorAccent": "#CFE8CF",
+                        "cyan": "#00838F",
+                        "foreground": "#1B2A1B",
+                        "green": "#2E7D32",
+                        "magenta": "#8E24AA",
+                        "red": "#C62828",
+                        "selectionBackground": "#A8D5A8",
+                        "selectionForeground": "#1B2A1B",
+                        "selectionInactiveBackground": "#BFE0BF",
+                        "white": "#455A45",
+                        "yellow": "#A07400"
+                      }
+                    },
+                    "type": "integrated",
+                    "win32Backend": "conpty"
+                  },
+                  "profileSourceId": "darwinIntegratedDefault",
+                  "serial": null,
+                  "userTitle": ""
+                }
+              },
+              "pinned": true,
+              "icon": "terminal:tab-bezel",
+              "title": "zsh"
+            }
+          },
+          {
+            "id": "c6c85ca953acb212",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Burg-Satzvey.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-11-28_Burg-Satzvey"
+            }
+          }
+        ]
       }
     ],
     "direction": "vertical"
@@ -99,7 +189,9 @@
               "type": "column-explorer-view",
               "state": {
                 "selection": [
-                  "TEAM"
+                  "JCH_Inbox",
+                  "JCH_Inbox/03_PROJECTS",
+                  "JCH_Inbox/03_PROJECTS/03_WILDNEXUS"
                 ],
                 "intermediateColumnsCollapsed": true
               },
@@ -112,8 +204,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 222.0546875
   },
   "right": {
     "id": "ebc00b11171db500",
@@ -234,52 +325,52 @@
   },
   "active": "909a68137b990afb",
   "lastOpenFiles": [
-    "JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/_done/2026-11-26_142720_contact.md",
-    "JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/_done/2026-11-26_142720_contact.eml",
-    "JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/journal.md",
-    "JCH_Inbox/99_SYSTEM/email_blacklist.json",
-    "JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/_done",
-    "_local/pending-unsubscribe.json",
-    "JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/2026-11-26_142720_contact.eml",
-    "JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/2026-11-26_142720_contact.md",
-    "JCH_Inbox/00_INBOX/email_triage/2026-11-26_142720_contact.eml",
-    "JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/README.md",
-    "JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE",
-    "JCH_Inbox/00_INBOX/email_triage/Autres/2026-11-26_145731_team.md",
-    "JCH_Inbox/00_INBOX/email_triage/Autres/2026-11-26_145731_team.eml",
-    "JCH_Inbox/00_INBOX/email_triage/Autres/2026-11-26_142720_contact.md",
-    "JCH_Inbox/00_INBOX/email_triage/Autres/2026-11-26_142720_contact.eml",
-    "scripts/__pycache__/unsubscribe.cpython-313.pyc",
-    "JCH_Inbox/00_INBOX/email_triage/Autres/2026-11-26_132712_marketing.md",
-    "JCH_Inbox/00_INBOX/email_triage/ARTEON/2026-11-26_132712_hello.md",
-    "docs/system/registre-abonnements.md",
-    "JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/99_REFERENCES/deepseek-harness_2026-11-26/2026-11-17_transcript-utilise-deepseek-agent-mieux-que-99-des-gens-gui.md",
-    "JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/99_REFERENCES/deepseek-harness_2026-11-26/2026-08-23_transcript-deepseek-harness-claude-code-gratuit-open-source.md",
-    "TEAM_Inbox/2026-11-26_dobby_analyse-transcript-deepseek-harness.md",
-    "JCH_Inbox/00_INBOX/2026-11-17_transcript-utilise-deepseek-agent-mieux-que-99-des-gens-gui.md",
-    "JCH_Inbox/00_INBOX/2026-08-23_transcript-deepseek-harness-claude-code-gratuit-open-source.md",
-    "JCH_Inbox/03_PROJECTS/10_FUTURE_INVEST/logs/watch/2026-11-26.md",
-    "TEAM_Inbox/2026-11-26_forge_watch-inbox-alert.md",
-    "_local/persist/skill-proposal-20261126_092318.md",
-    "_local/persist/memory-review-20261126_092318.md",
-    "JCH_Inbox/00_INBOX/email_digest/2026-11-26.md",
-    "wiki/Daily/2026/11/2026-11-25-audit-skills-73-50-remarkable-usb-comparatif-modèles-m1.md",
-    "docs/system/frontieres-skills-inbox.md",
-    "_local/archives/skills/competitive-framework/SKILL.md",
-    "_local/archives/skills/fusionnes-2026-11-25/mind-reader/SKILL.md",
-    "_local/archives/skills/fusionnes-2026-11-25/deep-psychology/SKILL.md",
-    "skills/introspection-jc/SKILL.md",
-    "_local/archives/skills/seo-pack/seo-ecommerce/references/ucp-universal-commerce-protocol.md",
-    "_local/remarkable-backup/2026-11-25/xochitl/de91b8b6-97a8-4762-91dd-83eebc05d1b4.thumbnails/af95a32d-49f6-4e44-8e75-2ac2d97fc3ba.png",
-    "_local/remarkable-backup/2026-11-25/xochitl/fbb200dc-99f4-43e8-92c5-60e94b5a9ed6.thumbnails/ed99d39c-6035-4f57-a2eb-06c14355fd93.png",
-    "_local/remarkable-backup/2026-11-25/xochitl/48fdc522-66fe-48da-9880-d9eee9e31421.thumbnails/c9b447d6-d118-472e-87cc-9467a3f0d40f.png",
-    "_local/remarkable-backup/2026-11-25/xochitl/53c8b1f5-4b8e-4742-8c48-e147ce990b1f.thumbnails/b847dea7-3933-41ef-acde-7a7acde0a7a3.png",
-    "_local/remarkable-backup/2026-11-25/xochitl/43bbad97-1457-4594-987c-e2b87c42b99d.thumbnails/7031b50b-893a-44a1-b8ef-2129b79782ac.png",
-    "_local/remarkable-backup/2026-11-25/xochitl/4928bbd6-54fe-4286-9324-ae26d69041cf.thumbnails/05f5e92f-1b69-4353-8971-1ab111f6d00f.png",
-    "_local/remarkable-backup/2026-11-25/xochitl/2a161213-e6bd-412b-8e50-16a878375def.thumbnails/eb625b1b-0c93-432c-a7e6-e3570f25f92b.png",
-    "_local/remarkable-backup/2026-11-25/xochitl/70d6cbb4-c86a-4844-840a-87b4743c4b3b.thumbnails/73f2d4bc-2bfb-4ab5-a50a-13bd4893dcd6.png",
-    "_local/remarkable-backup/2026-11-25/xochitl/1376c860-6e9d-4106-8f51-22efafcfaec9.thumbnails/92cf3b8e-64ac-41bb-8f00-ae089a42a6e9.png",
-    "_local/remarkable-backup/2026-11-25/xochitl/9e562a4b-a642-43fb-8ee5-e6761dbed9ad.thumbnails/5fba856b-fe65-4f46-b26e-f77e41ffdaaa.png",
+    "wiki/Daily/2026/11/2026-11-29-batch-découvertes-sites-règle-chemins-cliquables.md",
+    "graphify-out/cache/2d7c3e40b05a8abe2e152131237b85b099e1c471df7c1a3d7508a72535bc1944.json",
+    "wiki/Daily/2026/11/2026-11-29-reel-wildlens-stillness-finalise-gabarit-regle-multilingue.md",
+    "wiki/chemins-cliquables.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Burg-Satzvey.md",
+    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/instagram/gabarit-reel.md",
+    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/instagram/reels/wl-reel_20261128_stillness_fr_v1.mp4",
+    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/instagram/reels",
+    "tmp/wildlens-instagram/stillness-reel-v14.mp4",
+    "tmp/wildlens-instagram/diag-t14.5.png",
+    "tmp/wildlens-instagram/diag-t12.png",
+    "tmp/wildlens-instagram/diag-t8.png",
+    "tmp/wildlens-instagram/diag-t2.png",
+    "tmp/wildlens-instagram/diag11s-8s.png",
+    "tmp/wildlens-instagram/diag13-8s.png",
+    "tmp/wildlens-instagram/stillness-reel-v13.mp4",
+    "tmp/wildlens-instagram/bise-jc.wav",
+    "JCH_Inbox/00_INBOX/Rue des Renards 4 2.qta",
+    "JCH_Inbox/00_INBOX/Rue des Renards 4.qta",
+    "tmp/wildlens-instagram/stillness-reel-v12.mp4",
+    "tmp/wildlens-instagram/bise.wav",
+    "tmp/wildlens-instagram/v2-frame-base.png",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/RAW/SITES_ARCHIVES/2026-11-28/IMG_5555.jpeg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/RAW/SITES_ARCHIVES/2026-11-28/IMG_5531.jpeg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/RAW/SITES_ARCHIVES/2026-11-28/IMG_5531 (1).jpeg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Venise-Venezia.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Vallee-de-la-Verzasca-Valle-Verzasca.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Urzig.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Urwelt-Museum-Hauff.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Theatre-romain-de-Merida.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Tessin-Ticino.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Stellplatze-an-der-Mosel-Punderich.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Spot-Eichhornstra-e-parking-libre.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Sierra-de-Grazalema---itineraire-de-rand.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Serre-a-confirmer.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Sassi-di-Matera.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Santa-Maria-de-Obarra.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Rothenburg-ob-der-Tauber.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Rocca-Calascio.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Refugio-de-Belagua.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Rakotzbrucke-Pont-du-Diable-et-Rakotzsee.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Ponte-dei-Saraceni.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Pont-Transbordeur-de-Rochefort.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Pont-Cessart-probable.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Piazza-Grande.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Piazza-Fortebraccio.md",
     "Untitled.canvas"
   ]
 }
