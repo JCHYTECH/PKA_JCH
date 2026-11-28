@@ -38,6 +38,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-11-29 | **Règle chemins cliquables (SOUL)** — ne jamais piloter Terminal via `osascript do script` pour ouvrir un fichier (ferme la fenêtre Zsh de JC) ; moyens passifs `obsidian://` / `file://` / `open -R` | Incident JC → règle gravée SOUL + pense-bête `wiki/chemins-cliquables.md` + pointeur USER.md |
 | 2026-11-25 | **Audit skills (73→50) + reMarkable sans Connect (USB local)** — 21 SEO archivés (4 gardés), fusion deep-psychology+mind-reader→introspection-jc, competitive-framework archivé | Audit skills + leçon transcript « ne pas accumuler de skills » |
 | 2026-11-25 | **Harnais PKA cartographié + routage modèles consolidé** — PKA est un harnais (seul maillon non possédé = runtime DeepSeek TUI) ; source unique `docs/system/models-routing.json` (absorbé model_config.json) ; catalogue ~65 opérations pour l'interface web | Analyse transcript « Comprendre la puissance du Harnais » + consolidation 3 sources → 1 |
 | 2026-11-23 | Périmètre Graph arteon.be réduit en lecture seule | App 0b8dde80 : Mail.Read, Calendars.Read, Contacts.Read, User.Read (déléguées). Mail.Send + écritures retirés pour faciliter le consentement Orban45 |

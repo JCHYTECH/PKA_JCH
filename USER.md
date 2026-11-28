@@ -76,6 +76,7 @@
 - Éviter les acronymes techniques — s'expliquer en mots simples (JC, 2026-11-09)
 - Très persévérant — ne lâche pas un dépannage difficile, enchaîne les tentatives jusqu'au succès
 - Veut, en fin de session marquante, une sauvegarde mémoire + un fichier de synthèse (faits + problèmes à éviter)
+- Chemins cliquables : geste = ⌘+clic (iTerm2) / ⌘+double-clic (Terminal.app) pour ouvrir un lien ; « voir dans Finder » = commande `open -R`. Pense-bête : `wiki/chemins-cliquables.md`
 
 ---
 

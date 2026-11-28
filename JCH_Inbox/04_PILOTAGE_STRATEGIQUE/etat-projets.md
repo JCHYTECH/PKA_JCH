@@ -1,7 +1,7 @@
 <!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # État des projets — One-Pager
 > Tableau de bord unique de tous les projets actifs PKA_JCH.
-> Dernière mise à jour : 2026-11-29 par Dobby 🦉 — reel Instagram WildLens « Stillness » finalisé (v1 canonique) + gabarit de production `gabarit-reel.md` + règle multilingue reels (EN en réserve).
+> Dernière mise à jour : 2026-11-29 par Dobby 🦉 — batch DÉCOUVERTES SITES/ (120 screenshots → 71 fiches, 737 lieux validés, planner 591 spots) + fix analyzer (bloc thinking) + règle chemins cliquables (SOUL).
 > 
 > **Lecture :** 🔴 = P0 deadline dure, 🟢 = actif autonome, ⚪ = gelé/reporté
 
@@ -23,7 +23,7 @@
 | 3 | **PHOTO_AI_JURY** | 🟢 autonome | Base canonique schéma v1 : 52 analyses et 16 évaluations conservées ; test MCP Lightroom `0 → +0,10 → 0` réussi sur copie virtuelle RAW | Recueillir les choix A/B de JCH avec tutoriel et validation sur image inédite ; aucun style déduit des votes sur les rapports | Argus |
 | 4 | **AI_IT_TOOLS** | 🟢 autonome | MCP HA Lupo read-only validé avec Kimi/DeepSeek ; `/save` Kimi déjà opérationnel | Réauthentifier Claude, traiter séparément les modèles Codex refusés et essayer le TUI Grok ; ne pas exposer HA publiquement | Dobby, Forge |
 | 7 | **ARTEON + WildLens** | 🟢 réactivé | **reel « Stillness » finalisé 28/11** + gabarit `gabarit-reel.md` ; Compte Ghost **récupéré** ; 1 post « Coming soon », 0 membre ; domaine final `wildlens.arteon.be` ; **VPS Hostinger créé + Ghost installé 15/11** (IP 2.25.8.208) ; **pilier tirage → « ARTEON Éditions » (GO conditionnel, conseil 17/11)** | **Pivot FR (19/11)** : 3 éditions FR en production (#1 publiée 18/11, #3 28/11, #2 05/12), thème FR + locale fr ; reste abonnement ; publication Instagram sur demande explicite ; **combler la compétence impression photo (lacune actée) avant toute édition** ; séquence presets → WildLens → édition #1 | Dobby, Forge |
-| 8 | **TRAVELS** | 🟢 actif — planification « en roulant » | Pipeline DÉCOUVERTES continu, 647 lieux validés, Planner synchronisé ; boîte vélo en conception | Traiter 50 éléments résiduels et poursuivre les aménagements du van | Cigogne, Dobby |
+| 8 | **TRAVELS** | 🟢 actif — planification « en roulant » | Pipeline DÉCOUVERTES continu, **737 lieux validés** (+71 batch SITES 28/11), Planner synchronisé (**591 spots**) ; boîte vélo en conception | Traiter 60 éléments résiduels (46 skipped + 5 rejected + 9 parked) ; JC : importer le planner JSON | Cigogne, Dobby |
 | 9 | **VENTE_OCCASION** | 🟢 Phase 1 | Structure + skill `vente-occasion` créés (30/10) ; six objets en cours, aucun vendu | Finaliser photos/annonces, publication et suivi des six objets selon leur état réel | Dobby (+ Pie à confirmer) |
 
 ---
