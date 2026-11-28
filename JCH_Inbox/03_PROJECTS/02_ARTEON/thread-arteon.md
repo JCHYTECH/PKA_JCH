@@ -1,7 +1,7 @@
 # Thread — ARTEON
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-11-23 — skill `voix-jc` créé (SKILL.md + référentiel Miel, corpus 9 docs) + test appliqué à l'édition #4 (première personne, 1 marqueur JC à compléter) ; session coupée avant `/save`, loggée rétroactivement
+> **Dernière mise à jour** : 2026-11-28 — machine à reels WildLens (A1–A3) ; reel « Stillness » finalisé (v1 canonique) + gabarit reel figé ; Ghost aval ✅ ; publication reel bloquée (vidéo à produire + `instagram_post.py` image-only)
 > **Statut** : 🟢 actif — site FR en production (4 éditions : #1 publiée 18/11, #3 28/11, #2 05/12, #4 brouillon 22/11)
 
 ---
@@ -21,7 +21,7 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 | Charte de marque | ✅ | Livrée (étape 4/13) |
 | WildLens / Ghost | 🟢 | **Site FR en production** — `https://wildlens.arteon.be` 200, DNS + SSL + Mailgun ✅ ; thème ARTEON **en français** déployé ; **4 éditions FR** : #1 publiée 18/11, #3 programmée 28/11, #2 programmée 05/12, #4 (pigeon ramier) brouillon 22/11 ; template v2 (Cadre/Virage/Objectif/Constat) + procédure `ref/procedure-redaction-edition.md` + double-check Ghost/Markdown ; reste : abonnement |
 | Presets Naturaliste | 🟢 | **36 XMP** (12 looks × 3 forces) + mode d'emploi + landing ; **slider proportionnel MCP** (brique 2 : sélecteur 12 looks) |
-| Instagram | 🟢 | **1ᵉʳ post publié 17/11** (robin.jpg) → `https://www.instagram.com/p/Df2zb1LCDgT/` ; **légende passée en FR** (édition manuelle — l'API Graph ne permet pas la modif de légende) ; reste : lien en bio + premier relevé insights |
+| Instagram | 🟢 | **1ᵉʳ post publié 17/11** (robin.jpg) → `https://www.instagram.com/p/Df2zb1LCDgT/` ; **légende passée en FR** ; **machine à reels prête (A1–A3)** dans `wildlens/instagram/` ; **reel « Stillness » finalisé** (`wildlens/instagram/reels/wl-reel_20261128_stillness_fr_v1.mp4` — 5 blocs, Space Grotesk Bold, CTA rouge-orange, musique « Hiver des Souffles Sauvages ») + **gabarit** `wildlens/instagram/gabarit-reel.md` ; **en attente de publication** — héberger la vidéo + étendre `instagram_post.py` au format REELS ; reste : lien en bio + insights |
 | Shopify | ⏳ | V1 non préparée (aucune action depuis 02/07) |
 | WhiteWall | 🟠 | **Repositionné** : fournisseur interchangeable (pas marchand de labo) — conseil 17/11 |
 | Tirages / Éditions | 🟠 | **GO conditionnel** — « ARTEON Éditions, le tirage documenté » (édition numérotée, corpus propre, provenance anti-IA) ; séquence presets → WildLens → édition #1 → affiliation (label) → B2B |
@@ -37,6 +37,8 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-11-28 | **Règle multilingue reels** — EN produite en parallèle de la FR (traduction Jade, réserve) ; publication EN gelée jusqu'à traction FR, puis décalée d'une semaine (même compte ou compte dédié à trancher) ; IT après. JC valide. | Gabarit `wildlens/instagram/gabarit-reel.md` §7 |
+| 2026-11-28 | **Machine à reels WildLens (A1–A3)** — outil `scripts/instagram_reel_ocr.py` + bibliothèque 5 formats viraux + 3 scripts EN/FR + calendrier naturaliste. **Publication reel bloquée** : vidéo à produire + `instagram_post.py` image-only. Ghost aval ✅ (signup activé, édition #3 en ligne). | Méthode Sebastian Hardy adaptée à la niche wildlife. Fichiers `02_ARTEON/wildlens/instagram/`. |
 | 2026-11-24 | **WildLens 3 sections par numéro** (décision panel lecteurs) — ① Le Cadre ② Le Constat ③ L'actualité technique ; mots-clés en fin ; Le Constat remonte en position ② | Restructuration éditions 1-4 ; anciennes versions (EN final, FR 4 sections, voix-jc) archivées |
 | 2026-11-22 | **Le Constat (④) devient systématique** — angle pro-nature / anti-spécisme (plus optionnel). #4 : chasse de la tourterelle des bois, « autorités françaises laxistes », sources non-NGO (Conseil d'État / Légifrance / FACE) | Décision JC en rédaction #4 |
 | 2026-11-22 | **Template WildLens réconcilié** — photo en tête = feature image Ghost, sommaire cliquable = TOC thème (hors Markdown). Double-check Ghost/Markdown obligatoire. Rôles : Virage = innovation techno, Objectif = sujet technique | Comparaison rendu Ghost #1 vs source Markdown |
@@ -76,6 +78,8 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 - [ ] **P8 · M1 test aveugle · (JC + Dobby)** Correction manuelle de 16 photos (sélection `strategy/m1-test-aveugle-selection.md`) + jugement en aveugle ~5 photographes — critère « pire+indifférent » ≤ 50 % sinon stop. Préalables : mapping `LrC to-NN` → RAW `~/Pictures/` (JC fournit, ou correction directe dans Lightroom) ; trancher Nocturne (absent du corpus) + Golden hour (partiel). Découle du conseil `TEAM_Inbox/2026-11-16_dobby_conseil_correction-photo.md` (NO-GO service, GO conditionnel).
 - [ ] **P9 · — · (JC + Dobby)** Choisir le tireur (compétence impression) — JC : s'associer à un pro du tirage ; Dobby : fournisseur white-label maintenant (coût unitaire + clause défauts), association différée post-édition #1 + apport marché B2B. Gate trafic avant galerie (2 000 visites qualifiées / 60 j)
 - [ ] **P10 · — · (Dobby)** Tester l'édition #1 en pré-vente bornée (coût ~300–400 €, kill criteria : ≥ 8 préventes = GO) — uniquement après presets + WildLens
+- [x] **P2 · — · (JC)** Valider le workflow montage reels CapCut (Miel) comme gabarit — ✅ validé 28/11 (`gabarit-reel.md` figé)
+- [ ] **P1 · — · (Forge + Dobby)** Publier le reel « Stillness » — héberger la vidéo + étendre `instagram_post.py` au format REELS ; renseigner le lien en bio
 
 ## TTD — Done (session 2026-11-05)
 
@@ -88,6 +92,8 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-11-28 | **Reel « Stillness » finalisé** (5 blocs, Space Grotesk Bold, CTA rouge-orange, musique « Hiver des Souffles Sauvages ») + gabarit `gabarit-reel.md` + règle multilingue (EN en réserve) | `wildlens/instagram/reels/wl-reel_20261128_stillness_fr_v1.mp4`, `wildlens/instagram/gabarit-reel.md` |
+| 2026-11-28 | Workflow de montage des reels WildLens sur CapCut (JC trouve DaVinci Resolve trop lourd) — 9:16, structure 4 blocs, gabarit texte, sous-titres, musique, export, checklist 7 points + plan 10 min + gabarit duplicable | `TEAM_Inbox/2026-11-28_miel_workflow-montage-reels-wildlens.md` |
 | 2026-11-24 | Restructuration WildLens 4→3 sections (panel lecteurs) : éditions 1-4 adaptées, mots-clés en fin, anciennes versions archivées ; architecture v3 + procédure + script weekly mis à jour | wildlens/editions/fr/, wildlens/ref/architecture-editoriale-v2.md, scripts/wildlens_weekly.py |
 | 2026-11-23 | Skill `voix-jc` créé + validé sur #4 ; réécriture voix JC de #1/#2/#3 (fichiers `-voix-jc.md`) ; 4 PDF générés + imprimés EPSON (recto) | `skills/voix-jc/`, `wildlens/editions/fr/*-voix-jc.md`, `TEAM_Inbox/2026-11-23_dobby_finalisation-voix-jc-editions-123.md` |
 | 2026-11-22 | Template v2 réconcilié (4 sections), procédure de rédaction + double-check Ghost/Markdown, #4 rédigée (pigeon ramier + Constat tourterelle), #2 corrigée, #3 assumée, outil `bin/wildlens-ghost-pdf` + 4 PDF + impression | `wildlens/ref/procedure-redaction-edition.md`, `wildlens/editions/fr/wildlens-edition-4-pigeon-ramier.md`, `bin/wildlens-ghost-pdf`, `scripts/wildlens_weekly.py`, `strategy/plan-action-wildlens.md` |
