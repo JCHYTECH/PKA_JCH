@@ -1,3 +1,4 @@
+<!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # Décisions actives — En attente de JC
 
 last_updated: 2026-11-26
@@ -115,6 +116,7 @@ last_updated: 2026-11-26
 
 | Date | Sujet | Décision |
 |------|-------|----------|
+| 2026-11-26 | Harnais Dobby — 7 décisions d'architecture ratifiées (instruction JC « fais les 7 décisions ») | A1 `hub.html`→`harnais.html` (redirection) · A2 6 pages opérateur (Vega) · A3 `actions-catalogue.json` source unique · A4 `models-routing.json` source unique (`MODELS`→`RUNTIMES`, 3 trous comblés) · A5 `state-manifest.yaml`+`pka_ttd_build.py`+en-têtes `<!-- pka-state -->` en P0 · A6 mobile read-seul · A7 table `hub_actions`. Source : `TEAM_Inbox/2026-11-26_dobby_synthese-harnais-dobby.md`. |
 | 2026-11-26 | Geler Plane comme source kanban | Kanban du Hub découplé de Plane → lit `TTD.md` (thread files) via `scripts/pka_kanban_source.py` ; `01_DASHBOARDS/kanban.html` réécrit dynamique ; garde-fou `/save` (`warn_stale_states`, States >7j signalés). |
 | 2026-11-24 | VETALYX statuts v3 + pacte v4 finalisés | **DIAHO observateur** au conseil (Art. 14 + 33), capital 4 000 € intégralement libéré, 40 % = 40 % voix ; R1/R2/R4/R5 intégrés, seul R3 (garantie Dixun) ouvert ; mail unique aux Chinois préparé. |
 | 2026-11-17 | Pilier tirage ARTEON repositionné | **NO-GO « intermédiaire d'impression »** (marge ~22 %) → **GO conditionnel « ARTEON Éditions — tirage documenté »** (marge 42–61 %, corpus propre + provenance anti-IA). Affiliation = label payant, pas marketplace. Séquence presets → WildLens → édition #1 → affiliation → B2B. |

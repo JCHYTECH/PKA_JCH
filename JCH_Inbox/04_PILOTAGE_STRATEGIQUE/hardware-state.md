@@ -1,9 +1,10 @@
+<!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # HARDWARE STATE — Single Source of Truth
 
 > **Règle :** Dobby lit ce fichier AVANT de faire une affirmation sur le matériel.
 > **Mise à jour :** immédiate après chaque info de JC (réception, commande, panne, prêt).
 > **Ne pas déduire, ne pas deviner.** Si pas dans ce fichier → demander à JC.
-> **Dernière mise à jour :** 2026-11-26 — **M1 câblé via TL-SG605E** (en8 1000baseT, IP `192.168.129.66`, route par en8, auto-login `m1` activé, **Apple M1 Max 32 Go**) ; débit ~2,88 Mo/s (cap amont ligne/répéteur). Kexts HighPoint x86_64 retirés. Lupo ✅ booté (HA `:8123` sur `192.168.129.27`) ; home ✅ en ligne ; EPSON IP .75 (MAC `d4:80:8b:a6:f1:c4`) ; Hammerspoon actif.
+> **Dernière mise à jour :** 2026-11-27 — **Vérif réseau post re-câblage** : switch TL-SG605E OK. **M5 câblé** (adaptateur Sitecom CN-390, en7 1000baseT full-duplex, IP `192.168.129.59`, route par en7 → gateway `192.168.128.1` OK ; écran LG 3440×1440 @60 Hz ; alim PD ~86 W via CN-390, MagSafe retiré). **Lupo ✅** (HA `:8123` sur `192.168.129.27` = HTTP 200). **RPi home ✅ EN LIGNE** (rebranché ~15:33, HA `:80` = HTTP 200, Z2M + Mosquitto `started`). **M1 ✅ EN LIGNE** (en8 `.78` 1000baseT via dongle UGREEN, SSH OK, rearmé : `sleep 0` + `disablesleep 1` + auto-login `m1` FileVault Off, Ollama + Tailscale up). Équipement TP-Link visible sur `.77` (UI admin up). Kexts HighPoint x86_64 retirés. **EPSON ✅ USB M5** (file `EPSON_ET_8550_Series` `usb://`, WiFi abandonné 27/11) ; Hammerspoon actif.
 
 ---
 
