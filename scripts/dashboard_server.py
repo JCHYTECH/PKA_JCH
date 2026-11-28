@@ -34,6 +34,11 @@ from scripts import pka_kanban_schema
 from scripts import pka_kanban_service
 from scripts import pka_kanban_source
 from scripts import rebuild_file_index
+from scripts.hub import actions as hub_actions
+from scripts.hub import auth as hub_auth
+from scripts.hub import jobs as hub_jobs
+from scripts.hub import routing as hub_routing
+from scripts.hub.cache import TTLCache
 
 # park4night (module d'enrichissement "où dormir en van")
 DECOUVERTES_COLLECTOR_DIR = SCRIPT_DIR / "decouvertes-collector"
@@ -72,7 +77,7 @@ REALTIME_DEFAULT_VOICE = os.environ.get("PKA_REALTIME_VOICE", "marin")
 KANBAN_CACHE_TTL_SECONDS = 60
 _KANBAN_CARDS_CACHE: dict[str, object] = {"timestamp": 0.0, "cards": None}
 
-MODELS = {
+RUNTIMES = {
     "deepseek": {
         "label": "DeepSeek V4",
         "command": ["./bin/dobby.sh", "--model", "deepseek"],
@@ -130,6 +135,30 @@ MODELS = {
         "cursor": "#34d399",
     },
 }
+
+MODELS = RUNTIMES  # alias rétro-compatible (décision A4)
+
+_PROVIDER_CACHE = TTLCache(300)   # soldes providers : 5 min
+_M1_CACHE = TTLCache(30)          # ping M1 : 30 s
+
+
+def provider_balance_status_cached() -> dict:
+    cached = _PROVIDER_CACHE.get("balances")
+    if cached is not None:
+        return dict(cached)
+    result = provider_balance_status()
+    _PROVIDER_CACHE.set("balances", result)
+    return dict(result)
+
+
+def m1_status_cached() -> dict:
+    cached = _M1_CACHE.get("m1")
+    if cached is not None:
+        return dict(cached)
+    result = m1_status()
+    _M1_CACHE.set("m1", result)
+    return dict(result)
+
 
 ALLOWED_FILE_INDEX_ROOTS = (
     "JCH_Inbox",
@@ -1454,6 +1483,108 @@ def run_live_tool(name: str, arguments: dict) -> dict:
     return {"ok": False, "error": f"Tool non autorise: {name}"}
 
 
+def _run_script(script_rel: str, args: list[str], timeout: int = 600) -> dict:
+    """Exécute un script bin/ en subprocess (jamais shell=True)."""
+    script = PKA_DIR / script_rel
+    cmd = [sys.executable, str(script)] + args
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=PKA_DIR)
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": f"Timeout ({timeout}s)"}
+    return {
+        "ok": proc.returncode == 0,
+        "returncode": proc.returncode,
+        "stdout": (proc.stdout or "")[-2000:],
+        "stderr": (proc.stderr or "")[-2000:],
+    }
+
+
+def _execute_action(action_id: str, params: dict) -> dict:
+    """Exécute une action du catalogue (validation + permission déjà faites)."""
+    if action_id == "inbox.route":
+        mode = params.get("mode", "dry-run")
+        args = []
+        if mode == "dry-run":
+            args.append("--dry-run")
+        elif mode == "archive":
+            args.append("--archive")
+        return _run_script("bin/pka-route", args)
+    if action_id == "transcript":
+        args = [params["url"]]
+        if params.get("model"):
+            args += ["--model", params["model"]]
+        if params.get("lang"):
+            args += ["--lang", params["lang"]]
+        return _run_script("bin/pka-transcript", args, timeout=1800)
+    if action_id == "doc.print":
+        args = [params["file"], "--dry-run"]
+        if params.get("copies"):
+            args += ["--copies", str(params["copies"])]
+        return _run_script("bin/pka-print", args)
+    if action_id == "search":
+        q = params["q"]
+        scope = params.get("scope", "file,wiki")
+        out = {"ok": True, "query": q}
+        if "file" in scope:
+            out["files"] = file_index_search_payload(q, None, None, 20)
+        if "wiki" in scope:
+            out["wiki"] = search_wiki(q, 5)
+        return out
+    if action_id == "session.save":
+        launch_save_prompt()
+        return {"ok": True, "mode": "terminal"}
+    if action_id == "model.launch":
+        model = params["model"]
+        if model not in MODELS:
+            return {"ok": False, "error": f"Modele non autorise: {model}"}
+        launch_terminal(model)
+        return {"ok": True, "model": model, "label": MODELS[model]["label"]}
+    if action_id == "status":
+        return {"ok": True, "status": dashboard_health()}
+    if action_id == "daily.note":
+        return append_daily_note(str(params.get("title", "")), str(params.get("content", "")))
+    return {"ok": False, "error": f"Action inconnue: {action_id}"}
+
+
+def team_roster() -> dict:
+    """Roster de l'équipe depuis team.db (pour /api/v1/team)."""
+    try:
+        with sqlite3.connect(TEAM_DB) as conn:
+            rows = conn.execute(
+                "select name, animal, role, status from members order by name"
+            ).fetchall()
+        members = [{"name": r[0], "animal": r[1], "role": r[2], "status": r[3]} for r in rows]
+        active = sum(1 for m in members if m["status"] == "active")
+        return {"ok": True, "count": len(members), "active": active, "members": members}
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "error": str(exc)}
+
+
+def state_status() -> dict:
+    """Fraîcheur des State files depuis state-manifest.yaml (P0 data)."""
+    import re as _re
+    manifest = PKA_DIR / "_local" / "schema" / "state-manifest.yaml"
+    if not manifest.exists():
+        return {"ok": False, "error": "state-manifest.yaml absent"}
+    text = manifest.read_text(encoding="utf-8")
+    states: list[dict] = []
+    for block in text.split("- path:")[1:]:
+        path = block.split("\n", 1)[0].strip()
+        status_m = _re.search(r"status:\s*(\w+)", block)
+        thr_m = _re.search(r"threshold_days:\s*(\d+)", block)
+        status = status_m.group(1) if status_m else "canonical"
+        threshold = int(thr_m.group(1)) if thr_m else 7
+        entry = {"path": path, "status": status, "threshold_days": threshold}
+        f = PKA_DIR / path
+        if f.exists() and status == "canonical":
+            age = (time.time() - f.stat().st_mtime) / 86400
+            entry["age_days"] = round(age, 1)
+            entry["stale"] = age > threshold
+        states.append(entry)
+    stale = sum(1 for s in states if s.get("stale"))
+    return {"ok": True, "states": states, "stale_count": stale}
+
+
 class DashboardHandler(BaseHTTPRequestHandler):
     server_version = "PKADashboard/1.0"
 
@@ -1466,7 +1597,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
         query_token = parse_qs(parsed.query).get("token", [""])[0]
         if query_token and secrets.compare_digest(query_token, dashboard_token()):
-            clean_location = path or "/hub.html"
+            clean_location = path or "/harnais.html"
             self.send_response(HTTPStatus.FOUND)
             self.send_header("Location", clean_location)
             self.send_header("Set-Cookie", f"pka_token={query_token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000")
@@ -1486,7 +1617,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/":
-            self.redirect("/hub.html")
+            self.redirect("/harnais.html")
+            return
+
+        if path == "/hub.html":
+            self.redirect("/harnais.html")
             return
 
         if path == "/modeles":
@@ -1519,7 +1654,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/m1-status":
-            self.send_json(m1_status())
+            self.send_json(m1_status_cached())
             return
 
         if path == "/api/kanban/summary":
@@ -1548,7 +1683,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/provider-balances":
-            self.send_json(provider_balance_status())
+            self.send_json(provider_balance_status_cached())
             return
 
         if path == "/api/projects":
@@ -1684,6 +1819,58 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_json({"ok": False, "error": "lieu introuvable"}, HTTPStatus.NOT_FOUND)
             return
 
+        # ── Harnais Dobby — /api/v1 (Phase 1) ────────────────────────────────
+        if path == "/api/v1/actions":
+            self.send_json({"ok": True, "actions": [hub_actions.public_view(a) for a in hub_actions.list_actions()]})
+            return
+
+        if path == "/api/v1/jobs":
+            self.send_json({"ok": True, "jobs": hub_jobs.list_jobs()})
+            return
+
+        if path.startswith("/api/v1/jobs/"):
+            job_id = path.rsplit("/", 1)[-1]
+            job = hub_jobs.get(job_id)
+            if job is None:
+                self.send_json({"ok": False, "error": "Job inconnu"}, HTTPStatus.NOT_FOUND)
+                return
+            self.send_json({"ok": True, "job": job})
+            return
+
+        if path == "/api/v1/status":
+            self.send_json({"ok": True, "status": dashboard_health()})
+            return
+
+        if path == "/api/v1/search":
+            params = parse_qs(parsed.query)
+            q = params.get("q", [""])[0]
+            scope = params.get("scope", ["file,wiki"])[0]
+            result = {"ok": True, "query": q}
+            if "file" in scope:
+                result["files"] = file_index_search_payload(q, None, None, 20)
+            if "wiki" in scope:
+                result["wiki"] = search_wiki(q, 5)
+            self.send_json(result)
+            return
+
+        if path == "/api/v1/router":
+            params = parse_qs(parsed.query)
+            text = params.get("q", [""])[0] or params.get("task", [""])[0]
+            if not text:
+                self.send_json({"ok": False, "error": "Paramètre q manquant"}, HTTPStatus.BAD_REQUEST)
+                return
+            data = hub_routing.load()
+            self.send_json(hub_routing.resolve(data, text))
+            return
+
+        if path == "/api/v1/team":
+            self.send_json(team_roster())
+            return
+
+        if path == "/api/v1/state":
+            self.send_json(state_status())
+            return
+
         self.serve_static(path)
 
     def do_POST(self) -> None:
@@ -1770,6 +1957,50 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_json({"ok": True})
             return
 
+        # ── Harnais Dobby — exécution d'action (Phase 1) ─────────────────────
+        if parsed.path.startswith("/api/v1/actions/"):
+            action_id = parsed.path.rsplit("/", 1)[-1]
+            action = hub_actions.get_action(action_id)
+            if action is None:
+                self.send_json({"ok": False, "error": f"Action inconnue: {action_id}"}, HTTPStatus.NOT_FOUND)
+                return
+            body = self.read_request_body()
+            try:
+                params = json.loads(body.decode("utf-8")) if body else {}
+            except json.JSONDecodeError:
+                self.send_json({"ok": False, "error": "JSON invalide"}, HTTPStatus.BAD_REQUEST)
+                return
+            ok, msg = hub_actions.validate_params(action, params)
+            if not ok:
+                self.send_json({"ok": False, "error": msg}, HTTPStatus.BAD_REQUEST)
+                return
+            perm = hub_auth.permission_for(
+                action.get("permission", "read"),
+                self.is_local_request(),
+                self.is_authorized_request(),
+            )
+            if perm != "ok":
+                self.send_json({"ok": False, "error": perm}, HTTPStatus.FORBIDDEN)
+                return
+            job_id = hub_jobs.submit(action_id, _execute_action, action_id, params)
+            self.send_json({"ok": True, "job_id": job_id, "action": action_id}, HTTPStatus.ACCEPTED)
+            return
+
+        if parsed.path == "/api/v1/route":
+            body = self.read_request_body()
+            try:
+                payload = json.loads(body.decode("utf-8")) if body else {}
+            except json.JSONDecodeError:
+                self.send_json({"ok": False, "error": "JSON invalide"}, HTTPStatus.BAD_REQUEST)
+                return
+            text = str(payload.get("q") or payload.get("task") or "")
+            if not text:
+                self.send_json({"ok": False, "error": "Paramètre q manquant"}, HTTPStatus.BAD_REQUEST)
+                return
+            data = hub_routing.load()
+            self.send_json(hub_routing.resolve(data, text, payload.get("session_model")))
+            return
+
         self.send_json({"ok": False, "error": "Route inconnue"}, HTTPStatus.NOT_FOUND)
 
     def is_local_request(self) -> bool:
@@ -1823,7 +2054,7 @@ button {{ width: 100%; min-height: 42px; margin-top: 12px; border: 0; border-rad
     def serve_static(self, request_path: str) -> None:
         relative = unquote(request_path.lstrip("/"))
         if not relative:
-            relative = "01_DASHBOARDS/hub.html"
+            relative = "01_DASHBOARDS/harnais.html"
 
         if relative.startswith("assets/"):
             relative = f"01_DASHBOARDS/{relative}"

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKA · Harnais Dobby — Inbox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231E1A17'/%3E%3Ctext x='8' y='11' font-size='7' text-anchor='middle' fill='%23C17F3A' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pka-theme.css">
+<style>
+  body { font-family: 'Space Grotesk', sans-serif; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .cockpit-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 48px; background: var(--fond-global); border-bottom: 1px solid var(--bordure); }
+  .cockpit-nav a { color: var(--texte-gris); text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 6px; }
+  .cockpit-nav a:hover { background: var(--carte-hover); color: var(--texte-clair); }
+  .cockpit-nav a.active { background: var(--ocre-glow); color: var(--ocre); }
+  .cockpit-nav .sep { width: 1px; background: var(--bordure); margin: 4px 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  .li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--bordure); }
+  .li:last-child { border-bottom: none; }
+  .li .n { color: var(--texte-clair); word-break: break-word; }
+  .li .s { color: var(--texte-mute); font-size: 11px; white-space: nowrap; }
+  .rien { color: var(--texte-mute); font-style: italic; }
+  .route-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .route-bar select { background: var(--fond-global); border: 1px solid var(--bordure); color: var(--texte-clair); border-radius: 6px; padding: 8px 10px; font-family: inherit; }
+  .route-bar button { background: var(--ocre); color: #1a1816; border: none; border-radius: 6px; padding: 8px 16px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .res { font-size: 11px; color: var(--texte-gris); font-family: 'IBM Plex Mono', monospace; margin-top: 8px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<header class="pka-header">
+  <div>
+    <div class="pka-brand">PKA · <span>Harnais Dobby</span></div>
+    <div class="pka-subtitle">Inbox & Livrables — ce qui est entré, ce qui a été produit</div>
+  </div>
+  <div class="pka-date mono" id="clock">—</div>
+</header>
+<nav class="cockpit-nav">
+  <a href="harnais.html">Cockpit</a>
+  <a href="ma-file.html">Ma file</a>
+  <a href="travaux.html">Travaux</a>
+  <a href="inbox.html" class="active">Inbox</a>
+  <a href="systeme.html">Système</a>
+  <a href="actions.html">Atelier</a>
+  <span class="sep"></span>
+  <a href="modeles.html">Modèles</a>
+  <a href="organigramme.html">Organigramme</a>
+  <a href="dobby-live.html">Dobby Live</a>
+  <a href="decouvertes.html">Découvertes</a>
+</nav>
+<main class="pka-shell">
+  <section>
+    <div class="pka-section-title"><span>Router l'inbox</span></div>
+    <div class="route-bar">
+      <select id="mode"><option value="dry-run">dry-run (aperçu)</option><option value="apply">appliquer</option><option value="archive">archiver</option></select>
+      <button onclick="goRoute()">Router TEAM_Inbox</button>
+    </div>
+    <div class="res" id="res"></div>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <div class="pka-section-title"><span>00_INBOX — à traiter</span><span id="c1" style="font-size:11px;color:var(--texte-mute)"></span></div>
+      <div id="inbox"><div class="rien">chargement…</div></div>
+    </section>
+    <section>
+      <div class="pka-section-title"><span>TEAM_Inbox — derniers livrables</span></div>
+      <div id="livrables"><div class="rien">chargement…</div></div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function tick(){ $('clock').textContent = new Date().toLocaleString('fr-BE'); } tick(); setInterval(tick, 30000);
+
+async function goRoute(){
+  const el = $('res'); el.textContent = 'lancement…';
+  const r = await fetch('/api/v1/actions/inbox.route', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ mode: $('mode').value }) });
+  const d = await r.json();
+  if (d.ok && d.job_id) { for (let i=0;i<20;i++){ await sleep(1000); const j = await fetch(`/api/v1/jobs/${d.job_id}`).then(r=>r.json()); if (j.job && j.job.state !== 'running') { el.textContent = '✓ ' + JSON.stringify(j.job.result).slice(0,600); return; } } el.textContent = 'timeout'; }
+  else el.textContent = JSON.stringify(d).slice(0,400);
+}
+
+async function load(){
+  try {
+    const [inb, lat] = await Promise.all([fetch('/api/inbox').then(r=>r.json()), fetch('/api/latest').then(r=>r.json())]);
+    const infiles = (inb.items||[]).filter(i => i.type === 'file');
+    $('c1').textContent = `${infiles.length} fichier(s)`;
+    $('inbox').innerHTML = infiles.length ? infiles.map(i => `<div class="li"><span class="n">${esc(i.name)}</span><span class="s">${esc(i.path)}</span></div>`).join('') : '<div class="rien">Inbox vide.</div>';
+    const latfiles = (lat.items||[]).filter(i => i.type === 'file');
+    $('livrables').innerHTML = latfiles.length ? latfiles.map(i => `<div class="li"><span class="n">${esc(i.name)}</span><span class="s">${new Date((i.modified||0)*1000).toLocaleDateString('fr-BE')}</span></div>`).join('') : '<div class="rien">Aucun livrable.</div>';
+  } catch(e) { $('inbox').innerHTML = `<div class="rien">erreur : ${esc(e)}</div>`; }
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>

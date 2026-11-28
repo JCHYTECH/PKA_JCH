@@ -1,0 +1,91 @@
+# State manifest — registre unique des State files du harnais PKA.
+# Règle d'or : « un champ = un seul écrivain ». Ce fichier fait foi pour QUI écrit QUOI.
+# P0 data — Dobby 🦉 2026-11-26. Décision A5 (ratifiée).
+#
+# status: canonical | derived | legacy
+#   canonical = source de vérité éditée à la main par son writer
+#   derived   = généré par un script, jamais édité à la main
+#   legacy    = à décommissionner (ne plus lire, ne plus écrire)
+# threshold_days: 0 = aucune exigence (legacy/template)
+
+version: 1
+default_threshold_days: 7
+
+states:
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/hardware-state.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 7
+    note: "Matériel reçu/commandé — source autoritaire, synchronisée avec docs/system/registre-achats.md"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/etat-projets.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 7
+    note: "Statut vivant des projets (one-pager)"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/decisions-actives.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 7
+    note: "Décisions en attente + tranchées"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/priorites-actives.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 7
+    note: "Arbitrage transversal entre projets"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/registre-prix-canonique.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 30
+    note: "Prix vérifiés uniquement (règle des prix : jamais de mémoire)"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/lupo-materiel.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 14
+    note: "Vue opérationnelle matériel Lupo par catégorie"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/photo-materiel.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 14
+    note: "Matériel photo"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/roadmap-90-jours.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 30
+    note: "Roadmap court terme"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/roadmap-long-terme.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 90
+    note: "Roadmap long terme"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/matrice-modeles.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 30
+    note: "Matrice des modèles IA"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/risques-et-frottements.md
+    status: canonical
+    writer: Dobby
+    threshold_days: 14
+    note: "Risques et frottements"
+
+  - path: JCH_Inbox/04_PILOTAGE_STRATEGIQUE/etat-snapshot.md
+    status: legacy
+    writer: null
+    threshold_days: 0
+    note: "PÉRIMÉ — prétend remplacer les State files ; à décommissionner"
+
+derived:
+  - path: JCH_Inbox/03_PROJECTS/TTD.md
+    generator: scripts/pka_ttd_build.py
+    source: "thread files : JCH_Inbox/03_PROJECTS/*/thread-*.md (blocs TTD — Pending)"
+    note: "Dérivé — jamais édité à la main ; régénéré au /save"

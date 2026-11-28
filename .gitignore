@@ -174,3 +174,5 @@ entra-*.png
 # Données personnelles reMarkable — jamais versionnées (2026-11-26)
 _local/remarkable-backup/
 _local/remarkable-export/
+# Backups temporaires (nettoyage 2026-11-29)
+*.bak-*

@@ -1,11 +1,12 @@
 #!/usr/bin/env zsh
 # dobby.sh — Lanceur unifié PKA (v2)
-# Usage : ./dobby.sh [--model deepseek|openai|anthropic|kimi|gemini|local]
+# Usage : ./dobby.sh [--model deepseek|openai|anthropic|kimi|gemini|local] [--quick] [--project 11_IOT]
 # Défaut : deepseek (TUI riche en outils)
 
 PKA_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 MODEL="deepseek"
 QUICK="0"
+PROJECT=""
 
 # Parse arguments
 while [[ $# -gt 0 ]]; do
@@ -17,6 +18,38 @@ while [[ $# -gt 0 ]]; do
     --quick|-q)
       QUICK="1"
       shift
+      ;;
+    --project|-p)
+      PROJECT="$2"
+      shift 2
+      ;;
+    --help|-h)
+      cat <<'EOF'
+Dobby — lanceur PKA_JCH
+
+USAGE
+  ./bin/dobby.sh [options]
+
+BOOTSTRAP (3 modes)
+  (défaut)                  complet  — Config + State + TTD + Log + scans
+  --quick, -q               quick    — identité seule (Config)
+  --project 11_IOT, -p 11_IOT   ciblé — Config + one-pager + thread du projet
+
+MODÈLE
+  --model, -m deepseek      DeepSeek V4 TUI (défaut)   | --model codex
+  --model openai            GPT-6.1 Sol (OpenRouter)   | --model kimi-code
+  --model anthropic         Claude Opus 5.5            | --model gemini
+  --model kimi              Kimi K3.1 Pro              | --model local (M1/Ollama)
+
+EXEMPLES
+  ./bin/dobby.sh                                  # session générale
+  ./bin/dobby.sh --project 11_IOT                 # travail sur l'IOT
+  ./bin/dobby.sh --project 08_VETALYX --model kimi # VETALYX + Kimi
+  ./bin/dobby.sh --quick                          # bonjour / test
+
+Fichier d'identité : AGENTS.md (source canonique : team.db + TEAM/)
+EOF
+      exit 0
       ;;
     *)
       shift
@@ -40,9 +73,16 @@ fi
 BOOTSTRAP="$PKA_DIR/AGENTS.md"
 BOOTSTRAP_CTX="$PKA_DIR/_local/bootstrap-context.md"
 
-# Régénère le contexte consolidé (Config + State + TTD + Log + scans).
-# --quick : identité seule (Config), sans State — pour tests/bonjour.
-if [[ "$QUICK" == "1" ]]; then
+# Régénère le contexte consolidé.
+#   --project X : ciblé (Config + one-pager + thread du projet)
+#   --quick     : identité seule (Config), sans State/scans
+#   (défaut)    : complet (Config + State + TTD + Log + scans)
+if [[ -n "$PROJECT" ]]; then
+  BOOTSTRAP_MODE="projet ciblé ($PROJECT)"
+  "$PYTHON" "$PKA_DIR/scripts/pka_bootstrap.py" --quick --project "$PROJECT" >/dev/null || {
+    echo "⚠️  Bootstrap ciblé non généré — fallback lecture individuelle."
+  }
+elif [[ "$QUICK" == "1" ]]; then
   BOOTSTRAP_MODE="quick (identité seule)"
 else
   BOOTSTRAP_MODE="complet (consolidé)"

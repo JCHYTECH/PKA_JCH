@@ -10,14 +10,18 @@ Chaque runtime (deepseek-tui, qwen, codex, gemini) lit le MÊME contexte,
 assemblé ici de façon déterministe au lieu de laisser le modèle juger quoi lire.
 
 Usage :
-    python3 scripts/pka_bootstrap.py              # écrit _local/bootstrap-context.md
-    python3 scripts/pka_bootstrap.py --print      # stdout (embedding system prompt)
-    python3 scripts/pka_bootstrap.py --write PATH # écrit un fichier arbitraire
-    python3 scripts/pka_bootstrap.py --quick      # identité seulement (Config), sans State/scans
+    python3 scripts/pka_bootstrap.py                    # complet : écrit _local/bootstrap-context.md
+    python3 scripts/pka_bootstrap.py --print            # stdout (embedding system prompt)
+    python3 scripts/pka_bootstrap.py --write PATH       # écrit un fichier arbitraire
+    python3 scripts/pka_bootstrap.py --quick            # identité seulement (Config), sans State/scans
+    python3 scripts/pka_bootstrap.py --project 11_IOT   # ciblé : Config + one-pager + thread du projet
+    python3 scripts/pka_bootstrap.py --quick --project 08_VETALYX   # idem (équivalent)
 
 Notes :
     - Les fichiers Config et State sont lus EN ENTIER (jamais tronqués).
     - MEMORY.md (Log) est limité à sa queue récente : le passé n'est pas l'état.
+    - Mode projet ciblé : lit le thread-*.md du projet (état vivant), jamais
+      l'executive-summary (qui périme).
     - Tout fichier manquant est signalé `[missing: path]`, jamais inventé.
 """
 
@@ -61,6 +65,9 @@ STATE_FILES: list[Path] = [
     ROOT_DIR / "JCH_Inbox" / "04_PILOTAGE_STRATEGIQUE" / "photo-materiel.md",
     ROOT_DIR / "JCH_Inbox" / "04_PILOTAGE_STRATEGIQUE" / "lupo-materiel.md",
 ]
+
+# One-pager (toujours chargé en mode projet ciblé : vue portefeuille + ligne du projet)
+ETAT_PROJETS: Path = ROOT_DIR / "JCH_Inbox" / "04_PILOTAGE_STRATEGIQUE" / "etat-projets.md"
 
 # Vue consolidée des choses à faire (dérivé, régénéré au /save)
 TTD_FILE: Path = ROOT_DIR / "JCH_Inbox" / "03_PROJECTS" / "TTD.md"
@@ -121,15 +128,40 @@ def latest_daily_files(limit: int = 2) -> list[Path]:
     return sorted(daily_dir.glob("*.md"))[-limit:]
 
 
+def find_thread_file(proj_dir: Path) -> Path | None:
+    """Renvoie le thread-*.md d'un projet (état vivant) s'il existe."""
+    threads = sorted(proj_dir.glob("thread-*.md"))
+    return threads[0] if threads else None
+
+
 # ---- Assemblage ------------------------------------------------------------
 
-def render_bootstrap_context(*, quick: bool = False) -> str:
+def render_bootstrap_context(*, quick: bool = False, project: str | None = None) -> str:
     stamp = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M %Z")
     parts: list[str] = [f"# Bootstrap PKA — généré {stamp} par scripts/pka_bootstrap.py\n"]
 
     # Config (toujours, même en --quick)
     for path in CONFIG_FILES:
         parts.append(render_loaded_file(path, read_optional(path)))
+
+    if project:
+        # Mode projet ciblé : Config + one-pager + arborescence + thread du projet.
+        # Le thread-*.md est l'état vivant du projet (jamais l'executive-summary, qui périme).
+        proj_dir = ROOT_DIR / "JCH_Inbox" / "03_PROJECTS" / project
+        parts.append(render_loaded_file(ETAT_PROJETS, read_optional(ETAT_PROJETS)))
+        if proj_dir.is_dir():
+            entries = "\n".join(f"- {e}" for e in scan_dir(proj_dir))
+            parts.append(
+                render_loaded_file(proj_dir, entries, note="arborescence projet (top-level)")
+            )
+            thread = find_thread_file(proj_dir)
+            if thread:
+                parts.append(render_loaded_file(thread, read_optional(thread)))
+            else:
+                parts.append(f"<!-- [no thread-*.md in {proj_dir.relative_to(ROOT_DIR)}] -->\n")
+        else:
+            parts.append(f"<!-- [projet introuvable: JCH_Inbox/03_PROJECTS/{project}] -->\n")
+        return "\n".join(parts)
 
     if quick:
         parts.append("<!-- mode --quick : Contexte, State, TTD et scans non chargés -->\n")
@@ -186,12 +218,13 @@ def parse_args() -> argparse.Namespace:
     group.add_argument("--print", action="store_true", help="Afficher sur stdout.")
     group.add_argument("--write", metavar="PATH", help="Écrire dans un fichier arbitraire.")
     parser.add_argument("--quick", action="store_true", help="Identité seulement (Config), sans State/scans.")
+    parser.add_argument("--project", metavar="NAME", help="Ciblé : Config + one-pager + thread du projet (ex. 11_IOT).")
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    context = render_bootstrap_context(quick=args.quick)
+    context = render_bootstrap_context(quick=args.quick, project=args.project)
 
     if args.print:
         sys.stdout.write(context)

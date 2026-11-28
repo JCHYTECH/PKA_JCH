@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKA · Harnais Dobby — Ma file</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231E1A17'/%3E%3Ctext x='8' y='11' font-size='7' text-anchor='middle' fill='%23C17F3A' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pka-theme.css">
+<style>
+  body { font-family: 'Space Grotesk', sans-serif; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .cockpit-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 48px; background: var(--fond-global); border-bottom: 1px solid var(--bordure); }
+  .cockpit-nav a { color: var(--texte-gris); text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 6px; }
+  .cockpit-nav a:hover { background: var(--carte-hover); color: var(--texte-clair); }
+  .cockpit-nav a.active { background: var(--ocre-glow); color: var(--ocre); }
+  .cockpit-nav .sep { width: 1px; background: var(--bordure); margin: 4px 6px; }
+  .task { background: var(--carte-bg); border: 1px solid var(--bordure); border-left: 4px solid var(--ocre); border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+  .task .top { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: var(--texte-mute); margin-bottom: 6px; }
+  .task .t { font-size: 15px; color: var(--texte-clair); }
+  .task .m { font-size: 12px; color: var(--texte-gris); margin-top: 4px; }
+  .pill { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--bordure); color: var(--texte-gris); }
+  .pill.p0 { color: var(--rouge-alert); border-color: var(--rouge-alert); }
+  .pill.p1 { color: var(--ocre); border-color: var(--ocre); }
+  .rien { color: var(--texte-mute); font-style: italic; }
+  .count { font-size: 11px; color: var(--texte-mute); }
+</style>
+</head>
+<body>
+<header class="pka-header">
+  <div>
+    <div class="pka-brand">PKA · <span>Harnais Dobby</span></div>
+    <div class="pka-subtitle">Ma file — ce qui attend JC, tous projets confondus</div>
+  </div>
+  <div class="pka-date mono" id="clock">—</div>
+</header>
+<nav class="cockpit-nav">
+  <a href="harnais.html">Cockpit</a>
+  <a href="ma-file.html" class="active">Ma file</a>
+  <a href="travaux.html">Travaux</a>
+  <a href="inbox.html">Inbox</a>
+  <a href="systeme.html">Système</a>
+  <a href="actions.html">Atelier</a>
+  <span class="sep"></span>
+  <a href="modeles.html">Modèles</a>
+  <a href="organigramme.html">Organigramme</a>
+  <a href="dobby-live.html">Dobby Live</a>
+  <a href="decouvertes.html">Découvertes</a>
+</nav>
+<main class="pka-shell">
+  <section>
+    <div class="pka-section-title"><span>En attente de JC</span><span class="count" id="count"></span></div>
+    <div id="list"><div class="rien">chargement…</div></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tick(){ $('clock').textContent = new Date().toLocaleString('fr-BE'); } tick(); setInterval(tick, 30000);
+
+const order = {'P0':0,'P1':1,'P2':2,'P3':3,'P4':4,'P5':5,'P6':6,'P7':7,'P8':8,'P9':9,'P10':10};
+
+async function load(){
+  try {
+    const r = await fetch('/api/kanban/cards'); const d = await r.json();
+    const awaiting = (d.cards || []).filter(c => c.status !== 'Termine' && (c.awaiting_jch || (c.labels||[]).includes('en-attente-jch')));
+    awaiting.sort((a,b) => (order[a.priority]??99) - (order[b.priority]??99));
+    $('count').textContent = `${awaiting.length} tâche(s)`;
+    if (!awaiting.length) { $('list').innerHTML = '<div class="rien">Rien en attente de toi. ✅</div>'; return; }
+    $('list').innerHTML = awaiting.map(c => `
+      <div class="task">
+        <div class="top"><span>${esc(c.project)}</span><span class="pill ${(c.priority||'').toLowerCase()}">${esc(c.priority)}</span></div>
+        <div class="t">${esc(c.title)}</div>
+        <div class="m">${esc(c.owner)} — ${esc(c.status)}</div>
+      </div>`).join('');
+  } catch(e) { $('list').innerHTML = `<div class="rien">erreur : ${esc(e)}</div>`; }
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>

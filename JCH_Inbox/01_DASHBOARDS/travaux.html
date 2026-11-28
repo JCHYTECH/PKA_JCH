@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKA · Harnais Dobby — Travaux</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231E1A17'/%3E%3Ctext x='8' y='11' font-size='7' text-anchor='middle' fill='%23C17F3A' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pka-theme.css">
+<style>
+  body { font-family: 'Space Grotesk', sans-serif; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .cockpit-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 48px; background: var(--fond-global); border-bottom: 1px solid var(--bordure); }
+  .cockpit-nav a { color: var(--texte-gris); text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 6px; }
+  .cockpit-nav a:hover { background: var(--carte-hover); color: var(--texte-clair); }
+  .cockpit-nav a.active { background: var(--ocre-glow); color: var(--ocre); }
+  .cockpit-nav .sep { width: 1px; background: var(--bordure); margin: 4px 6px; }
+  .proj { margin-bottom: 26px; }
+  .proj h2 { font-size: 13px; color: var(--texte-gris); letter-spacing: 0.06em; margin-bottom: 10px; border-bottom: 1px solid var(--bordure); padding-bottom: 6px; }
+  .trow { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--bordure); font-size: 13px; }
+  .trow:last-child { border-bottom: none; }
+  .trow .st { width: 18px; flex-shrink: 0; text-align: center; }
+  .trow .p { width: 34px; flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; color: var(--texte-mute); font-size: 11px; }
+  .trow .t { flex: 1; color: var(--texte-clair); }
+  .trow .o { width: 140px; flex-shrink: 0; color: var(--texte-gris); font-size: 11px; text-align: right; }
+  .done .t { color: var(--texte-mute); text-decoration: line-through; }
+  .blocked .st { color: var(--rouge-alert); }
+  .await .st { color: var(--ocre); }
+  .filtres { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .filtres button { background: var(--carte-bg); color: var(--texte-gris); border: 1px solid var(--bordure); border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; }
+  .filtres button.on { background: var(--ocre-glow); color: var(--ocre); border-color: var(--ocre); }
+  .rien { color: var(--texte-mute); font-style: italic; }
+</style>
+</head>
+<body>
+<header class="pka-header">
+  <div>
+    <div class="pka-brand">PKA · <span>Harnais Dobby</span></div>
+    <div class="pka-subtitle">Travaux — tout le TTD, par projet (source TTD.md)</div>
+  </div>
+  <div class="pka-date mono" id="clock">—</div>
+</header>
+<nav class="cockpit-nav">
+  <a href="harnais.html">Cockpit</a>
+  <a href="ma-file.html">Ma file</a>
+  <a href="travaux.html" class="active">Travaux</a>
+  <a href="inbox.html">Inbox</a>
+  <a href="systeme.html">Système</a>
+  <a href="actions.html">Atelier</a>
+  <span class="sep"></span>
+  <a href="modeles.html">Modèles</a>
+  <a href="organigramme.html">Organigramme</a>
+  <a href="dobby-live.html">Dobby Live</a>
+  <a href="decouvertes.html">Découvertes</a>
+</nav>
+<main class="pka-shell">
+  <div class="filtres" id="filtres">
+    <button data-f="tous" class="on">Tous</button>
+    <button data-f="cours">En cours</button>
+    <button data-f="await">En validation</button>
+    <button data-f="blocked">Bloquées</button>
+    <button data-f="done">Terminées</button>
+  </div>
+  <div id="board"><div class="rien">chargement…</div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tick(){ $('clock').textContent = new Date().toLocaleString('fr-BE'); } tick(); setInterval(tick, 30000);
+
+let CARDS = [], FILTRE = 'tous';
+
+function stateOf(c){
+  if (c.status === 'Termine') return 'done';
+  if (c.blocked || (c.labels||[]).includes('bloqué')) return 'blocked';
+  if (c.awaiting_jch || (c.labels||[]).includes('en-attente-jch')) return 'await';
+  return 'cours';
+}
+function passes(c, f){
+  const s = stateOf(c);
+  if (f === 'tous') return true;
+  if (f === 'cours') return s === 'cours';
+  if (f === 'await') return s === 'await';
+  if (f === 'blocked') return s === 'blocked';
+  if (f === 'done') return s === 'done';
+  return true;
+}
+function icon(s){ return s==='done' ? '✓' : s==='blocked' ? '⚠' : s==='await' ? '◷' : '•'; }
+
+function render(){
+  const groups = {};
+  CARDS.filter(c => passes(c, FILTRE)).forEach(c => {
+    (groups[c.project] = groups[c.project] || []).push(c);
+  });
+  const html = Object.keys(groups).sort().map(proj => {
+    const rows = groups[proj].map(c => {
+      const s = stateOf(c);
+      return `<div class="trow ${s}"><span class="st">${icon(s)}</span><span class="p">${esc(c.priority)}</span><span class="t">${esc(c.title)}</span><span class="o">${esc(c.owner)}</span></div>`;
+    }).join('');
+    return `<div class="proj"><h2>${esc(proj)}</h2>${rows}</div>`;
+  }).join('');
+  $('board').innerHTML = html || '<div class="rien">Aucune tâche pour ce filtre.</div>';
+}
+
+$('filtres').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  FILTRE = b.dataset.f;
+  document.querySelectorAll('#filtres button').forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+
+async function load(){
+  try {
+    const r = await fetch('/api/kanban/cards'); const d = await r.json();
+    CARDS = d.cards || [];
+    render();
+  } catch(e) { $('board').innerHTML = `<div class="rien">erreur : ${esc(e)}</div>`; }
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>

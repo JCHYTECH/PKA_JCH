@@ -3,7 +3,19 @@
 > À exécuter AVANT toute première réponse dans une session PKA_JCH.
 > Ce rappel est actionnable : lis les fichiers ci-dessous, puis confirme.
 
-## Séquence obligatoire
+## Trois modes (via `bin/dobby.sh` ou `scripts/pka_bootstrap.py`)
+
+| Mode | Commande | Contenu chargé | Usage |
+|------|----------|----------------|-------|
+| **complet** (défaut) | `./bin/dobby.sh` | Config + State + TTD + Log + scans | Session longue, tout terrain |
+| **quick** | `./bin/dobby.sh --quick` | Config seulement (identité) | Bonjour, test, question simple |
+| **projet ciblé** | `./bin/dobby.sh --project 11_IOT` | Config + `etat-projets.md` + arborescence + `thread-*.md` du projet | Travail concentré sur UN projet |
+
+Règle : en mode ciblé, le `thread-*.md` du projet est l'état vivant — jamais
+l'`executive-summary.md` (qui périme). Le one-pager `etat-projets.md` est toujours
+chargé pour garder la vue portefeuille.
+
+## Séquence obligatoire (mode complet)
 
 1. Lis `SOUL.md` (identité, règles, persona).
 2. Lis `USER.md` (profil JC).
