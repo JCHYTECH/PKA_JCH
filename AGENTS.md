@@ -23,12 +23,20 @@ Match the language JCH uses in each message (FR/EN).
 
 ## BOOTSTRAP FORCÉ (MANDATORY — avant toute réponse)
 
-AVANT ta première réponse dans une session PKA_JCH, exécute le protocole complet :
-lis `_local/bootstrap-context.md` (régénéré par `bin/dobby.sh` au lancement — **un seul fichier
-consolidé** : ADAPTER-PROMPT, SOUL, USER, TEAM/dobby, ROSTER, States actifs, TTD, MEMORY récent,
-scans projets + inbox). Si ce fichier n'existe pas (session manuelle ou `--quick`), lis
+AVANT ta première réponse dans une session PKA_JCH, exécute le protocole selon le mode
+choisi par `bin/dobby.sh` :
+
+- **`complet` (défaut)** : lis `_local/bootstrap-context.md` (régénéré par `bin/dobby.sh` au
+  lancement — **un seul fichier consolidé** : ADAPTER-PROMPT, SOUL, USER, TEAM/dobby, ROSTER,
+  States actifs, TTD, MEMORY récent, scans projets + inbox).
+- **`--quick`** : identité seulement (Config) — pour bonjour/test, pas de State.
+- **`--project 11_IOT` (ciblé)** : Config + `etat-projets.md` (one-pager) + arborescence +
+  `thread-*.md` du projet. C'est le mode par défaut recommandé quand on travaille sur UN projet.
+
+Si le fichier consolidé n'existe pas (session manuelle ou `--quick`), lis
 `docs/system/bootstrap-forced.md` et applique-le (SOUL.md, USER.md, State actifs,
 inbox `00_INBOX/`, MEMORY.md). Ne réponds pas à une tâche non triviale avant ces lectures.
+En mode ciblé : le `thread-*.md` est l'état vivant du projet, jamais l'`executive-summary.md`.
 Confirme l'activation avec TOOL / MODEL / TEAM / PROJETS / INBOX.
 
 ---

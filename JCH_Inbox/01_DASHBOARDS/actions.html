@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKA · Harnais Dobby — Atelier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231E1A17'/%3E%3Ctext x='8' y='11' font-size='7' text-anchor='middle' fill='%23C17F3A' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pka-theme.css">
+<style>
+  body { font-family: 'Space Grotesk', sans-serif; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .cockpit-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 48px; background: var(--fond-global); border-bottom: 1px solid var(--bordure); }
+  .cockpit-nav a { color: var(--texte-gris); text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 6px; }
+  .cockpit-nav a:hover { background: var(--carte-hover); color: var(--texte-clair); }
+  .cockpit-nav a.active { background: var(--ocre-glow); color: var(--ocre); }
+  .cockpit-nav .sep { width: 1px; background: var(--bordure); margin: 4px 6px; }
+  .actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .act { background: var(--carte-bg); border: 1px solid var(--bordure); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .act .h { display: flex; justify-content: space-between; align-items: center; }
+  .act .n { font-size: 15px; color: var(--texte-clair); }
+  .act .badges { display: flex; gap: 6px; }
+  .badge { font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--bordure); color: var(--texte-gris); }
+  .badge.dry { color: var(--ocre); border-color: var(--ocre); }
+  .badge.local { color: var(--rouge-alert); border-color: var(--rouge-alert); }
+  .act input, .act select { width: 100%; background: var(--fond-global); border: 1px solid var(--bordure); color: var(--texte-clair); border-radius: 6px; padding: 7px 9px; font-size: 13px; font-family: inherit; box-sizing: border-box; }
+  .act .lbl { font-size: 11px; color: var(--texte-gris); margin-top: 4px; }
+  .act button { background: var(--ocre); color: #1a1816; border: none; border-radius: 6px; padding: 8px 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .act button:hover { filter: brightness(1.1); }
+  .act .res { font-size: 11px; color: var(--texte-gris); font-family: 'IBM Plex Mono', monospace; white-space: pre-wrap; word-break: break-word; max-height: 120px; overflow: auto; }
+</style>
+</head>
+<body>
+<header class="pka-header">
+  <div>
+    <div class="pka-brand">PKA · <span>Harnais Dobby</span></div>
+    <div class="pka-subtitle">Atelier — le catalogue des opérations (actions-catalogue.json)</div>
+  </div>
+  <div class="pka-date mono" id="clock">—</div>
+</header>
+<nav class="cockpit-nav">
+  <a href="harnais.html">Cockpit</a>
+  <a href="ma-file.html">Ma file</a>
+  <a href="travaux.html">Travaux</a>
+  <a href="inbox.html">Inbox</a>
+  <a href="systeme.html">Système</a>
+  <a href="actions.html" class="active">Atelier</a>
+  <span class="sep"></span>
+  <a href="modeles.html">Modèles</a>
+  <a href="organigramme.html">Organigramme</a>
+  <a href="dobby-live.html">Dobby Live</a>
+  <a href="decouvertes.html">Découvertes</a>
+</nav>
+<main class="pka-shell">
+  <div class="actions" id="actions"><div class="rien">chargement…</div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function tick(){ $('clock').textContent = new Date().toLocaleString('fr-BE'); } tick(); setInterval(tick, 30000);
+
+function fieldHtml(id, name, spec){
+  const type = spec.type || 'string';
+  const required = spec.required ? ' required' : '';
+  const dv = spec.default !== undefined ? ` value="${esc(spec.default)}"` : '';
+  if (spec.enum) {
+    return `<div class="lbl">${esc(name)}</div><select id="p-${id}-${name}">${spec.enum.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+  }
+  const it = type === 'integer' ? 'number' : 'text';
+  const ph = required ? 'requis' : (spec.default !== undefined ? `défaut ${spec.default}` : 'optionnel');
+  return `<div class="lbl">${esc(name)}${required?' *':''}</div><input id="p-${id}-${name}" type="${it}" placeholder="${ph}"${dv}>`;
+}
+
+async function run(id, paramNames){
+  const params = {};
+  paramNames.forEach(n => { const el = $('p-'+id+'-'+n); if (el) params[n] = el.value; });
+  const resEl = $('res-'+id);
+  resEl.textContent = 'lancement…';
+  try {
+    const r = await fetch('/api/v1/actions/'+id, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(params) });
+    const d = await r.json();
+    if (d.ok && d.job_id) {
+      resEl.textContent = `job ${d.job_id}…`;
+      for (let i=0;i<30;i++){ await sleep(1000); const j = await fetch(`/api/v1/jobs/${d.job_id}`).then(r=>r.json()); if (j.job && j.job.state !== 'running'){ resEl.textContent = (j.job.state==='done'?'✓ ':'✗ ')+JSON.stringify(j.job.result).slice(0,400); return; } }
+      resEl.textContent = 'timeout';
+    } else { resEl.textContent = JSON.stringify(d).slice(0,400); }
+  } catch(e) { resEl.textContent = 'erreur : '+e; }
+}
+
+async function load(){
+  const d = await fetch('/api/v1/actions').then(r=>r.json());
+  const acts = d.actions || [];
+  $('actions').innerHTML = acts.map(a => {
+    const names = Object.keys(a.params || {});
+    const fields = names.map(n => fieldHtml(a.id, n, a.params[n])).join('');
+    const dry = a.dry_run_default ? '<span class="badge dry">dry-run défaut</span>' : '';
+    const perm = a.permission === 'local' ? '<span class="badge local">local</span>' : `<span class="badge">${esc(a.permission)}</span>`;
+    return `<div class="act">
+      <div class="h"><span class="n">${esc(a.label)}</span><span class="badges">${dry}${perm}</span></div>
+      <div style="font-size:11px;color:var(--texte-mute)">${esc(a.nature||'')} · <span class="mono">${esc(a.id)}</span></div>
+      ${fields}
+      <button onclick="run('${esc(a.id)}', ${JSON.stringify(names)})">Lancer</button>
+      <div class="res" id="res-${esc(a.id)}"></div>
+    </div>`;
+  }).join('');
+}
+load();
+</script>
+</body>
+</html>

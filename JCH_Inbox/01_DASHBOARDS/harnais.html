@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKA · Harnais Dobby — Cockpit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231E1A17'/%3E%3Ctext x='8' y='11' font-size='7' text-anchor='middle' fill='%23C17F3A' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lora:ital,wght@1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pka-theme.css">
+<style>
+  body { font-family: 'Space Grotesk', sans-serif; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  /* ── Priorité du jour ── */
+  .priorite { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 40px; }
+  .prio-card { background: var(--carte-bg); border: 1px solid var(--bordure); border-left: 4px solid var(--ocre); border-radius: 8px; padding: 18px 20px; }
+  .prio-card.p0 { border-left-color: var(--rouge-alert); }
+  .prio-card .tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ocre); }
+  .prio-card.p0 .tag { color: var(--rouge-alert); }
+  .prio-card .t { font-size: 15px; margin: 8px 0 6px; color: var(--texte-clair); }
+  .prio-card .m { font-size: 12px; color: var(--texte-gris); }
+  .rien { color: var(--texte-mute); font-size: 14px; font-style: italic; }
+
+  /* ── Grille cockpit ── */
+  .grid { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+  .zone { background: var(--carte-bg); border: 1px solid var(--bordure); border-radius: 8px; padding: 20px; }
+  .zone h3 { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texte-mute); margin: 0 0 14px; font-weight: 650; }
+
+  /* ── Stat tiles (radar) ── */
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat { background: var(--fond-global); border: 1px solid var(--bordure); border-radius: 6px; padding: 12px; }
+  .stat .v { font-size: 24px; font-weight: 600; color: var(--texte-clair); }
+  .stat .k { font-size: 10px; color: var(--texte-gris); text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat.warn .v { color: var(--ocre); }
+  .stat.alert .v { color: var(--rouge-alert); }
+  .stat.ok .v { color: var(--vert-ok); }
+
+  /* ── Boutons / actions ── */
+  .action { margin-bottom: 14px; }
+  .action .row { display: flex; gap: 8px; align-items: center; }
+  .action input, .action select { flex: 1; background: var(--fond-global); border: 1px solid var(--bordure); color: var(--texte-clair); border-radius: 6px; padding: 8px 10px; font-size: 13px; font-family: inherit; }
+  .action button { background: var(--ocre); color: #1a1816; border: none; border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .action button:hover { filter: brightness(1.1); }
+  .action .lbl { font-size: 13px; color: var(--texte-clair); margin-bottom: 6px; }
+  .action .res { font-size: 11px; color: var(--texte-gris); margin-top: 6px; font-family: 'IBM Plex Mono', monospace; white-space: pre-wrap; word-break: break-word; max-height: 160px; overflow: auto; }
+
+  /* ── Listes (inbox, livrables, jobs, validation) ── */
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 7px 0; border-bottom: 1px solid var(--bordure); }
+  .li:last-child { border-bottom: none; }
+  .li .n { color: var(--texte-clair); word-break: break-word; }
+  .li .s { color: var(--texte-mute); font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+  .pill { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--bordure); color: var(--texte-gris); }
+  .pill.await { color: var(--ocre); border-color: var(--ocre); }
+  .pill.blocked { color: var(--rouge-alert); border-color: var(--rouge-alert); }
+  .pill.done { color: var(--vert-ok); border-color: var(--vert-ok); }
+
+  /* ── Santé ── */
+  .sante .row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--bordure); }
+  .sante .row:last-child { border-bottom: none; }
+  .sante .k { color: var(--texte-gris); }
+  .sante .v { color: var(--texte-clair); font-family: 'IBM Plex Mono', monospace; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; margin-right: 6px; }
+  .dot.on { background: var(--vert-ok); }
+  .dot.off { background: var(--rouge-alert); }
+
+  /* ── Nav cockpit ── */
+  .cockpit-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 48px; background: var(--fond-global); border-bottom: 1px solid var(--bordure); }
+  .cockpit-nav a { color: var(--texte-gris); text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 6px; }
+  .cockpit-nav a:hover { background: var(--carte-hover); color: var(--texte-clair); }
+  .cockpit-nav a.active { background: var(--ocre-glow); color: var(--ocre); }
+
+  .foot-note { margin-top: 28px; color: var(--texte-mute); font-size: 11px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header class="pka-header">
+  <div>
+    <div class="pka-brand">PKA · <span>Harnais Dobby</span></div>
+    <div class="pka-subtitle">Cockpit — qu'est-ce qui m'attend, là, maintenant ?</div>
+  </div>
+  <div class="pka-date mono" id="clock">—</div>
+</header>
+
+<nav class="cockpit-nav">
+  <a href="harnais.html" class="active">Cockpit</a>
+  <a href="ma-file.html">Ma file</a>
+  <a href="travaux.html">Travaux</a>
+  <a href="inbox.html">Inbox</a>
+  <a href="systeme.html">Système</a>
+  <a href="actions.html">Atelier</a>
+  <span class="sep"></span>
+  <a href="modeles.html">Modèles</a>
+  <a href="organigramme.html">Organigramme</a>
+  <a href="dobby-live.html">Dobby Live</a>
+  <a href="decouvertes.html">Découvertes</a>
+</nav>
+
+<main class="pka-shell">
+
+  <!-- ZONE 1 · Priorité du jour -->
+  <section>
+    <div class="pka-section-title"><span>① Priorité du jour — 3 cartes max</span><span id="prio-count"></span></div>
+    <div class="priorite" id="priorite"><div class="rien">chargement…</div></div>
+  </section>
+
+  <div class="grid">
+
+    <!-- Colonne 1 -->
+    <div class="col">
+      <!-- ZONE 2 · Radar -->
+      <section class="zone" style="margin-bottom:18px;">
+        <h3>② Radar — l'état en un coup d'œil</h3>
+        <div class="stats" id="radar"></div>
+      </section>
+      <!-- ZONE 7 · Santé harnais -->
+      <section class="zone">
+        <h3>⑦ Santé harnais</h3>
+        <div class="sante" id="sante">chargement…</div>
+      </section>
+    </div>
+
+    <!-- Colonne 2 -->
+    <div class="col">
+      <!-- ZONE 3 · Commandes -->
+      <section class="zone" style="margin-bottom:18px;">
+        <h3>③ Commandes — 5 boutons self-service</h3>
+        <div id="commandes"></div>
+      </section>
+      <!-- ZONE 5 · Activité -->
+      <section class="zone">
+        <h3>⑤ Activité — fil d'exécution</h3>
+        <div class="list" id="activite">chargement…</div>
+      </section>
+    </div>
+
+    <!-- Colonne 3 -->
+    <div class="col">
+      <!-- ZONE 4 · File de validation -->
+      <section class="zone" style="margin-bottom:18px;">
+        <h3>④ En validation — attend JC</h3>
+        <div class="list" id="validation">chargement…</div>
+      </section>
+      <!-- ZONE 8 · Inbox -->
+      <section class="zone" style="margin-bottom:18px;">
+        <h3>⑧ Inbox — à router</h3>
+        <div class="list" id="inbox">chargement…</div>
+      </section>
+      <!-- ZONE 6 · Livrables -->
+      <section class="zone">
+        <h3>⑥ Derniers livrables</h3>
+        <div class="list" id="livrables">chargement…</div>
+      </section>
+    </div>
+
+  </div>
+
+  <div class="foot-note mono">harnais Dobby · cockpit v1 · données live 127.0.0.1:8787 · rafraîchi automatiquement</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function j(url) {
+  try { const r = await fetch(url); return await r.json(); }
+  catch (e) { return { ok: false, error: String(e) }; }
+}
+
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ── Horloge ── */
+function tick() { $('clock').textContent = new Date().toLocaleString('fr-BE'); }
+tick(); setInterval(tick, 30000);
+
+/* ── Radar ── */
+function renderRadar(health, cards) {
+  const awaiting = cards.filter(c => (c.labels||[]).includes('en-attente-jch')).length;
+  const blocked = cards.filter(c => (c.labels||[]).includes('bloqué')).length;
+  const inboxPending = health.inboxPending ?? '—';
+  const projects = health.projectsActive ?? '—';
+  const team = health.teamActive ?? '—';
+  const tiles = [
+    { k: 'Projets actifs', v: projects, cls: 'ok' },
+    { k: 'Équipe', v: team, cls: '' },
+    { k: 'Inbox en attente', v: inboxPending, cls: inboxPending > 0 ? 'warn' : 'ok' },
+    { k: 'En validation (JC)', v: awaiting, cls: awaiting > 0 ? 'warn' : 'ok' },
+    { k: 'Bloquées', v: blocked, cls: blocked > 0 ? 'alert' : 'ok' },
+    { k: 'Coût 7j', v: '', cls: '' },
+  ];
+  $('radar').innerHTML = tiles.map(t => `<div class="stat ${t.cls}"><div class="v">${t.v}</div><div class="k">${t.k}</div></div>`).join('');
+  // coût 7j rempli par renderSante (cache)
+}
+
+/* ── Priorité du jour ── */
+function renderPriorite(cards) {
+  const order = { 'P0': 0, 'P1': 1, 'P2': 2, 'P3': 3, 'P4': 4, 'P5': 5, 'P6': 6, 'P7': 7, 'P8': 8, 'P9': 9, 'P10': 10 };
+  const active = cards.filter(c => c.status !== 'Termine');
+  const hot = active.filter(c => (c.labels||[]).includes('en-attente-jch') || (c.labels||[]).includes('bloqué') || /^P[01]$/.test(c.priority||''));
+  hot.sort((a,b) => (order[a.priority]??99) - (order[b.priority]??99));
+  const top = hot.slice(0, 3);
+  $('prio-count').textContent = top.length ? `${top.length} priorité(s)` : '';
+  if (!top.length) { $('priorite').innerHTML = '<div class="rien">Rien ne bloque. ✅</div>'; return; }
+  $('priorite').innerHTML = top.map(c => {
+    const p0 = (c.priority||'') === 'P0';
+    return `<div class="prio-card ${p0?'p0':''}">
+      <div class="tag">${esc(c.priority)} · ${esc(c.project)}</div>
+      <div class="t">${esc(c.title)}</div>
+      <div class="m">${esc(c.owner)} — ${(c.labels||[]).includes('bloqué') ? '⚠️ bloqué' : 'en attente JC'}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ── En validation ── */
+function renderValidation(cards) {
+  const awaiting = cards.filter(c => c.status !== 'Termine' && (c.labels||[]).includes('en-attente-jch'));
+  if (!awaiting.length) { $('validation').innerHTML = '<div class="rien">Rien en attente de toi.</div>'; return; }
+  $('validation').innerHTML = awaiting.map(c =>
+    `<div class="li"><span class="n">${esc(c.title)}</span><span class="s">${esc(c.project)} · ${esc(c.priority)}</span></div>`
+  ).join('');
+}
+
+/* ── Inbox ── */
+function renderInbox(items) {
+  const files = (items||[]).filter(i => i.type === 'file');
+  if (!files.length) { $('inbox').innerHTML = '<div class="rien">Inbox vide.</div>'; return; }
+  $('inbox').innerHTML = files.map(i =>
+    `<div class="li"><span class="n">${esc(i.name)}</span><span class="s">${esc(i.path)}</span></div>`
+  ).join('');
+}
+
+/* ── Livrables ── */
+function renderLivrables(items) {
+  const files = (items||[]).filter(i => i.type === 'file').slice(0, 8);
+  if (!files.length) { $('livrables').innerHTML = '<div class="rien">Aucun livrable récent.</div>'; return; }
+  $('livrables').innerHTML = files.map(i =>
+    `<div class="li"><span class="n">${esc(i.name)}</span><span class="s">${new Date((i.modified||0)*1000).toLocaleDateString('fr-BE')}</span></div>`
+  ).join('');
+}
+
+/* ── Activité (jobs) ── */
+function renderActivite(jobs) {
+  const list = (jobs||[]).slice(-12).reverse();
+  if (!list.length) { $('activite').innerHTML = '<div class="rien">Aucune exécution récente.</div>'; return; }
+  $('activite').innerHTML = list.map(j => {
+    const pill = j.state === 'done' ? 'done' : j.state === 'error' ? 'blocked' : 'await';
+    const label = j.state === 'done' ? '✓' : j.state === 'error' ? '✗' : '…';
+    return `<div class="li"><span class="n">${esc(j.action)} <span class="pill ${pill}">${label} ${esc(j.state)}</span></span><span class="s mono">${j.id}</span></div>`;
+  }).join('');
+}
+
+/* ── Santé ── */
+function renderSante(m1, providers, cost) {
+  const m1on = m1.online === true;
+  const rows = [
+    { k: 'M1 (headless)', v: `<span class="dot ${m1on?'on':'off'}"></span>${m1on ? 'en ligne' : 'hors ligne'}` },
+    { k: 'Providers', v: `${(providers||[]).length} suivis` },
+    { k: 'Appels LLM', v: cost.calls ?? '—' },
+    { k: 'Coût 7j', v: cost.cost_7d != null ? `${cost.cost_7d} $` : '—' },
+    { k: 'Coût 30j', v: cost.cost_30d != null ? `${cost.cost_30d} $` : '—' },
+    { k: 'Tokens in/out', v: `${cost.tokens_in ?? '—'} / ${cost.tokens_out ?? '—'}` },
+  ];
+  $('sante').innerHTML = rows.map(r => `<div class="row"><span class="k">${r.k}</span><span class="v">${r.v}</span></div>`).join('');
+  // injecte le coût 7j dans le radar
+  const tile = document.querySelector('#radar .stat:last-child .v');
+  if (tile && cost.cost_7d != null) tile.textContent = `${cost.cost_7d} $`;
+}
+
+/* ── Commandes (5 boutons) ── */
+function renderCommandes(actions) {
+  const pick = ['inbox.route','transcript','doc.print','search','session.save'];
+  const map = {}; (actions||[]).forEach(a => map[a.id] = a);
+
+  $('commandes').innerHTML = `
+    <div class="action">
+      <div class="lbl">Router l'inbox <span class="mono" style="color:var(--texte-mute)">(dry-run par défaut)</span></div>
+      <div class="row">
+        <select id="route-mode"><option value="dry-run">dry-run</option><option value="apply">appliquer</option><option value="archive">archiver</option></select>
+        <button onclick="goRoute()">Router</button>
+      </div>
+      <div class="res" id="res-route"></div>
+    </div>
+    <div class="action">
+      <div class="lbl">Transcrire une vidéo</div>
+      <div class="row">
+        <input id="trans-url" placeholder="URL YouTube…">
+        <button onclick="goTranscript()">Transcrire</button>
+      </div>
+      <div class="res" id="res-trans"></div>
+    </div>
+    <div class="action">
+      <div class="lbl">Imprimer <span class="mono" style="color:var(--texte-mute)">(dry-run, EPSON)</span></div>
+      <div class="row">
+        <input id="print-file" placeholder="chemin du fichier…">
+        <button onclick="goPrint()">Aperçu</button>
+      </div>
+      <div class="res" id="res-print"></div>
+    </div>
+    <div class="action">
+      <div class="lbl">Rechercher</div>
+      <div class="row">
+        <input id="search-q" placeholder="terme…">
+        <button onclick="goSearch()">Chercher</button>
+      </div>
+      <div class="res" id="res-search"></div>
+    </div>
+    <div class="action">
+      <div class="lbl">Sauvegarder la session</div>
+      <div class="row">
+        <button onclick="goSave()" style="flex:1">Ouvrir /save</button>
+      </div>
+      <div class="res" id="res-save"></div>
+    </div>
+  `;
+}
+
+async function runAction(id, params, resId) {
+  const el = $(resId);
+  el.textContent = 'lancement…';
+  try {
+    const r = await fetch(`/api/v1/actions/${id}`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(params||{}) });
+    const d = await r.json();
+    if (d.ok && d.job_id) {
+      el.textContent = `job ${d.job_id} en cours…`;
+      const job = await pollJob(d.job_id);
+      if (job && job.state === 'done') el.textContent = '✓ ' + JSON.stringify(job.result).slice(0, 500);
+      else el.textContent = job ? `${job.state} ${JSON.stringify(job.result).slice(0,300)}` : 'timeout';
+    } else {
+      el.textContent = JSON.stringify(d).slice(0, 500);
+    }
+  } catch (e) { el.textContent = 'erreur : ' + e; }
+}
+
+async function pollJob(id) {
+  for (let i=0;i<30;i++) { await sleep(1000); const r = await j(`/api/v1/jobs/${id}`); if (r.job && r.job.state !== 'running') return r.job; }
+  return { state: 'timeout' };
+}
+
+function goRoute() { runAction('inbox.route', { mode: $('route-mode').value }, 'res-route'); }
+function goTranscript() { const u = $('trans-url').value.trim(); if (!u) { $('res-trans').textContent = 'URL requise'; return; } runAction('transcript', { url: u }, 'res-trans'); }
+function goPrint() { const f = $('print-file').value.trim(); if (!f) { $('res-print').textContent = 'chemin requis'; return; } runAction('doc.print', { file: f }, 'res-print'); }
+async function goSearch() {
+  const q = $('search-q').value.trim(); if (!q) { $('res-search').textContent = 'terme requis'; return; }
+  const d = await j(`/api/v1/search?q=${encodeURIComponent(q)}&scope=file,wiki`);
+  const w = (d.wiki && d.wiki.results || []).length, f = (d.files && d.files.results || []).length;
+  $('res-search').textContent = `✓ ${f} fichier(s), ${w} wiki → ${JSON.stringify((d.files?.results||[]).slice(0,3).map(x=>x.path)).slice(0,300)}`;
+}
+function goSave() { runAction('session.save', {}, 'res-save'); }
+
+/* ── Chargement principal ── */
+async function load() {
+  const [health, cards, actions, jobs, latest, inbox, m1, providers, cost] = await Promise.all([
+    j('/api/health'), j('/api/kanban/cards'), j('/api/v1/actions'), j('/api/v1/jobs'),
+    j('/api/latest'), j('/api/inbox'), j('/api/m1-status'), j('/api/provider-balances'), j('/api/cost'),
+  ]);
+  const cardList = (cards.cards || []);
+  renderRadar(health, cardList);
+  renderPriorite(cardList);
+  renderValidation(cardList);
+  renderInbox(inbox.items || []);
+  renderLivrables(latest.items || []);
+  renderActivite(jobs.jobs || []);
+  renderSante(m1, providers.providers || [], cost);
+  renderCommandes(actions.actions || []);
+}
+
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@ Convertit proprement en PDF (pandoc + xelatex, gestion CJK + nettoyage des glyph
 non rendus) puis imprime via `lp`. Recto seul par défaut.
 
 Règle durable (JC, 2026-11-12, mise à jour 2026-11-23) : l'impression PKA se fait TOUJOURS
-sur l'EPSON ET-8550, en recto seulement. File par défaut : EPSON_ET_8550_Series_3 (réseau ipp://).
+sur l'EPSON ET-8550, en recto seulement. File par défaut : EPSON_ET_8550_Series (USB).
 ⚠️ L'EPSON est en réseau, IP DHCP instable (.65 → .71 → .75 le 23/11, MAC d4:80:8b:a6:f1:c4) — réserver l'IP en DHCP.
 Pages imprimées dans l'ordre naturel (1 → N, `outputorder=normal`), jamais en ordre inverse.
 
@@ -31,7 +31,7 @@ from pathlib import Path
 PDF_ENGINE = "xelatex"
 MAIN_FONT = "Helvetica"
 CJK_FONT = "PingFang SC"
-DEFAULT_PRINTER = "EPSON_ET_8550_Series_3"  # EPSON en réseau (ipp://192.168.129.75). ⚠️ IP DHCP instable → réserver en DHCP. Series (usb://) et Series_2 (ippusb://) sont mortes en réseau.
+DEFAULT_PRINTER = "EPSON_ET_8550_Series"  # EPSON en USB (usb://EPSON/ET-8550 Series, serial 583838473039373521) — bascule WiFi→USB le 27/11 (Epson hors WiFi). Series_3 (ipp://192.168.129.200) morte en réseau.
 
 # Glyphes souvent absents de Helvetica/AAT — remplacés dans les formats texte
 REPLACEMENTS = {

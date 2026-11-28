@@ -33,7 +33,9 @@
     { "id": "phi4:latest", "provider": "ollama-m1", "role": "scientifique", "ctx": "32K", "tags": ["scientifique", "medical", "bio", "local"], "usage": "Diagnostics, bio, analyses IVDR" },
     { "id": "mxbai-embed-large", "provider": "ollama-m1", "role": "embedding", "ctx": "n/a", "tags": ["embedding", "rag", "local"], "usage": "Embeddings — RAG local, recherche sémantique docs" },
     { "id": "qwen3.6:latest", "provider": "ollama-m5", "role": "general-local-m5", "ctx": "32K", "tags": ["general", "local", "m5"], "usage": "Usage M5 sans réseau" },
-    { "id": "gemma4:latest", "provider": "ollama-m5", "role": "leger-local-m5", "ctx": "8K", "tags": ["leger", "local", "m5"], "usage": "Alternative locale rapide" }
+    { "id": "gemma4:latest", "provider": "ollama-m5", "role": "leger-local-m5", "ctx": "8K", "tags": ["leger", "local", "m5"], "usage": "Alternative locale rapide" },
+    { "id": "gpt-6.1-sol", "provider": "openai", "role": "general-cloud", "ctx": "128K", "tags": ["general", "cloud", "raisonnement"], "usage": "GPT-6.1 Sol — généraliste cloud (launcher OpenAI)" },
+    { "id": "kimi-k3", "provider": "kimi", "role": "general-cloud", "ctx": "128K", "tags": ["general", "cloud", "chinois", "traduction"], "usage": "Kimi K3.1 Pro — Moonshot (launcher Kimi)" }
   ],
   "routing": [
     { "task": "redaction-editoriale", "keywords": ["article", "redaction", "editorial", "blog", "wildlens", "arteon", "contenu photo", "story"], "primary": "claude-sonnet", "fallback": ["deepseek-v4-flash", "mistral-nemo:latest"], "note": "Écriture éditoriale — Claude le meilleur" },

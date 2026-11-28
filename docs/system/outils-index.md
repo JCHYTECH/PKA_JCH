@@ -165,6 +165,7 @@
 
 - **FlareSolverr** (Docker, port 8191) — Proxy anti-Cloudflare JS Challenge. `POST http://localhost:8191/v1`. Usage : curl → FlareSolverr → site protégé.
 - **@playwright/mcp** (Node.js, npm global) — Navigateur Chromium headless pilotable via MCP. Contourne Cloudflare + interactions AJAX (dropdowns, formulaires). Configuré dans `~/.deepseek/config.toml`.
+- `scripts/instagram_reel_ocr.py` — **Capture reel Instagram public sans login** (yt-dlp + ffmpeg + tesseract) : caption + texte incrusté (OCR frames) → `.md` dans `tmp/instagram-reels/`. Skill `instagram-reel-ocr`. Usage : `python3 scripts/instagram_reel_ocr.py "<URL>" [--fps 2] [--scale 1080] [--keep]`.
 - Docker: `docker run -d --name flaresolverr --restart unless-stopped -p 8191:8191 flaresolverr/flaresolverr:latest`
 - MCP: `npx -y @playwright/mcp --browser chromium --headless --isolated`
 - Brief: `TEAM_Inbox/2026-06-21_dobby_brief-forge_cloudflare-bypass-tools.md`

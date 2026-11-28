@@ -1,14 +1,14 @@
 # 🔔 Watch-INBOX Alert — 2026-11-26
 
-> **Forge 🔨** — Surveillance automatique — 2026-11-26T15:33:00
+> **Forge 🔨** — Surveillance automatique — 2026-11-26T21:11:49
 
 ## Nouveau fichier détecté
 
 | Propriété | Valeur |
 |-----------|--------|
-| **Chemin** | `JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/_done/2026-11-26_142720_contact.md` |
+| **Chemin** | `JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/2026-11-26_155748_info.md` |
 | **Taille** | 237 octets (237 octets) |
-| **Détecté le** | 2026-11-26T15:33:00 |
+| **Détecté le** | 2026-11-26T21:11:49 |
 
 ## Action suggérée
 
@@ -24,4 +24,4 @@ Cette alerte est générée automatiquement par `pka-watch-inbox`.
 Pour désactiver : `launchctl unload _local/launchd-plists/com.dobby.pka-watch-inbox.plist`
 
 ---
-*Fichier auto-généré — 2026-11-26T15:33:00*
+*Fichier auto-généré — 2026-11-26T21:11:49*

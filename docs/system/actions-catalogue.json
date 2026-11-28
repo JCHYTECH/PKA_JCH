@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "description": "Catalogue déclaratif des actions du harnais Dobby — source unique (décision A3). 8 actions en Phase 1 ; le catalogue est ouvert : on ajoute sans toucher au code.",
+  "actions": [
+    {
+      "id": "inbox.route",
+      "label": "Router l'inbox",
+      "nature": "structurel",
+      "permission": "workspace",
+      "dry_run_default": true,
+      "runner": "bin/pka-route",
+      "params": {
+        "mode": {"type": "string", "enum": ["dry-run", "apply", "archive"], "default": "dry-run"}
+      }
+    },
+    {
+      "id": "transcript",
+      "label": "Transcrire une vidéo",
+      "nature": "fonctionnel",
+      "permission": "local",
+      "dry_run_default": false,
+      "runner": "bin/pka-transcript",
+      "params": {
+        "url": {"type": "string", "required": true},
+        "model": {"type": "string", "default": "small"},
+        "lang": {"type": "string", "default": "fr"}
+      }
+    },
+    {
+      "id": "doc.print",
+      "label": "Imprimer un document",
+      "nature": "fonctionnel",
+      "permission": "local",
+      "dry_run_default": true,
+      "runner": "bin/pka-print",
+      "params": {
+        "file": {"type": "string", "required": true},
+        "copies": {"type": "integer", "default": 1}
+      }
+    },
+    {
+      "id": "search",
+      "label": "Rechercher",
+      "nature": "fonctionnel",
+      "permission": "read",
+      "dry_run_default": false,
+      "runner": "handler:search",
+      "params": {
+        "q": {"type": "string", "required": true},
+        "scope": {"type": "string", "default": "file,wiki"}
+      }
+    },
+    {
+      "id": "session.save",
+      "label": "Sauvegarder la session",
+      "nature": "organisationnel",
+      "permission": "local",
+      "dry_run_default": false,
+      "runner": "handler:session_save",
+      "params": {}
+    },
+    {
+      "id": "model.launch",
+      "label": "Lancer un modèle",
+      "nature": "fonctionnel",
+      "permission": "local",
+      "dry_run_default": false,
+      "runner": "handler:model_launch",
+      "params": {
+        "model": {"type": "string", "required": true}
+      }
+    },
+    {
+      "id": "status",
+      "label": "État du système",
+      "nature": "ergonomique",
+      "permission": "read",
+      "dry_run_default": false,
+      "runner": "handler:status",
+      "params": {}
+    },
+    {
+      "id": "daily.note",
+      "label": "Ajouter une note quotidienne",
+      "nature": "organisationnel",
+      "permission": "workspace",
+      "dry_run_default": false,
+      "runner": "handler:daily_note",
+      "params": {
+        "title": {"type": "string", "required": true},
+        "content": {"type": "string", "required": true}
+      }
+    }
+  ]
+}
