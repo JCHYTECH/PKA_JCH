@@ -100,6 +100,13 @@ Le flux naturel : **[[Argus]] → validation JCH → [[Lynx]]**
 | Plugins Lightroom | `06_PHOTO_NATURE/tech/plugins/` |
 | Base de données critiques | `05_PHOTO_AI_JURY/argus_critique.db` |
 
+## Convention presets — masques & suffixe `-M`
+
+- Preset **global seul** → `Nom.xmp` (réglages globaux uniquement).
+- Preset **à masques** → `Nom-M.xmp` (suffixe `-M` dans le nom de fichier **ET** le `<dc:title>`), accompagné d'un sidecar structuré `Nom-masks.yaml`.
+- Le YAML décrit les masques locaux selon un schéma fixe : `type` / `inverted` / `intersect` / `placement` / `settings`. Raison : un XMP global ne porte pas les masques, et le MCP `set_develop_settings` est limité au global (allowlist 104 clés).
+- Cible niveau 2 : un preset à masques **créé dans Lightroom** (cocher « Masquage ») porte de vrais masques IA adaptatifs (Sujet/Ciel/Arrière-plan) → le MCP peut alors l'appliquer par `apply_develop_preset`.
+
 ## Skill associé
 
 `~/.claude/skills/photo-analyse-wildlife/` — workflow complet : couleur, PDF, XMP

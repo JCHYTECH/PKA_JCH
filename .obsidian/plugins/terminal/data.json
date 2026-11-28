@@ -174,7 +174,7 @@
       ],
       "environment": [],
       "executable": "/bin/zsh",
-      "followTheme": true,
+      "followTheme": false,
       "name": "",
       "platforms": {
         "darwin": true
@@ -188,7 +188,32 @@
         "SIGTERM"
       ],
       "terminalOptions": {
-        "documentOverride": null
+        "documentOverride": null,
+        "theme": {
+          "background": "#CFE8CF",
+          "black": "#1B2A1B",
+          "blue": "#1565C0",
+          "brightBlack": "#6B806B",
+          "brightBlue": "#1E88E5",
+          "brightCyan": "#00ACC1",
+          "brightGreen": "#43A047",
+          "brightMagenta": "#AB47BC",
+          "brightRed": "#E53935",
+          "brightWhite": "#FFFFFF",
+          "brightYellow": "#C9A100",
+          "cursor": "#1B2A1B",
+          "cursorAccent": "#CFE8CF",
+          "cyan": "#00838F",
+          "foreground": "#1B2A1B",
+          "green": "#2E7D32",
+          "magenta": "#8E24AA",
+          "red": "#C62828",
+          "selectionBackground": "#A8D5A8",
+          "selectionForeground": "#1B2A1B",
+          "selectionInactiveBackground": "#BFE0BF",
+          "white": "#455A45",
+          "yellow": "#A07400"
+        }
       },
       "type": "integrated",
       "win32Backend": "conpty"
