@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré à chaque `/save` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main hors `/save` : la source de vérité reste les thread files + `etat-projets.md`.
-> `last_updated: 2026-11-25 · by: deepseek-v4-pro` — audit skills 73→50 (AI_IT_TOOLS) + reMarkable USB SOP/ADR (WILDNEXUS) + comparatif modèles M1
+> `last_updated: 2026-11-29 · by: deepseek-v4-pro` — reel WildLens « Stillness » finalisé + gabarit de production (ARTEON)
 
 ## 01_AI_IT_TOOLS
 
@@ -35,6 +35,7 @@ Source : `02_ARTEON/thread-arteon.md`
 - [ ] **P8 · M1 test aveugle · (JC + Dobby)** Correction manuelle de 16 photos (sélection `strategy/m1-test-aveugle-selection.md`) + jugement en aveugle ~5 photographes — critère « pire+indifférent » ≤ 50 % sinon stop. Préalables : mapping `LrC to-NN` → RAW `~/Pictures/` (JC fournit, ou correction directe dans Lightroom) ; trancher Nocturne (absent du corpus) + Golden hour (partiel). Découle du conseil `TEAM_Inbox/2026-11-16_dobby_conseil_correction-photo.md` (NO-GO service, GO conditionnel).
 - [ ] **P9 · — · (JC + Dobby)** Choisir le tireur (compétence impression) — JC : s'associer à un pro du tirage ; Dobby : fournisseur white-label maintenant (coût unitaire + clause défauts), association différée post-édition #1 + apport marché B2B. Gate trafic avant galerie (2 000 visites qualifiées / 60 j)
 - [ ] **P10 · — · (Dobby)** Tester l'édition #1 en pré-vente bornée (coût ~300–400 €, kill criteria : ≥ 8 préventes = GO) — uniquement après presets + WildLens
+- [ ] **P1 · — · (Forge + Dobby)** Publier le reel « Stillness » — héberger la vidéo + étendre `instagram_post.py` au format REELS ; renseigner le lien en bio
 
 ## 05_PHOTO_AI_JURY
 
