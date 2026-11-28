@@ -71,6 +71,8 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 - [ ] **P0 · 15/12 · (Dobby + JC)** Installer et tester l'ensemble dans Lupo.
 - [ ] **À réception · (JC + Dobby)** Confirmer le second ZBDongle-E puis documenter son installation ; ne pas rouvrir pour autant le gel serre/maison.
 - [ ] **P2 · quand JC voudra · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz (compatibilité WiFi, flash, interface web) → `cozmo-reborn/README.md` (fichier de travail) + `karotz-reborn/resurrection-karotz-2026-11-09.md`.
+- [ ] **P2 · avant achat · (JC + Dobby)** Acheter des prises Zigbee IKEA TRETAKT (bureau + van) — remplacent HS100/Tuya (cloud-only, non pilotables par Dobby). Appairer : bureau → RPi Home (`192.168.129.57`), van → RPi Lupo. Vérifier le dongle Zigbee du van.
+- [ ] **P2 · quand JC voudra · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisation : couper la prise IKEA (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Vérifier la compatibilité BLE du modèle.
 
 ## TTD — Done
 

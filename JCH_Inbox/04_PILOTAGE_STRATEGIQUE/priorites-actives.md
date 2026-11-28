@@ -1,3 +1,4 @@
+<!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # Priorités actives — Portefeuille PKA_JCH
 
 > Dernière mise à jour : 2026-11-26 — Dobby 🦉 — RPi Lupo booté + HA en ligne (25/11) ; statuts v3 + pacte v4 VETALYX finalisés (24/11, DIAHO observateur) ; Future Invest réactivé (21/11)
