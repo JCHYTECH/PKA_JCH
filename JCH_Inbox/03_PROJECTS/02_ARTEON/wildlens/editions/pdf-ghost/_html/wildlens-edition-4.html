@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"/><title>WildLens — Édition #4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><style>/* WildLens — thème ARTEON
+   Ivoire #F8F5F0 · Noir Terrain #0D0B09 · Vert Terrain #3D5A3E
+   Titres : Space Grotesk · Corps : Lora · Meta : IBM Plex Mono
+   Angles nets (border-radius: 0) — la photo porte la couleur. */
+
+:root {
+    --sans: "Aptos", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, "Consolas", monospace;
+    --gh-font-heading: var(--sans);
+    --gh-font-body: var(--sans);
+    --ivoire: #DAD6CC;
+    --noir:   #0D0B09;
+    --vert:   #3D5A3E;
+    --sable:  #CBC4B7;
+    --gris:   #6B6560;
+    --ocre:   #C17F3A;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+    margin: 0;
+    background: var(--ivoire);
+    color: var(--noir);
+    font-family: var(--gh-font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--gh-font-heading);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--noir);
+    margin: 0 0 0.6em;
+}
+
+a { color: var(--vert); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ——— En-tête ——— */
+.site-header { border-bottom: 1px solid var(--sable); }
+.header-inner {
+    max-width: 1100px; margin: 0 auto; padding: 24px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+}
+.site-title {
+    font-family: var(--sans);
+    font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em;
+    color: var(--noir);
+}
+.site-title:hover { text-decoration: none; color: var(--noir); }
+.site-title::after {
+    content: ""; display: block; height: 2px; width: 100%;
+    background: var(--vert); margin-top: 2px;
+}
+.site-logo img { max-height: 40px; }
+.site-nav { display: flex; gap: 28px; }
+.site-nav a {
+    font-family: var(--sans);
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gris);
+}
+.site-nav a:hover { color: var(--vert); text-decoration: none; }
+
+/* ——— Contenu ——— */
+.site-main { max-width: 760px; margin: 0 auto; padding: 48px 32px 80px; }
+
+/* ——— Index ——— */
+.index-hero { padding: 48px 0 40px; border-bottom: 1px solid var(--sable); margin-bottom: 48px; }
+.hero-title { font-size: clamp(2.4rem, 6vw, 3.6rem); letter-spacing: -0.03em; margin-bottom: 12px; }
+.hero-desc {
+    font-family: var(--sans); font-style: italic;
+    color: var(--gris); font-size: 1.15rem; max-width: 560px; margin: 0;
+}
+.post-list { display: flex; flex-direction: column; gap: 56px; }
+.post-card-image { display: block; margin-bottom: 20px; }
+.post-card-image img { width: 100%; }
+.post-card-date {
+    font-family: var(--mono);
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gris);
+}
+.post-card-title { font-size: 1.7rem; margin: 8px 0 10px; }
+.post-card-title a { color: var(--noir); }
+.post-card-title a:hover { color: var(--vert); text-decoration: none; }
+.post-card-excerpt { color: var(--gris); margin: 0 0 12px; }
+.post-card-link {
+    font-family: var(--sans);
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.03em;
+}
+.post-card--featured { border-bottom: 2px solid var(--noir); padding-bottom: 48px; }
+.post-card--featured .post-card-title { font-size: 2rem; }
+
+/* ——— Post ——— */
+.post-header { margin-bottom: 40px; }
+.post-date {
+    font-family: var(--sans);
+    font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--gris);
+    display: block; margin-top: 8px;
+}
+.post-title { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; margin: 12px 0 0; }
+.post-excerpt { color: var(--gris); font-style: italic; margin: 16px 0 0; }
+.post-feature { margin: 0 0 40px; }
+.post-feature img { width: 100%; }
+.post-feature figcaption {
+    font-family: var(--mono); font-size: 0.75rem;
+    color: var(--gris); padding: 10px 0 0;
+}
+.post-content { font-size: 1.0625rem; }
+.post-content p { margin: 0 0 1.5em; }
+.post-content h2 {
+    font-size: 1.35rem; margin: 2.2em 0 0.7em;
+    padding-top: 1em; border-top: 1px solid var(--sable);
+}
+.post-content h3 { font-size: 1.15rem; margin: 1.8em 0 0.6em; }
+.post-content em { font-style: italic; }
+.post-content strong { font-weight: 600; }
+.post-content blockquote {
+    margin: 2.5em 0; padding: 8px 0 8px 24px;
+    border-left: 4px solid var(--vert);
+    font-size: 1.2em; line-height: 1.5;
+    font-style: italic; color: var(--noir);
+}
+.post-content blockquote p { margin: 0; }
+.post-content blockquote strong {
+    font-family: var(--sans);
+    font-weight: 700; font-style: normal;
+    color: var(--vert);
+}
+.post-content ul, .post-content ol { padding-left: 1.4em; margin: 0 0 1.5em; }
+.post-content li { margin: 0.3em 0; }
+.post-content hr { border: none; border-top: 1px solid var(--sable); margin: 2.5em 0; }
+.post-content a { border-bottom: 1px solid var(--vert); }
+.post-content a:hover { text-decoration: none; border-bottom-width: 2px; }
+
+/* ——— Koenig cards (largeurs wide/full — requis Ghost) ——— */
+.kg-width-wide { width: min(960px, 100%); margin-left: auto; margin-right: auto; }
+.kg-width-full { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+
+.post-tags { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+.tag {
+    font-family: var(--mono);
+    font-size: 0.72rem; color: var(--vert);
+    border: 1px solid var(--vert); padding: 4px 10px;
+}
+.tag:hover { background: var(--vert); color: var(--ivoire); text-decoration: none; }
+
+/* ——— Abonnement ——— */
+.subscribe { margin-top: 80px; padding: 48px 0; border-top: 2px solid var(--noir); }
+.subscribe h2 { font-size: 1.6rem; }
+.subscribe p { color: var(--gris); margin: 0 0 24px; }
+.subscribe form { display: flex; gap: 12px; flex-wrap: wrap; }
+.subscribe input[type="email"] {
+    flex: 1; min-width: 240px;
+    padding: 14px 16px; font-size: 1rem;
+    font-family: var(--sans);
+    background: #fff; border: 1px solid var(--noir);
+    border-radius: 0;
+}
+.subscribe button {
+    padding: 14px 28px; font-size: 0.9rem;
+    font-family: var(--sans); font-weight: 600;
+    background: var(--vert); color: #fff; border: 1px solid var(--vert);
+    border-radius: 0; cursor: pointer; letter-spacing: 0.02em;
+}
+.subscribe button:hover { background: var(--noir); border-color: var(--noir); }
+
+/* ——— Pied de page ——— */
+.site-footer { border-top: 1px solid var(--sable); margin-top: 80px; }
+.footer-inner {
+    max-width: 1100px; margin: 0 auto; padding: 40px 32px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 20px;
+}
+.footer-name { font-family: var(--sans); font-weight: 700; font-size: 1.1rem; }
+.footer-tagline { display: block; color: var(--gris); font-size: 0.9rem; margin-top: 4px; }
+.footer-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--gris); }
+
+/* ——— Pagination / erreurs ——— */
+.pagination { margin-top: 64px; display: flex; justify-content: space-between; }
+.pagination a { font-family: var(--sans); font-weight: 600; font-size: 0.9rem; }
+.error-page { text-align: center; padding: 80px 0; }
+.error-code { font-size: 5rem; margin-bottom: 8px; }
+.error-message { color: var(--gris); }
+.error-link { font-family: var(--sans); font-weight: 600; }
+
+/* ——— Responsive ——— */
+@media (max-width: 640px) {
+    .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .site-nav { gap: 18px; flex-wrap: wrap; }
+    .site-main { padding: 32px 20px 64px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style><style>
+:root{
+  --sans:"Space Grotesk","Inter",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --gh-font-heading:"Space Grotesk",var(--sans);
+  --gh-font-body:"Lora",Georgia,serif;
+  --ivoire:#F8F5F0;
+  --sable:#E8E2DA;
+}
+@page{ size:A4; margin:16mm 14mm; }
+*{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+@media print{
+  .site-main{ max-width:none; padding:32px 0 40px; }
+  .header-inner,.footer-inner{ max-width:none; padding-left:0; padding-right:0; }
+}
+.post-feature img{ width:100%; height:auto; object-fit:contain; }
+.post-content blockquote p + p{ margin-top:0.35em; }
+</style></head><body>
+<header class="site-header"><div class="header-inner"><span class="site-title">WildLens</span>
+<nav class="site-nav"><span>Journal</span><span>Manifeste</span><span>S'abonner</span></nav></div></header>
+<main class="site-main"><article class="post">
+<header class="post-header"><h1 class="post-title">WildLens — Édition #4</h1><time class="post-date">12 décembre 2026</time></header>
+<figure class="post-feature"><img src="file:///Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/photos/2026-12-12-pigeon-ramier.jpg" alt="WildLens — Édition #4"/><figcaption>Pigeon ramier (Columba palumbus) · Canon EOS R10 · RF 200-800mm F6.3-9 IS USM · © JC Havaux / ARTEON</figcaption></figure>
+<div class="post-content">
+<blockquote>
+<p><strong>Thème : « À hauteur d’yeux — ou pas »</strong></p>
+<p>les conseils ne sont pas des règles ; c’est l’émotion de l’instant
+qui décide.</p>
+</blockquote>
+<hr />
+<h2 id="le-cadre-le-pigeon-qui-na-pas-lu-le-manuel">① Le Cadre — Le
+pigeon qui n’a pas lu le manuel</h2>
+<p>Il existe une règle que tout photographe naturaliste finit par
+connaître par cœur : photographie l’oiseau à hauteur d’yeux. Pas
+au-dessus, pas en dessous. À hauteur d’yeux. Les manuels le répètent,
+les jurys le répètent, les tutoriels le répètent. S’allonger dans la
+boue, descendre au ras de l’eau, poser le boîtier au niveau du regard —
+c’est la posture qui « entre dans le monde de l’animal », celle qui
+efface la domination du spectateur et fabrique l’intimité.</p>
+<p>Et voici un pigeon ramier photographié par en dessous.</p>
+<p>La contre-plongée est, dit-on, la faute du débutant : l’oiseau
+perché, le ciel blanc en fond, le ventre au premier plan, le regard qui
+se perd. C’est la photo qu’on prend debout sans réfléchir, celle qu’on
+jette. Sauf que celle-ci n’a rien d’une photo jetée. Le pigeon est
+frontal, la tête légèrement inclinée, l’œil parfaitement net — et il
+semble littéralement jauger le photographe. À 800 mm, f/9, 1/1600e de
+seconde, la branche fleurie suspendue équilibre la masse de l’oiseau, et
+la lumière diffuse dépose sur le plumage gris des nuances que seul un
+fond clair pouvait révéler.</p>
+<p>C’est un portrait d’étude, pas une scène spontanée. Et c’est
+exactement pour cela qu’il fonctionne.</p>
+<p>La leçon n’est pas « oublie les règles ». La leçon est que la règle
+n’a jamais été le sujet. Elle existe pour une bonne raison : la plupart
+des contre-plongées échouent parce que l’angle est subi, pas choisi.
+Ici, l’angle est une intention. Le photographe n’a pas levé l’objectif
+faute de mieux — il a choisi de se laisser dominer par l’oiseau, pour
+obtenir ce regard penché qui n’existe pas à hauteur d’yeux.</p>
+<p>L’émotion de l’instant a décidé. Le conseil a suivi.</p>
+<hr />
+<h2 id="le-constat-la-tourterelle-rendue-aux-fusils">② Le Constat — La
+tourterelle rendue aux fusils</h2>
+<p>La tourterelle des bois a perdu 88 % de ses effectifs européens
+depuis 1980 et 54,7 % en France entre 2001 et 2025 ; elle est «
+Vulnérable ». Le moratoire l’avait démontré : quand les fusils se
+taisent, la population remonte. L’État a pourtant rouvert la chasse,
+avec un quota relevé à 12 000 oiseaux — alors que la saison précédente,
+moins des trois quarts avaient été prélevés (7 483 sur 10 560).</p>
+<p>Le comité d’experts sur la gestion adaptative ne recommandait pas
+cette chasse. Le Conseil d’État, qui avait déjà annulé un arrêté
+semblable en 2021, a cette fois rejeté le référé : près de 8 000
+tourterelles ont été tuées en douze jours.</p>
+<p>Un oiseau de 120 grammes, une espèce vulnérable, rendue aux fusils
+par des autorités françaises laxistes. Nous ne commentons pas. Nous
+constatons.</p>
+<p><strong>Sources :</strong> <a
+href="https://savoir-animal.fr/chasse-tourterelles-des-bois-refere-rejete-quand-ministere-ecologie-condamne-milliers-oiseaux-gravement-menaces">Conseil
+d’État — rejet du référé One Voice (11/09/2026), via Savoir Animal</a> ·
+<a
+href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054761543">Arrêté
+du 26 août 2026 (Légifrance)</a> · <a
+href="https://www.face.eu/turtle_dove_report_2026">FACE Turtle Dove
+Report 2026</a></p>
+<hr />
+<h2 id="lactualité-technique-les-règles-la-machine-et-la-méthode">③
+L’actualité technique — Les règles, la machine et la méthode</h2>
+<p><strong>L’IA qui applique les règles à ta place.</strong> Pendant que
+les photographes débattent encore de la hauteur d’yeux, l’industrie a
+tranché à leur place — en codant les règles dans des machines. Des
+outils d’IA de tri et de retouche, comme <strong>Aftershoot</strong>,
+trient désormais des milliers d’images en quelques minutes : netteté,
+cadrage, exposition, recadrages et corrections « conformes aux bonnes
+pratiques ». En 2026, la formule du secteur tient en une phrase : <em>«
+l’IA ne définit plus l’apparence de la photographie, elle définit
+l’efficacité du flux de travail »</em>. Et la suite vient de l’industrie
+elle-même, pas des puristes : <em>« utilisez l’IA pour le tri et la
+couleur, puis éloignez-vous entièrement de l’automatisation pour la
+retouche créative finale. Les images où votre jugement prime sur
+l’algorithme sont celles qui définiront votre portfolio. »</em>
+Autrement dit : la machine applique la règle, l’humain décide de
+l’émotion.</p>
+<p><strong>Se mettre à hauteur : la méthode, pas la morale.</strong> On
+enseigne la hauteur d’yeux comme une éthique. C’est d’abord une
+technique. S’allonger au niveau du sujet, c’est augmenter la distance
+entre l’oiseau et l’arrière-plan : le fond s’éloigne, la profondeur de
+champ se réduit, le sujet se détache presque seul. Voilà pourquoi une
+photo « à hauteur » paraît plus intime — pas une vertu morale, un
+rapport de distances. Dès lors, la contre-plongée cesse d’être une faute
+: elle grandit l’oiseau, le rend à sa verticalité, le pose au-dessus de
+nous comme il l’est dans le réel. Le regard penché du pigeon ramier
+n’existe que parce que l’objectif lève les yeux. Concrètement — l’oiseau
+au sol ou sur l’eau : ventre au sol, viser le regard. L’oiseau perché :
+n’assumer la contre-plongée que si le regard reste frontal et le fond
+propre. La règle dit « toujours à hauteur ». La méthode dit : à hauteur
+par défaut, par en dessous quand l’émotion le réclame.</p>
+<p><strong>Sources :</strong> <a
+href="https://www.forphotographersonly.com/post/photography-trends">Photography
+Trends 2026 — AI workflow (Aftershoot)</a> · <a
+href="https://www.paolosartoriphotography.com/blog/2025/12/harnessing-ai-computational-photography-tools-for-wildlife-photographers-in-2026">Paolo
+Sartori — AI computational tools for wildlife 2026</a> · <a
+href="https://www.audubon.org/magazine/how-use-lighting-and-angles-take-better-bird-photos">Audubon
+— Lighting and angles for bird photos</a> · <a
+href="https://photographylife.com/an-alternative-to-eye-level-photos-in-wildlife-photography">Photography
+Life — An alternative to eye-level photos</a></p>
+<hr />
+<p><strong>Mots-clés :</strong> photographie naturaliste · angle de
+prise de vue · contre-plongée · hauteur des yeux · pigeon ramier
+(Columba palumbus) · émotion · règles de composition · IA culling ·
+tourterelle des bois · chasse d’espèces vulnérables</p>
+</div>
+<footer class="post-footer"><div class="post-tags"><span class="tag">#WildLens</span><span class="tag">#newsletter</span><span class="tag">#wildlife-photography</span><span class="tag">#editorial</span><span class="tag">#angle-de-prise</span><span class="tag">#contre-plongee</span><span class="tag">#emotion</span><span class="tag">#ai-culling</span><span class="tag">#constat</span><span class="tag">#tourterelle-des-bois</span></div></footer>
+</article></main>
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><span class="footer-name">WildLens</span><span class="footer-tagline">Le journal naturaliste d'ARTEON</span></div><div class="footer-meta"><span>© 2026 ARTEON — WildLens</span></div></div></footer>
+</body></html>

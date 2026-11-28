@@ -5,6 +5,8 @@ domain: arteon/blogging
 project: WildLens
 edition: 1
 tone: militant
+feature_image: photos/2026-10-31-rouge-gorge-retouche.jpg
+feature_image_caption: "Rouge-gorge (Erithacus rubecula) dans la neige · Canon EOS R10 · RF 200-800mm F6.3-9 IS USM · © JC Havaux / ARTEON"
 tags:
   - WildLens
   - newsletter
@@ -19,13 +21,13 @@ status: published
 ---
 # WildLens — Édition #1
 
-> **Thème : « Regarde-le en face »** — voir le réel quand le faux submerge l'image, et refuser de détourner les yeux.
+> **Thème : « Regarde-le en face »**
+>
+> voir le réel quand le faux submerge l'image, et refuser de détourner les yeux.
 
 ---
 
 ## ① Le Cadre — Le rouge-gorge qui a l'air appâté
-
-*Rouge-gorge (Erithacus rubecula) dans la neige · Canon EOS R10 · RF 200-800mm F6.3-9 IS USM · © JC Havaux / ARTEON*
 
 Il y a deux façons de photographier un rouge-gorge dans la neige.
 
@@ -78,8 +80,8 @@ Pour un photographe naturaliste, ce n'est pas une corvée de conformité. C'est 
 ## Notes de publication
 
 - [ ] JC relire et valider
-- [ ] Photo : rouge-gorge dans la neige = `LrC to-27.jpg` (confirmer) pour ① Le Cadre
-- [ ] Crédit photo : © JC Havaux / ARTEON
+- [x] Photo : `photos/2026-10-31-rouge-gorge-retouche.jpg` (feature_image)
+- [x] Légende photo : stockée en `feature_image_caption` (frontmatter)
 - [ ] Vérifier les liens sources avant distribution
 - [ ] Tags Ghost : wildlife-photography, provenance, ai-generated, ethics, derrives, constat
 - [ ] URL canonique : wildlens.arteon.be/wildlens-edition-1

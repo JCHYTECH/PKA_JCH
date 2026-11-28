@@ -39,6 +39,7 @@ Les références des micros et du PIR doivent être relevées sur le matériel r
 
 - [ ] Au `go` de JCH, inventorier le matériel et rapprocher factures, commandes et budget ; synchroniser Plane/kanban sans reprendre les anciennes échéances.
 - [ ] Lever les points de sécurité électrique et confirmer micros, PIR et optique IR avant alimentation ou soudure.
+- [ ] **Interface micro (gate micros/PIR)** : relever la référence exacte des micros MEMS TDK reçus (I2S vs analogique) sur le matériel / bon Mouser. **Choix acté ADR-013 = I2S numérique, analogique écarté.** Si la référence est analogique (ICS-40300/40730) → remplacer par I2S (**ICS-43434** ou **SPH0645LM4H-B**). Source : ADR-013 + veille 28/11 (`TEAM_Inbox/2026-11-28_dobby_analyse-veille-wildnexus-device.md` §3.5 — Proton Core Vision+ embarque l'ICS-43434).
 - [ ] Reprendre les phases D/E, SOP-06, CAM-01/02, SOP-08/09 sur le matériel identifié.
 - [ ] Exécuter SOP-13 puis SOP-14/15/17/18 ; tester les fichiers réellement produits dans les pipelines.
 - [ ] Comparer les modèles d'IA avec CAM-03/SOP-11, y compris rappel humain, fausses alertes animales, RAM, latence et énergie.

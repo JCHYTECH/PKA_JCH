@@ -5,6 +5,8 @@ domain: arteon/blogging
 project: WildLens
 edition: 4
 tone: lyrique
+feature_image: photos/2026-12-12-pigeon-ramier.jpg
+feature_image_caption: "Pigeon ramier (Columba palumbus) · Canon EOS R10 · RF 200-800mm F6.3-9 IS USM · © JC Havaux / ARTEON"
 tags:
   - WildLens
   - newsletter
@@ -22,13 +24,13 @@ status: draft
 ---
 # WildLens — Édition #4
 
-> **Thème : « À hauteur d'yeux — ou pas »** — les conseils ne sont pas des règles ; c'est l'émotion de l'instant qui décide.
+> **Thème : « À hauteur d'yeux — ou pas »**
+>
+> les conseils ne sont pas des règles ; c'est l'émotion de l'instant qui décide.
 
 ---
 
 ## ① Le Cadre — Le pigeon qui n'a pas lu le manuel
-
-*Pigeon ramier (Columba palumbus) · Canon EOS R10 · RF 200-800mm F6.3-9 IS USM · © JC Havaux / ARTEON*
 
 Il existe une règle que tout photographe naturaliste finit par connaître par cœur : photographie l'oiseau à hauteur d'yeux. Pas au-dessus, pas en dessous. À hauteur d'yeux. Les manuels le répètent, les jurys le répètent, les tutoriels le répètent. S'allonger dans la boue, descendre au ras de l'eau, poser le boîtier au niveau du regard — c'est la posture qui « entre dans le monde de l'animal », celle qui efface la domination du spectateur et fabrique l'intimité.
 
@@ -73,7 +75,7 @@ Un oiseau de 120 grammes, une espèce vulnérable, rendue aux fusils par des aut
 ## Notes de publication
 
 - [ ] JC relire et valider
-- [ ] Crédit photo exact (vérifié EXIF)
+- [x] Légende photo : stockée en `feature_image_caption` (frontmatter)
 - [ ] Vérifier les liens sources avant distribution
 - [ ] Tags Ghost : wildlife-photography, angle-de-prise, contre-plongee, emotion, ai-culling
 - [ ] URL canonique : wildlens.arteon.be/wildlens-edition-4
