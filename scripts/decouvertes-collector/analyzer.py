@@ -409,7 +409,11 @@ def call_claude(model_id: str, prompt: str) -> str:
         max_tokens=2048,
         messages=[{"role": "user", "content": prompt}],
     )
-    return resp.content[0].text
+    # Le modèle peut émettre un bloc 'thinking' avant le texte : récupérer le bloc texte.
+    for block in resp.content:
+        if getattr(block, "type", None) == "text":
+            return block.text
+    return resp.content[-1].text
 
 
 def call_ollama(model_name: str, prompt: str) -> str:
@@ -537,6 +541,8 @@ OVERPASS_FALLBACK = "https://overpass.kumi.systems/api/interpreter"
 
 def query_overpass(query: str, timeout: int = 30) -> list[dict]:
     """Exécute une requête Overpass QL avec fallback si l'instance principale échoue."""
+    if os.getenv("SKIP_OVERPASS"):
+        return []
     for url in (OVERPASS_URL, OVERPASS_FALLBACK):
         try:
             resp = requests.post(

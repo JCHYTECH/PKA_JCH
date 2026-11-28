@@ -1,7 +1,7 @@
 # Thread — TRAVELS
 
 > Living document — mis à jour par Dobby 🦉 en fin de session.
-> **Dernière mise à jour** : 2026-11-12 — fiche alimentation SELPHY CP1300 (12V van) déposée dans `LUPO/TECHNIQUES/ELECTRICITE/`
+> **Dernière mise à jour** : 2026-11-29 — batch SITES/ (120 screenshots Instagram → 71 fiches validées) + fix analyzer (bloc thinking) + règle chemins cliquables
 > **Statut** : 🟢 actif — pipeline DÉCOUVERTES en fonctionnement continu
 
 ---
@@ -22,9 +22,9 @@ Responsable : [[Cigogne]] 🦩 — Vanlife Travel Planner & Experience Curator
 | Axe | Statut | Détail |
 |-----|--------|--------|
 | DÉCOUVERTES — collecteur | 🟢 | Process actif, interroge Telegram en continu (log du 22/10 16:47) |
-| DÉCOUVERTES — fiches validées | 🟢 | **647 lieux** validés dans `validated_places/` |
-| DÉCOUVERTES — file d'attente | 🟢 | **590 éléments** en `queue/`, dont **540 déjà analysés** (523 avec fiche validée). **Ce n'est pas un arriéré** : la queue est un journal historique. Reste réel : 36 `skipped` + 5 `rejected` + 9 `parked_routes` |
-| Lupo Planner | 🟢 | `lupo-planner-import.json` (191 Ko) généré le 19/10 |
+| DÉCOUVERTES — fiches validées | 🟢 | **737 lieux** validés dans `validated_places/` |
+| DÉCOUVERTES — file d'attente | 🟢 | **695 éléments** en `queue/` (journal historique), dont **635 analysés**. Reste réel : 46 `skipped` + 5 `rejected` + 9 `parked_routes` |
+| Lupo Planner | 🟢 | `lupo-planner-import.json` (214 Ko, **591 spots**) généré le 28/11 |
 | Fiches destinations | 🟢 | `VANLIFE/destinations/` — format `.md` canonique |
 | Logistique stationnement | 🟢 | `VANLIFE/logistique/` — camping-scout, méthodologie |
 | Voyages réalisés | ✅ | Italie (21/08–19/09), Wadden (30/06) dans `VANLIFE/TRIPS/` |
@@ -51,6 +51,10 @@ workspace PKA.
 - [ ] **P2 · — · (Cigogne + Dobby)** Traiter 36 `skipped` (OCR échoué → vision forcée) + 9 `parked_routes` + 5 `rejected`
 - [ ] **P2 · — · (Cigogne)** Finaliser le meuble banquette (design 104×55×25)
 - [ ] **P2 · — · (JC + Dobby)** Maquette boîte vélo pliant → marquer axes/boîtier/chainring → valider encoches
+
+## TTD — Done (session 2026-11-29)
+
+- [x] 2026-11-29 · Batch DÉCOUVERTES SITES/ : 81 screenshots injectées + analysées (71 fiches, 6 skipped) → auto-validées → `lupo-planner-import.json` (591 spots). Bug `call_claude` corrigé (bloc thinking) + flag `SKIP_OVERPASS`. Originaux archivés dans `RAW/SITES_ARCHIVES/2026-11-28/`
 
 ## TTD — Done (session 2026-11-12)
 
@@ -109,6 +113,7 @@ il ne faut pas compter les 590 entrées comme un arriéré.
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-11-29 | Batch DÉCOUVERTES SITES/ (120 screenshots → 71 fiches) + fix analyzer (bloc thinking) + génération planner (591 spots) | `lupo-planner-import.json`, `RAW/SITES_ARCHIVES/2026-11-28/` |
 | 2026-11-10 | Routage achats Lupo : factures suspension VB Air (2 417,58 € TTC) + douche intérieure (233,15 € TTC) vers `LUPO/TECHNIQUES/ACHATS/` + indexées file_index | `thread-travels.md`, `LUPO/TECHNIQUES/ACHATS/` |
 | 2026-11-05 | Revue de cohérence : 590 entrées = journal, 50 résidus ; aucune exécution du pipeline | `thread-travels.md`, `index.md` |
 | 2026-11-03 | Plan v1 boîte vélo pliant ADO (Lupo) — dimensions + débit | `VANLIFE/velo-pliant-boite-rangement.md` |

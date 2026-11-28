@@ -70,7 +70,11 @@ def call_claude(prompt: str) -> str:
         model=MODEL, max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
-    return resp.content[0].text
+    # Le modèle peut émettre un bloc 'thinking' avant le texte : récupérer le bloc texte.
+    for block in resp.content:
+        if getattr(block, "type", None) == "text":
+            return block.text
+    return resp.content[-1].text
 
 
 def split_places(text: str) -> list[str]:
