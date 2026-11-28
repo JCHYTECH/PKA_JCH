@@ -5,6 +5,8 @@ domain: arteon/blogging
 project: WildLens
 edition: 2
 tone: militant
+feature_image: photos/2026-07-02-gannet-retouche.jpg
+feature_image_caption: "Fou de Bassan (Morus bassanus) · Canon EOS R10 · RF 200-800mm F6.3-9 IS USM · © JC Havaux / ARTEON"
 tags:
   - WildLens
   - newsletter
@@ -20,13 +22,13 @@ status: scheduled
 ---
 # WildLens — Édition #2
 
-> **Thème : « L'adaptation n'est pas la résilience. »** — le fou de Bassan bâtit avec nos débris, et la photographie rend la perte visible.
+> **Thème : « L'adaptation n'est pas la résilience. »**
+>
+> le fou de Bassan bâtit avec nos débris, et la photographie rend la perte visible.
 
 ---
 
 ## ① Le Cadre — Le nid qui crie WTF
-
-*Fou de Bassan (Morus bassanus) · Canon EOS R10 · RF 200-800mm F6.3-9 IS USM · © JC Havaux / ARTEON*
 
 Un fou de Bassan (*Morus bassanus*) est assis sur son nid. Le nid devrait être fait d'algues, d'herbes, de plumes — ces matériaux souples et organiques que les fous de Bassan rassemblent depuis des millénaires sur les falaises et les îlots rocheux. Celui-ci est fait de filet de pêche.
 
@@ -76,7 +78,7 @@ Deux développements discrets cette semaine, mais qui comptent pour quiconque ph
 
 - [ ] JC relire et valider
 - [x] Photo : `2026-07-02-gannet-retouche.jpg` uploadée Ghost et posée en feature_image
-- [ ] Crédit photo : © JC Havaux / ARTEON
+- [x] Légende photo : stockée en `feature_image_caption` (frontmatter)
 - [ ] Légende photo : Fou de Bassan (*Morus bassanus*) — nid construit à partir de débris de filet de pêche
 - [ ] Tags Ghost : wildlife-photography, anthropisation, marine-pollution, gannet, provenance, acoustic-monitoring
 - [ ] URL canonique : wildlens.arteon.be/wildlens-edition-2

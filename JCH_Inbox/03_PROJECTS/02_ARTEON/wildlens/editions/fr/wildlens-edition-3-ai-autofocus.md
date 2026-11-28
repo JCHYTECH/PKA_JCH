@@ -5,6 +5,8 @@ domain: arteon/blogging
 project: WildLens
 edition: 3
 tone: investigatif
+feature_image: photos/2026-03-28-roxanne-overton-crow.jpg
+feature_image_caption: "« Abstract ICM Photography of Crow in Golden Light » · © Roxanne Bouché Overton"
 tags:
   - WildLens
   - newsletter
@@ -18,13 +20,13 @@ status: scheduled
 ---
 # WildLens — Édition #3
 
-> **Thème : « La netteté n'est pas le sens. »** — l'IA trouve l'œil ; la photographie a encore besoin d'un pourquoi.
+> **Thème : « La netteté n'est pas le sens. »**
+>
+> l'IA trouve l'œil ; la photographie a encore besoin d'un pourquoi.
 
 ---
 
 ## ① Le Cadre — La révolution de l'autofocus IA et son paradoxe
-
-> ⚠️ **[Photo JC à insérer — à choisir]** : un portrait animal où la netteté technique est parfaite mais où le propos reste à construire. *Espèce (nom latin) · boîtier · objectif · © JC Havaux / ARTEON*
 
 L'autofocus IA a franchi un seuil. Les hybrides de milieu de gamme — le Canon EOS R50, par exemple — embarquent désormais un suivi de sujet par apprentissage profond qui identifie les yeux des animaux, s'y verrouille et les suit à travers le cadre. Cette capacité était réservée aux boîtiers haut de gamme il y a deux ans. Elle est aujourd'hui accessible à un prix d'entrée de gamme.
 
@@ -38,9 +40,13 @@ La discipline à tenir : l'autofocus IA est un outil qui t'achète du temps et r
 
 ---
 
-## ② Le Constat
+## ② Le Constat — La Belgique préserve, la France tire
 
-> ⚠️ **[À compléter]** — cette édition technique ne comporte pas encore de constat. Dérive de destruction du vivant à identifier : fait vérifié, sourcé, ton sobre, sans polémique.
+Le scandale des marais d'Harchies oppose des associations naturalistes belges et françaises aux chasseurs du Nord de la France. Protégés dans cette réserve naturelle belge, les oiseaux d'eau sont légalement abattus par centaines dès qu'ils franchissent la frontière, notamment lors de l'ouverture fin août, parfois attirés par de la nourriture. Des organisations comme Natagora et la LPO réclament une zone tampon sans chasse de 1 500 mètres. Malgré une forte mobilisation, la justice française a rejeté leur recours en référé en août 2026, jugeant la pratique conforme à la loi.
+
+Le rôle du préfet du Nord est ici déterminant : il fixe par arrêté les dates d'ouverture et encadre la chasse sur le territoire français. Détenteur de la police de la chasse, il peut restreindre le tir ou créer une zone tampon près d'une réserve transfrontalière. Les arrêtés ayant toutefois maintenu les règles existantes, les associations ciblent directement son administration dans leurs recours.
+
+**Sources :** [L'Avenir — « Massacre inadmissible aux marais d'Harchies » (22/04/2026)](http://www.lavenir.net/regions/wallonie-picarde/bernissart/2026/04/22/marais-dharchies-la-ligue-royale-belge-pour-la-protection-des-oiseaux-lrbpo-saisit-les-autorites-europeennes-un-massacre-inadmissible-EQP5NTSSHVC7REM5JVFCV5RKSU) · [LRBPO — « Chasse aux Marais d'Harchies : contexte d'un sempiternel massacre » (28/01/2026)](https://protectiondesoiseaux.be/2026/01/28/anatides-en-danger)
 
 ---
 
@@ -63,8 +69,8 @@ La discipline à tenir : l'autofocus IA est un outil qui t'achète du temps et r
 ## Notes de publication
 
 - [ ] JC relire et valider
-- [ ] **Photo ① Le Cadre à choisir** (absente de cette édition technique d'origine)
-- [ ] **② Le Constat à compléter** (dérive du vivant, factuelle et sourcée)
+- [x] **Photo ① Le Cadre** — Crow ICM, © Roxanne Bouché Overton
+- [x] **② Le Constat** — Harchies : chasse transfrontalière, référé rejeté
 - [ ] Vérifier les liens sources avant distribution
 - [ ] URL canonique : wildlens.arteon.be/wildlens-edition-3
 

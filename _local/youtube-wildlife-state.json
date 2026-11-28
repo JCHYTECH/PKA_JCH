@@ -1,0 +1,36 @@
+{
+  "last_run": "2026-11-27",
+  "seen_ids": [
+    "AQqFPg1Zu0c", "qFCPbvBBWDI", "yRJI7_nSnBI", "IIqpFn9ZfN4",
+    "Fk5czI9A-Dk", "AujSlFq6j_Y", "94TIVbC_PdM", "OVv3wczNQLo",
+    "3S50mKLUtF0", "nr2LwL19OTI", "l8npPvs_gFA", "5KqP_Gy1Y3A",
+    "m3Fg5hWgM4Y", "MXUMxi7RDXI", "VwWnSnnviIE", "kKLy0F5Fckw",
+    "UJGeqMPQIw4", "NHYZd2avHbY", "n76W99vNhqc", "taf4Bii9iq0",
+    "3lofzbNQQdc", "74CQEHCz5n8", "sWR6Vo-BTBo", "w-CImhn-Wcg",
+    "qo7WAgQxQ_M", "Ya-CWyLCdwc", "SDR_OwUypjA", "YCxzGcloaQo",
+    "SXl2K-NcL6w", "75COOs2VjYE", "BZVisYc-rBQ", "w0HM96M10Mo",
+    "h1IFIw1M8xc", "yQmKhkr2Hik", "cl-CjemjoYQ", "b2YWDa-MldM",
+    "sy--z1EnhH8", "5uDTffrLq_4", "NbZAX3DTdQw", "IYq539K8OsM"
+  ],
+  "keywords": [
+    "editing wildlife photography",
+    "wildlife photography Lightroom tutorial",
+    "bird photography editing",
+    "wildlife photo color grading",
+    "Lightroom preset wildlife",
+    "wildlife photography post processing",
+    "Lightroom masking wildlife",
+    "wildlife photo denoise"
+  ],
+  "channels": [
+    { "handle": "@MarkDumbleton", "channel_id": "UCBy7D-Clp4eH-bF07E4c47A", "priority": "presets", "last_scan": "2026-11-27" },
+    { "handle": "@BrianMatiash", "channel_id": "UCYXmZKr7z2Ns6OfCNXeFSSA", "priority": "presets", "note": "généraliste Lightroom, pas wildlife", "last_scan": null },
+    { "handle": "@ThePhlogPhotography", "channel_id": "UCeos-Ju_sSs7Wb7FR-2VcQA", "priority": "presets", "note": "Christian Möhrle, color grading Lightroom (paysage)", "last_scan": null }
+  ],
+  "rejected_channels": [
+    { "handle": "@JanWegener", "reason": "matos/news dominant (densité édition faible)", "date": "2026-11-27" },
+    { "handle": "@StevePerry", "reason": "technique de prise de vue + matos", "date": "2026-11-27" },
+    { "handle": "@SimonDEntremont", "reason": "tips généraux + matos", "date": "2026-11-27" },
+    { "handle": "@DuadePaton", "reason": "matos dominant (revues d'objectifs)", "date": "2026-11-27" }
+  ]
+}

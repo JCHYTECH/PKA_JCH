@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"/><title>WildLens — Édition #3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><style>/* WildLens — thème ARTEON
+   Ivoire #F8F5F0 · Noir Terrain #0D0B09 · Vert Terrain #3D5A3E
+   Titres : Space Grotesk · Corps : Lora · Meta : IBM Plex Mono
+   Angles nets (border-radius: 0) — la photo porte la couleur. */
+
+:root {
+    --sans: "Aptos", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, "Consolas", monospace;
+    --gh-font-heading: var(--sans);
+    --gh-font-body: var(--sans);
+    --ivoire: #DAD6CC;
+    --noir:   #0D0B09;
+    --vert:   #3D5A3E;
+    --sable:  #CBC4B7;
+    --gris:   #6B6560;
+    --ocre:   #C17F3A;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+    margin: 0;
+    background: var(--ivoire);
+    color: var(--noir);
+    font-family: var(--gh-font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--gh-font-heading);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--noir);
+    margin: 0 0 0.6em;
+}
+
+a { color: var(--vert); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ——— En-tête ——— */
+.site-header { border-bottom: 1px solid var(--sable); }
+.header-inner {
+    max-width: 1100px; margin: 0 auto; padding: 24px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+}
+.site-title {
+    font-family: var(--sans);
+    font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em;
+    color: var(--noir);
+}
+.site-title:hover { text-decoration: none; color: var(--noir); }
+.site-title::after {
+    content: ""; display: block; height: 2px; width: 100%;
+    background: var(--vert); margin-top: 2px;
+}
+.site-logo img { max-height: 40px; }
+.site-nav { display: flex; gap: 28px; }
+.site-nav a {
+    font-family: var(--sans);
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gris);
+}
+.site-nav a:hover { color: var(--vert); text-decoration: none; }
+
+/* ——— Contenu ——— */
+.site-main { max-width: 760px; margin: 0 auto; padding: 48px 32px 80px; }
+
+/* ——— Index ——— */
+.index-hero { padding: 48px 0 40px; border-bottom: 1px solid var(--sable); margin-bottom: 48px; }
+.hero-title { font-size: clamp(2.4rem, 6vw, 3.6rem); letter-spacing: -0.03em; margin-bottom: 12px; }
+.hero-desc {
+    font-family: var(--sans); font-style: italic;
+    color: var(--gris); font-size: 1.15rem; max-width: 560px; margin: 0;
+}
+.post-list { display: flex; flex-direction: column; gap: 56px; }
+.post-card-image { display: block; margin-bottom: 20px; }
+.post-card-image img { width: 100%; }
+.post-card-date {
+    font-family: var(--mono);
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gris);
+}
+.post-card-title { font-size: 1.7rem; margin: 8px 0 10px; }
+.post-card-title a { color: var(--noir); }
+.post-card-title a:hover { color: var(--vert); text-decoration: none; }
+.post-card-excerpt { color: var(--gris); margin: 0 0 12px; }
+.post-card-link {
+    font-family: var(--sans);
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.03em;
+}
+.post-card--featured { border-bottom: 2px solid var(--noir); padding-bottom: 48px; }
+.post-card--featured .post-card-title { font-size: 2rem; }
+
+/* ——— Post ——— */
+.post-header { margin-bottom: 40px; }
+.post-date {
+    font-family: var(--sans);
+    font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--gris);
+    display: block; margin-top: 8px;
+}
+.post-title { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; margin: 12px 0 0; }
+.post-excerpt { color: var(--gris); font-style: italic; margin: 16px 0 0; }
+.post-feature { margin: 0 0 40px; }
+.post-feature img { width: 100%; }
+.post-feature figcaption {
+    font-family: var(--mono); font-size: 0.75rem;
+    color: var(--gris); padding: 10px 0 0;
+}
+.post-content { font-size: 1.0625rem; }
+.post-content p { margin: 0 0 1.5em; }
+.post-content h2 {
+    font-size: 1.35rem; margin: 2.2em 0 0.7em;
+    padding-top: 1em; border-top: 1px solid var(--sable);
+}
+.post-content h3 { font-size: 1.15rem; margin: 1.8em 0 0.6em; }
+.post-content em { font-style: italic; }
+.post-content strong { font-weight: 600; }
+.post-content blockquote {
+    margin: 2.5em 0; padding: 8px 0 8px 24px;
+    border-left: 4px solid var(--vert);
+    font-size: 1.2em; line-height: 1.5;
+    font-style: italic; color: var(--noir);
+}
+.post-content blockquote p { margin: 0; }
+.post-content blockquote strong {
+    font-family: var(--sans);
+    font-weight: 700; font-style: normal;
+    color: var(--vert);
+}
+.post-content ul, .post-content ol { padding-left: 1.4em; margin: 0 0 1.5em; }
+.post-content li { margin: 0.3em 0; }
+.post-content hr { border: none; border-top: 1px solid var(--sable); margin: 2.5em 0; }
+.post-content a { border-bottom: 1px solid var(--vert); }
+.post-content a:hover { text-decoration: none; border-bottom-width: 2px; }
+
+/* ——— Koenig cards (largeurs wide/full — requis Ghost) ——— */
+.kg-width-wide { width: min(960px, 100%); margin-left: auto; margin-right: auto; }
+.kg-width-full { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+
+.post-tags { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+.tag {
+    font-family: var(--mono);
+    font-size: 0.72rem; color: var(--vert);
+    border: 1px solid var(--vert); padding: 4px 10px;
+}
+.tag:hover { background: var(--vert); color: var(--ivoire); text-decoration: none; }
+
+/* ——— Abonnement ——— */
+.subscribe { margin-top: 80px; padding: 48px 0; border-top: 2px solid var(--noir); }
+.subscribe h2 { font-size: 1.6rem; }
+.subscribe p { color: var(--gris); margin: 0 0 24px; }
+.subscribe form { display: flex; gap: 12px; flex-wrap: wrap; }
+.subscribe input[type="email"] {
+    flex: 1; min-width: 240px;
+    padding: 14px 16px; font-size: 1rem;
+    font-family: var(--sans);
+    background: #fff; border: 1px solid var(--noir);
+    border-radius: 0;
+}
+.subscribe button {
+    padding: 14px 28px; font-size: 0.9rem;
+    font-family: var(--sans); font-weight: 600;
+    background: var(--vert); color: #fff; border: 1px solid var(--vert);
+    border-radius: 0; cursor: pointer; letter-spacing: 0.02em;
+}
+.subscribe button:hover { background: var(--noir); border-color: var(--noir); }
+
+/* ——— Pied de page ——— */
+.site-footer { border-top: 1px solid var(--sable); margin-top: 80px; }
+.footer-inner {
+    max-width: 1100px; margin: 0 auto; padding: 40px 32px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 20px;
+}
+.footer-name { font-family: var(--sans); font-weight: 700; font-size: 1.1rem; }
+.footer-tagline { display: block; color: var(--gris); font-size: 0.9rem; margin-top: 4px; }
+.footer-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--gris); }
+
+/* ——— Pagination / erreurs ——— */
+.pagination { margin-top: 64px; display: flex; justify-content: space-between; }
+.pagination a { font-family: var(--sans); font-weight: 600; font-size: 0.9rem; }
+.error-page { text-align: center; padding: 80px 0; }
+.error-code { font-size: 5rem; margin-bottom: 8px; }
+.error-message { color: var(--gris); }
+.error-link { font-family: var(--sans); font-weight: 600; }
+
+/* ——— Responsive ——— */
+@media (max-width: 640px) {
+    .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .site-nav { gap: 18px; flex-wrap: wrap; }
+    .site-main { padding: 32px 20px 64px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style><style>
+:root{
+  --sans:"Space Grotesk","Inter",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --gh-font-heading:"Space Grotesk",var(--sans);
+  --gh-font-body:"Lora",Georgia,serif;
+  --ivoire:#F8F5F0;
+  --sable:#E8E2DA;
+}
+@page{ size:A4; margin:16mm 14mm; }
+*{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+@media print{
+  .site-main{ max-width:none; padding:32px 0 40px; }
+  .header-inner,.footer-inner{ max-width:none; padding-left:0; padding-right:0; }
+}
+.post-feature img{ width:100%; height:auto; object-fit:contain; }
+.post-content blockquote p + p{ margin-top:0.35em; }
+</style></head><body>
+<header class="site-header"><div class="header-inner"><span class="site-title">WildLens</span>
+<nav class="site-nav"><span>Journal</span><span>Manifeste</span><span>S'abonner</span></nav></div></header>
+<main class="site-main"><article class="post">
+<header class="post-header"><h1 class="post-title">WildLens — Édition #3</h1><time class="post-date">28 mars 2026</time></header>
+<figure class="post-feature"><img src="file:///Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/photos/2026-03-28-roxanne-overton-crow.jpg" alt="WildLens — Édition #3"/><figcaption>« Abstract ICM Photography of Crow in Golden Light » · © Roxanne Bouché Overton</figcaption></figure>
+<div class="post-content">
+<blockquote>
+<p><strong>Thème : « La netteté n’est pas le sens. »</strong></p>
+<p>l’IA trouve l’œil ; la photographie a encore besoin d’un
+pourquoi.</p>
+</blockquote>
+<hr />
+<h2 id="le-cadre-la-révolution-de-lautofocus-ia-et-son-paradoxe">① Le
+Cadre — La révolution de l’autofocus IA et son paradoxe</h2>
+<p>L’autofocus IA a franchi un seuil. Les hybrides de milieu de gamme —
+le Canon EOS R50, par exemple — embarquent désormais un suivi de sujet
+par apprentissage profond qui identifie les yeux des animaux, s’y
+verrouille et les suit à travers le cadre. Cette capacité était réservée
+aux boîtiers haut de gamme il y a deux ans. Elle est aujourd’hui
+accessible à un prix d’entrée de gamme.</p>
+<p>C’est une véritable démocratisation. Mais elle porte un paradoxe que
+les photographes naturalistes doivent regarder en face, honnêtement.</p>
+<p>La révolution de l’autofocus IA rend l’acte <em>mécanique</em> de
+photographier un animal plus facile qu’il ne l’a jamais été. Elle ne
+rend pas — elle ne peut pas rendre — la <em>compréhension</em> de
+l’animal plus facile. Savoir où se placer, quand attendre, quelle
+posture précède une parade, ce que la lumière te dit des dix prochaines
+minutes : c’est un sens du terrain bâti sur des années. L’IA trouvera
+l’œil. Elle ne te dira pas quel œil, ni pourquoi, ni ce que l’animal
+s’apprête à faire.</p>
+<p>Le risque, c’est que les photographes confondent netteté et sens. Une
+image parfaitement nette d’un animal qui se comporte sans intérêt reste
+sans intérêt.</p>
+<p>La discipline à tenir : l’autofocus IA est un outil qui t’achète du
+temps et réduit le taux d’échec. Ce que tu fais de ce temps — que tu
+l’utilises pour lire le comportement, anticiper le mouvement, composer
+avec intention — détermine si l’image vaut la peine d’être faite.</p>
+<hr />
+<h2 id="le-constat-la-belgique-préserve-la-france-tire">② Le Constat —
+La Belgique préserve, la France tire</h2>
+<p>Le scandale des marais d’Harchies oppose des associations
+naturalistes belges et françaises aux chasseurs du Nord de la France.
+Protégés dans cette réserve naturelle belge, les oiseaux d’eau sont
+légalement abattus par centaines dès qu’ils franchissent la frontière,
+notamment lors de l’ouverture fin août, parfois attirés par de la
+nourriture. Des organisations comme Natagora et la LPO réclament une
+zone tampon sans chasse de 1 500 mètres. Malgré une forte mobilisation,
+la justice française a rejeté leur recours en référé en août 2026,
+jugeant la pratique conforme à la loi.</p>
+<p>Le rôle du préfet du Nord est ici déterminant : il fixe par arrêté
+les dates d’ouverture et encadre la chasse sur le territoire français.
+Détenteur de la police de la chasse, il peut restreindre le tir ou créer
+une zone tampon près d’une réserve transfrontalière. Les arrêtés ayant
+toutefois maintenu les règles existantes, les associations ciblent
+directement son administration dans leurs recours.</p>
+<p><strong>Sources :</strong> <a
+href="http://www.lavenir.net/regions/wallonie-picarde/bernissart/2026/04/22/marais-dharchies-la-ligue-royale-belge-pour-la-protection-des-oiseaux-lrbpo-saisit-les-autorites-europeennes-un-massacre-inadmissible-EQP5NTSSHVC7REM5JVFCV5RKSU">L’Avenir
+— « Massacre inadmissible aux marais d’Harchies » (22/04/2026)</a> · <a
+href="https://protectiondesoiseaux.be/2026/01/28/anatides-en-danger">LRBPO
+— « Chasse aux Marais d’Harchies : contexte d’un sempiternel massacre »
+(28/01/2026)</a></p>
+<hr />
+<h2
+id="lactualité-technique-newtcam-le-flou-volontaire-et-la-leçon-des-concours">③
+L’actualité technique — NewtCam, le flou volontaire et la leçon des
+concours</h2>
+<p><strong>NewtCam : quand la science fait l’image.</strong> La <a
+href="https://www.nhbs.com/blog/newtcam-update-november-2024">NewtCam</a>
+est un système de caméra-tunnel immergée qui photographie
+automatiquement les amphibiens pendant qu’ils nagent à travers. Pour les
+scientifiques, elle automatise la détection des espèces. Pour les
+photographes, elle fait tout autre chose : elle produit des images
+d’animaux dans des postures quasi impossibles à saisir sur le terrain —
+un triton glissant dans une eau claire à hauteur de corps, éclairé
+par-dessus. La leçon n’est pas « achète une NewtCam », mais que
+<strong>l’instrumentation scientifique produit parfois l’art comme
+sous-produit</strong>, et que les photographes devraient prêter
+attention à ce que construisent les chercheurs — non pour copier leurs
+outils, mais pour emprunter leurs points de vue.</p>
+<p><strong>Trois méthodes à explorer.</strong> L’<strong>ICM</strong>
+(flou volontaire) appliqué au sauvage : un panoramique assez lent pour
+rendre le sujet comme une traînée de mouvement — Roxanne Bouché Overton
+en a fait toute sa pratique, transformant la photographie naturaliste en
+tableaux impressionnistes. <strong>Les oiseaux en pose lente</strong> :
+au lieu de figer le vol au 1/4000 s, photographier entre 1/30 s et 1/60
+s — le corps devient une traînée de mouvement, l’œil reste net, le
+résultat évoque la mémoire plutôt que la documentation. <strong>Le
+portrait environnemental</strong> : au lieu d’isoler le sujet au
+téléobjectif, photographier large et placer l’animal <em>dans son
+habitat</em> — l’image dit où vit l’animal, pas seulement à quoi il
+ressemble.</p>
+<p><strong>La leçon des concours.</strong> Les Sony World Photography
+Awards 2026 ont reçu plus de 430 000 candidatures. Parmi les finalistes
+« faune sauvage », les images les plus fortes n’ont pas été prises au
+moment de l’action maximale, mais à l’instant <em>juste avant ou juste
+après</em> — la tension d’avant, l’immobilité d’après. Les concours
+récompensent les images qui font <em>ressentir le temps</em> : le moment
+de pic est universel, les moments qui l’entourent sont là où vit
+l’auteur.</p>
+<p><strong>Sources :</strong> <a
+href="https://www.nhbs.com/blog/newtcam-update-november-2024">NHBS —
+NEWTCAM update (projet LIST / CAMPHIBIAN)</a> · <a
+href="https://roxanneoverton.com">Roxanne Bouché Overton</a></p>
+<hr />
+<p><strong>Mots-clés :</strong> photographie naturaliste · autofocus IA
+· suivi du sujet · détection de l’œil animal · NewtCam · recherche sur
+les amphibiens · ICM flou volontaire · oiseaux en pose lente · portrait
+environnemental · Sony World Photography Awards 2026</p>
+</div>
+<footer class="post-footer"><div class="post-tags"><span class="tag">#WildLens</span><span class="tag">#newsletter</span><span class="tag">#wildlife-photography</span><span class="tag">#editorial</span><span class="tag">#ai-autofocus</span><span class="tag">#newtcam</span></div></footer>
+</article></main>
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><span class="footer-name">WildLens</span><span class="footer-tagline">Le journal naturaliste d'ARTEON</span></div><div class="footer-meta"><span>© 2026 ARTEON — WildLens</span></div></div></footer>
+</body></html>
