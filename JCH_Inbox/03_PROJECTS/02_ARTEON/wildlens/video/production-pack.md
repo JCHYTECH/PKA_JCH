@@ -3,21 +3,22 @@ date: 2026-11-01
 source: editorial-dobby
 domain: arteon/blogging
 project: WildLens
-status: draft
+status: rough-cut
 type: production-pack
 lang: fr
 ---
 
 # Pack de production — vidéo « L'IA ne parlera jamais le langage du vivant »
 
-> Tout ce qu'il faut pour assembler la vidéo : prompts IA (clips abstraits), liste des plans stock, et la liste de coupe.
-> Voix off : **Brian (ElevenLabs)** — 9 scènes dans `video/vo/scene-NN.mp3`, ~8 min 20 s.
+> Pack du premier essai : prompts IA (clips abstraits), plans stock et liste de coupe.
+> Voix off : **Brian (ElevenLabs)** — 9 scènes dans `video/vo/scene-NN.mp3`.
+> **État 2026-11-29 :** rough-cut disponible dans `video/rough-cut/WildLens-IA-vivant-roughcut.mp4` (8 min 11 s). Les trois clips abstraits existent. Les droits, le mix final, les sous-titres et la validation JC restent à contrôler.
 
 ---
 
 ## 1. Prompts IA (clips abstraits — jamais de faune)
 
-À lancer dans **Veo 3 / Runway / Sora**. Modèle 16:9, ~5-8 s par clip.
+Prompts conservés pour la reproductibilité. Les trois clips ont été générés avec Runway ; ne pas les régénérer systématiquement.
 
 ### Clip A — « Le trou dans l'explication » (scène 6)
 > A minimalist abstract animation: a smooth stream of glowing particles flows left to right, then stops abruptly at an invisible boundary — a perfect vertical void where nothing passes. Dark teal and deep green particles on a warm ivory background. Scientific, elegant, contemplative. No text.
@@ -30,7 +31,7 @@ lang: fr
 
 ---
 
-## 2. Plans stock à récupérer (Storyblocks / Artgrid / Pexels)
+## 2. Plans stock à vérifier ou compléter (Storyblocks / Artgrid / Pexels)
 
 | Scène | Sujet | Terme de recherche |
 |-------|-------|--------------------|
@@ -62,11 +63,11 @@ lang: fr
 ## Récap des livrables
 
 - **Voix off** : `video/vo/scene-01..09.mp3` (Brian, débit 0.9) — ✅ prêt.
-- **Images fixes** : `video/deck/assets/` (10 fichiers) — ✅ prêt.
-- **Clips IA** : 3 prompts ci-dessus — à générer (Veo/Runway).
-- **Stock** : 4 sujets à récupérer.
-- **Montage** : liste de coupe ci-dessus → Descript/DaVinci.
+- **Images fixes** : `video/assets/` — présentes ; provenance et licences à consolider.
+- **Clips IA** : `video/clips/clip-a-trou.mp4`, `clip-b-spectrogramme.mp4`, `clip-c-convergence.mp4` — ✅ présents.
+- **Stock** : vérifier les plans effectivement utilisés dans le rough-cut, compléter les manques et documenter chaque licence.
+- **Montage** : rough-cut présent ; master final encore à contrôler et valider.
 
 ---
 
-*Prochaine étape possible : je peux générer moi-même les clips IA si tu me donnes une clé Runway ou Veo. Sinon, tu lances les 3 prompts et tu récupères les clips.*
+*Prochaine étape : contrôle des faits et des droits, sous-titres, mesure audio, révision du master et accord explicite de JC. Voir `video/strategie-creation-video.md`.*

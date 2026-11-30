@@ -1,7 +1,7 @@
 # Thread — AI_IT_TOOLS
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-11-25 — M1 câblé en Ethernet via **TL-SG605E** (en8 1000baseT, auto-login activé, 5 pulls Ollama relancés) ; cause racine = verrou accessoire USB headless (pas le pilote) ; Hammerspoon installé (3 écrans M5) ; file CUPS EPSON corrigée (.75) ; flux mail OAuth nettoyés + consentement Graph arteon.be ; 3 modèles Ollama cœur restaurés sur M1 ; audit skills 73→50 ; reMarkable USB (SOP+ADR WildNexus) ; comparatif modèles locaux M1
+> **Dernière mise à jour** : 2026-11-30 — briques Dobby pocket livrées : prompts mobile/pocket (`JCH_Inbox/99_SYSTEM/`), mode `--pocket` dans `bin/dobby.sh`, générateur `scripts/pka_pocket_build.py`, doc apports/défauts imprimée (`bin/pka-print` en ordre inverse)
 > **Statut** : 🟢 actif
 
 ---
@@ -31,6 +31,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 | Code base | 🟢 | **126 scripts Python**, 57 binaires `bin/`, 117 fichiers `.md` |
 | Miroir iMac↔M5 | 🟢 | Pont noVNC (websockify 6080 → VNC 5900 M5), launchd auto-start ; l'iMac 2017 affiche l'écran du M5 via Safari |
 | Miroir iMac↔M1 | 🟢 | **Nouveau 13/11** — pont noVNC port 6081 → VNC 5900 M1 (VNC legacy activé via kickstart) ; l'iMac affiche l'écran du M1 via Safari |
+| Dobby mobile / voix | 🟡 | Briques livrées : prompt mobile + prompt pocket (`99_SYSTEM/dobby-*-prompt.md`), mode `--pocket` dans `bin/dobby.sh`, générateur `scripts/pka_pocket_build.py`. Déploiement iPhone/iPad (Open WebUI/Cherry Studio) + raccourci Siri CarPlay restent à monter. |
 
 ---
 
@@ -38,6 +39,11 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-11-30 | **Dobby Pocket = 4e mode bootstrap** (`--pocket`) — prompts condensés mobile (voix, sans workspace) et terminal (outils, contexte réduit) ; snapshot dérivé d'`etat-projets.md` via `pka_pocket_build.py` (un champ = un écrivain) | Conseil/planification rapide sans régénérer le bootstrap complet |
+| 2026-11-30 | **`bin/pka-print` en ordre inverse** — `outputorder=reverse` (pages N → 1), corrige la règle durable précédente (normal) | Stack qui retombe à l'endroit sur l'EPSON |
+| 2026-11-30 | **Voix = couche de transport** — DeepSeek texte-only ⇒ le prompt système marche tel quel en voix (dictée → texte → synthèse), pas de modèle audio séparé | Confirme que le condensé Dobby fonctionne en vocal |
+| 2026-11-30 | **Dobby mobile centralisé sur M5** — Cherry Studio iPhone/iPad via Tailscale pour le dialogue complet ; Siri/Raccourcis vers une passerelle authentifiée à développer pour CarPlay, tour par tour | Conserver le bootstrap PKA et les outils sur M5 ; aucune installation ni validation réelle à ce stade |
+| 2026-11-30 | **Bootstrap complet initial, contexte compact ensuite** — historique mobile limité, sources rouvertes à la demande, dictée/lecture système et réponses vocales courtes | Réduire tokens, coûts et latence sans dégrader le contexte ; mesures à réaliser avant automatisation |
 | 2026-11-29 | **Règle chemins cliquables (SOUL)** — ne jamais piloter Terminal via `osascript do script` pour ouvrir un fichier (ferme la fenêtre Zsh de JC) ; moyens passifs `obsidian://` / `file://` / `open -R` | Incident JC → règle gravée SOUL + pense-bête `wiki/chemins-cliquables.md` + pointeur USER.md |
 | 2026-11-25 | **Audit skills (73→50) + reMarkable sans Connect (USB local)** — 21 SEO archivés (4 gardés), fusion deep-psychology+mind-reader→introspection-jc, competitive-framework archivé | Audit skills + leçon transcript « ne pas accumuler de skills » |
 | 2026-11-25 | **Harnais PKA cartographié + routage modèles consolidé** — PKA est un harnais (seul maillon non possédé = runtime DeepSeek TUI) ; source unique `docs/system/models-routing.json` (absorbé model_config.json) ; catalogue ~65 opérations pour l'interface web | Analyse transcript « Comprendre la puissance du Harnais » + consolidation 3 sources → 1 |
@@ -63,6 +69,11 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 ## TTD — Pending
 
+- [ ] **P1 · — · (JC + Dobby)** Installer et appairer Cherry Studio Desktop/Mobile puis valider lecture seule, bootstrap complet, voix et Tailscale sur iPhone/iPad hors du bureau
+- [ ] **P2 · — · (Dobby)** Mesurer tokens non cachés, cache, latence, coût et qualité avant d'automatiser la compaction ou le routage des modèles
+- [ ] **P2 · — · (JC + Dobby)** Développer la passerelle Siri authentifiée, limitée à Tailscale, puis tester le dialogue tour par tour dans le véhicule à l'arrêt
+- [ ] **P1 · — · (Dobby)** Monter le raccourci Siri CarPlay (recette dans `2026-11-30_dobby_pocket-launcher-apports-installation.md`) et déployer `dobby-mobile-prompt.md` dans Open WebUI
+- [ ] **P2 · — · (Dobby)** Renommer le guide mobile pour éviter la règle .gitignore *token* ou décider de son versionnement explicite
 - [ ] **P1 · — · (Dobby)** Câbler le Hub JCH : snapshot → radar + 5 boutons self-service (inbox/route, transcript, imprimer, recherche, save) — reporté « tout à l'heure » par JC
 - [ ] **P2 · — · (JC + Dobby)** Rotation des secrets (repo public) — **seul reliquat** ; Ethernet M1 ✅ fait le 25/11 (TL-SG605E, en8 gigabit, auto-login activé, 5 pulls Ollama relancés)
 - [ ] **P2 · — · (Dobby)** Maintenance continue — `pka-thread-file` + boucle mémoire à chaque fin de session
@@ -75,8 +86,12 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 - [x] **P1 · Graph + transfert arteon.be CLOS · (JC + Dobby)** ✅ Connexion Graph lecture seule validée ; doublons supprimés (Roman Dillen) ; transfert arteon.be → Gmail actif (copie conservée côté arteon.be), testé le 24/11
 - [x] **P2 · Yahoo → Gmail CLOS · (JC + Dobby)** ✅ `jc_havaux@yahoo.com` ajouté à Gmail (OAuth ShuttleCloud), import en tâche de fond (~3 600 mails, jusqu'à 2 j) ; fréquence auto (pas de réglage manuel OAuth) ; 2FA + mot de passe renouvelés ; email jchytech.be retiré (forwarde vers arteon.be).
 
-## TTD — Done (session 2026-11-06)
+## TTD — Done
 
+- [x] 2026-11-30 · Briques Dobby pocket livrées : prompts mobile/pocket + mode `--pocket` + générateur `pka_pocket_build.py` ; `bin/pka-print` corrigé (ordre inverse)
+- [x] 2026-11-30 · Architecture mobile et vocale documentée : Cherry Studio → Tailscale → Dobby complet sur M5 ; Siri/Raccourcis/CarPlay identifié comme passerelle à développer
+- [x] 2026-11-30 · Guide mobile, apports/défauts, installation et optimisation du contexte créé puis envoyé à l'impression (sortie papier non vérifiée)
+- [x] 2026-11-30 · Préférence Dobby mobile vocal/full bootstrap enregistrée dans la mémoire PKA (fait #46)
 - [x] 2026-11-06 · MCP Home Assistant Lupo read-only configuré et vérifié dans Kimi et DeepSeek ; relais persistant loopback actif, aucune exposition Internet ; limites Claude/Codex/ChatGPT consignées
 - [x] 2026-11-05 · Noyau Dobby/Grok validé : mémoire, MCP, délégation et graphify
 - [x] 2026-11-05 · Skill Kimi `/save` créé, chargé en dry-run et revu indépendamment
@@ -88,6 +103,8 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-11-30 | Dobby pocket livré : prompts mobile/pocket + mode `--pocket` + générateur snapshot + doc apports/installation imprimé (ordre inverse) ; presets photo XMP (Yarrow/Vignette -M) + triage mail | `JCH_Inbox/99_SYSTEM/dobby-pocket-prompt.md`, `scripts/pka_pocket_build.py`, `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_pocket-launcher-apports-installation.md` |
+| 2026-11-30 | Dobby mobile vocal et optimisation du contexte : architecture Cherry Studio/Tailscale/M5 et CarPlay à développer ; bootstrap mesuré ; guide créé et envoyé à l'impression ; aucun test iPhone/iPad/voiture | `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_mobile_optimisation-tokens-et-installation.md`, `wiki/Daily/2026/11/2026-11-30-dobby-mobile-vocal-et-optimisation-du-contexte.md` |
 | 2026-11-25 | Audit skills (73→50) + reMarkable USB (19 SOP + 16 ADR WildNexus) + comparatif modèles locaux M1 (phi4:14b < qwen2.5:32b < V4) | TEAM_Inbox/2026-11-25_dobby_audit-skills-pka.md, docs/system/frontieres-skills-inbox.md, skills/introspection-jc/ |
 | 2026-11-25 | Harnais PKA cartographié + routage consolidé (source unique) + catalogue ~65 opérations imprimé ; Hammerspoon fenêtre ⌃⌥⌘↑/↓ ; M1 vérifié Wi-Fi (pas Ethernet) | docs/system/harnais-pka.md, docs/system/models-routing.json, scripts/pka_model_router.py, docs/system/catalogue-operations.md |
 | 2026-11-23 | Flux mail OAuth nettoyés (archivés) + consentement Graph arteon.be préparé (lecture seule, app 0b8dde80) ; 3 modèles Ollama cœur restaurés sur M1 | `_local/archives/mail-oauth-dead-2026-11-23/`, `JCH_Inbox/06_ADMIN/reponse-orban45-2026-11-23.md` |

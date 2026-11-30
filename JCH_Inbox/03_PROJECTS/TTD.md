@@ -1,11 +1,16 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-11-28 23:10 UTC` — régénéré automatiquement
+> `last_updated: 2026-11-30 09:08 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
 Source : `01_AI_IT_TOOLS/thread-ai-it-tools.md`
 
+- [ ] **P1 · — · (JC + Dobby)** Installer et appairer Cherry Studio Desktop/Mobile puis valider lecture seule, bootstrap complet, voix et Tailscale sur iPhone/iPad hors du bureau
+- [ ] **P2 · — · (Dobby)** Mesurer tokens non cachés, cache, latence, coût et qualité avant d'automatiser la compaction ou le routage des modèles
+- [ ] **P2 · — · (JC + Dobby)** Développer la passerelle Siri authentifiée, limitée à Tailscale, puis tester le dialogue tour par tour dans le véhicule à l'arrêt
+- [ ] **P1 · — · (Dobby)** Monter le raccourci Siri CarPlay (recette dans `2026-11-30_dobby_pocket-launcher-apports-installation.md`) et déployer `dobby-mobile-prompt.md` dans Open WebUI
+- [ ] **P2 · — · (Dobby)** Renommer le guide mobile pour éviter la règle .gitignore *token* ou décider de son versionnement explicite
 - [ ] **P1 · — · (Dobby)** Câbler le Hub JCH : snapshot → radar + 5 boutons self-service (inbox/route, transcript, imprimer, recherche, save) — reporté « tout à l'heure » par JC
 - [ ] **P2 · — · (JC + Dobby)** Rotation des secrets (repo public) — **seul reliquat** ; Ethernet M1 ✅ fait le 25/11 (TL-SG605E, en8 gigabit, auto-login activé, 5 pulls Ollama relancés)
 - [ ] **P2 · — · (Dobby)** Maintenance continue — `pka-thread-file` + boucle mémoire à chaque fin de session
@@ -22,6 +27,7 @@ Source : `01_AI_IT_TOOLS/thread-ai-it-tools.md`
 
 Source : `02_ARTEON/thread-arteon.md`
 
+- [ ] **P1 · — · (JC + Dobby)** Visionner le prototype de l'édition #1, faire évoluer le paquet et les gabarits, puis choisir la suite ; JC confirme le témoignage des graines avant toute diffusion — `wildlens/video/edition-01/`
 - [ ] **P1 · — · (JC + Dobby)** Édition #3 : combler la photo Cadre + le Constat (trous signalés) ; vérifier les URLs FAO/UNEP du Constat #2 (fou de Bassan)
 - [ ] **P1 · 2026-12-12 · (JC)** Valider l'édition #4 (pigeon ramier) → `draft → scheduled` + poser la photo en feature image Ghost
 - [x] **P1 · — · (JC + Miel)** Valider le test voix JC #4 — ✅ validé par JC 23/11 (marqueur comblé + règle de modestie)

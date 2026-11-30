@@ -6,13 +6,13 @@ tags:
   - arteon
   - editorial
 owner: "[[Dobby]]"
-last_updated: 2026-11-24
+last_updated: 2026-11-29
 ---
 # [[WildLens]] — Journal naturaliste de photographie wildlife
 
 > **Service prioritaire [[ARTEON]]** — tête du funnel d'acquisition.
 > Sans WildLens, pas de traffic, pas de conversion vers [[L'Instant Lu]], pas de revenu.
-> wildlens-journal.ghost.io · EN uniquement
+> wildlens.arteon.be · FR prioritaire · EN en réserve
 >
 > **État courant :** Ghost self-host en ligne (`https://wildlens.arteon.be`) — #1 publiée 18/11, #3 programmée 28/11, #2 programmée 05/12, #4 (pigeon ramier) en brouillon 22/11. Instagram : 1ᵉʳ post publié 17/11. **Restructuration 24/11 : 3 sections par numéro (décision panel lecteurs).** Voir [thread-arteon.md](../thread-arteon.md).
 
@@ -71,6 +71,20 @@ WildLens est un **journal hebdomadaire** analysant les avancées en photographie
 | Typo | Identique ARTEON (Space Grotesk + Lora + IBM Plex Mono) |
 
 → Voir [la charte ARTEON](../brand/arteon-architecture-charte.md) §3
+
+## Vidéo sonore et consolidation du savoir
+
+> **Pilote édition #1 choisi par JC le 2026-11-29.** Une chaîne unique pour transformer numéros, essais et PowerPoint en masters sonores puis en déclinaisons YouTube/Instagram, avec sources et droits traçables. Les deux rough-cuts techniques sont prêts pour le visionnage de JC ; aucun rendu n'est approuvé ni autorisé à la publication.
+
+- [Stratégie de création vidéo](video/strategie-creation-video.md) — cap, formats, outils, automatisation et ordre du pilote.
+- [État de la production vidéo](video/README.md) — rendus, assets, limites et contrôles restants.
+- [État du pilote édition #1](video/edition-01/etat-pilote.md) — liens des deux MP4, mesures, défauts corrigés et retour demandé à JC.
+- [Paquet du pilote édition #1](video/edition-01/paquet-edition-01.yaml) — adaptation, scènes, sources, droits et sorties.
+- [Analyse des 27 captures](video/analyse-captures-inbox.md) — enseignements filmmaking/savoir, doublons et hors sujet.
+- [Sources web](video/sources-web.md) — références officielles distinctes des affirmations des captures.
+- [Modèle de paquet vidéo](video/modele-paquet-video.yaml) — scènes, sources, droits, variantes, contrôles et validations.
+
+Le premier lot produit un récit 16:9 de **197,52 s** et un récit vertical natif de **37,20 s**, avec voix, sous-titres incrustés et contrôles techniques réussis. La cible de **plus de 90 %** concerne uniquement les opérations répétitives de consolidation du savoir. Il s'agit d'une cible à instrumenter, pas d'un résultat mesuré. Faits, droits, écoute, validation finale et publication restent humains.
 
 ## Funnel de conversion
 
@@ -131,4 +145,4 @@ Les actions courantes sont centralisées dans [thread-arteon.md](../thread-arteo
 
 ---
 
-*Index mis à jour par [[Dobby]] 🦉 le 2026-11-24 ; restructuration 3 sections (décision panel lecteurs), éditions 1-4 adaptées, anciennes versions archivées.*
+*Index mis à jour par [[Dobby]] 🦉 le 2026-11-29 ; deux rough-cuts vidéo de l'édition #1 prêts pour le visionnage de JC, sans validation humaine ni publication autorisée. État détaillé : `JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/etat-pilote.md`. Restructuration éditoriale 3 sections conservée.*
