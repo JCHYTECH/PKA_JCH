@@ -77,11 +77,12 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 - [ ] **P0 · 15/12 · (Dobby + JC)** Installer et tester l'ensemble dans Lupo.
 - [ ] **À réception · (JC + Dobby)** Confirmer le second ZBDongle-E puis documenter son installation ; ne pas rouvrir pour autant le gel serre/maison.
 - [ ] **P2 · quand JC voudra · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz (compatibilité WiFi, flash, interface web) → `cozmo-reborn/README.md` (fichier de travail) + `karotz-reborn/resurrection-karotz-2026-11-09.md`.
-- [ ] **P2 · avant achat · (JC + Dobby)** Acheter des prises Zigbee IKEA TRETAKT (bureau + van) — remplacent HS100/Tuya (cloud-only, non pilotables par Dobby). Appairer : bureau → RPi Home (`192.168.129.57`), van → RPi Lupo. Vérifier le dongle Zigbee du van.
-- [ ] **P2 · quand JC voudra · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisation : couper la prise IKEA (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Vérifier la compatibilité BLE du modèle.
+- [ ] **P1 · à la réception · (JC + Dobby)** Appairer les 2 prises **Sonoff S60ZBTPF** achetées le 30/11 : bureau → RPi Home (`192.168.129.57`, canal 11) pour l'automatisation enceintes ; van → RPi Lupo (canal 15) pour la coupure 230 V. Ne pas confondre les deux coordinateurs.
+- [ ] **P2 · après appairage van · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisation : couper la prise **S60ZBTPF** (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Plancher batterie et charge à couper à définir.
 
 ## TTD — Done
 
+- [x] 2026-11-30 · 2 prises Sonoff S60ZBTPF achetées (bureau + van), remplaçant la reco TRETAKT ; usage van = coupure 230 V si batterie basse
 - [x] 2026-11-30 · Confirmé que le mode Zigbee « caché » de la GRILLPLATS ne fonctionne pas (4 essais, reset OK, zéro join Z2M) ; pivot décidé vers Matter/Apple Home
 - [x] 2026-11-30 · Accès RPi Home établi : SSH `root@192.168.129.57:22222` (clé M5) + MQTT `:1883` (user `addons`) ; Z2M piloté via MQTT (Permit Join) ; identifiants lus dans `system_user.json`/config Z2M
 - [x] 2026-11-30 · RPi Home accessible sur `192.168.129.57` port 80 ; l'ancien diagnostic « non joignable au 10/11 » est soldé. Matter Server, Thread et Companion iOS configurés ; réseau Thread Apple préféré.
