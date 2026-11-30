@@ -1,8 +1,8 @@
 # Thread — VETALYX
 
 > Living document — mis à jour automatiquement par Dobby 🦉 en fin de session.
-> **Dernière mise à jour** : 2026-11-24 — statuts v3 + pacte v4 finalisés (DIAHO observateur, capital 4 000 €), traductions EN produites, mail unique aux Chinois préparé, `legal/` réorganisé par type
-> **Statut** : 🔶 actif (juridique) — capital 4 000 € intégralement libéré, DIAHO 40 % (observateur au conseil)
+> **Dernière mise à jour** : 2026-11-30 — alerte associé Jacques Noury (29/11) sur dette DiaHo→Euro Land (Peiwen) ; analyse + brouillon de réponse (scission facture/VETALYX + option désengagement)
+> **Statut** : 🔶 actif (juridique) — capital 4 000 € libéré, DIAHO 40 % (observateur) ; ⚠️ alerte associé (dette DiaHo→Euro Land) à traiter avant/autour de la signature
 
 ---
 
@@ -17,6 +17,7 @@ Plateforme de diagnostics vétérinaires rapides — marché européen. **Struct
 | Axe | Statut | Détail |
 |-----|--------|--------|
 | Global | 🔶 | Actif — phase juridique ; la mise en veille de juin est un événement historique, pas l'état courant |
+| Associés / dette DiaHo | 🔴 | **29/11** Jacques Noury signale une dette DiaHo → Euro Land (société de management de Peiwen), facture non réglée ; « pas sain » de signer VETALYX dessus, possible retrait. JC + Alain = 43 % de DiaHo (3 indépendants). Réponse préparée : scission facture/VETALYX + option désengagement |
 | Statuts & Pacte | 🟢 | **Finalisés 24/11** : statuts v3 (DIAHO observateur, Art. 14 + 33) + pacte v4 (gouvernance : 51 %, véto endettement, drag-along 75 %, shotgun 12 mois) ; traductions EN produites ; mail unique aux Chinois préparé. Reste : relecture Renard + validation notaire. |
 | Capital | 🟢 | **Simplifié 24/11 : 4 000 € intégralement libérés** (abandon de la structure 10 000 € souscrit / 6 000 € à libérer). R5 confirmé (40 % = 40 % voix, DIAHO → observateur) ; L1/L2/L4 verrouillées (pas de véto sur entrée investisseur, anti-dilution pro-rata, bloc fondateurs majorité). Reste : validation notaire. |
 | Contrat-cadre | 🟡 | **v4 chinoise reçue (27/10)** ; **réponse v4.1 EN envoyée le 02/11** ; **réponse Li Yan reçue le 07/11** (conteste garantie Dixun + call proposé). Tranché : Genève/ICC, droit belge + chinois limité, objet social conditionnel, 40 % voix. **Seul point ouvert : R3 (garantie Dixun)** — v5 à rédiger après le call. Traduction CN abandonnée côté VETALYX (DIAHO la fera). |
@@ -59,18 +60,24 @@ Plateforme de diagnostics vétérinaires rapides — marché européen. **Struct
 | 2026-11-24 | **Exercice fiscal** | 1er juillet → 30 juin ; premier exercice 8 jan 2027 → 30 juin 2027 |
 | 2026-11-24 | **Traduction CN abandonnée** | les Chinois traduiront à partir de nos documents FR/EN (décision JC) |
 | 2026-11-24 | **Traductions EN + mail** | statuts EN v3 + pacte EN v4 produits ; mail unique aux Chinois (statuts + pacte + contrat-cadre) préparé — envoi via Outlook par JC |
+| 2026-11-30 | **Scission facture Euro Land / constitution VETALYX** + présenter le désengagement pré-signature comme option légitime (Jacques, voire Peiwen) | Mail Jacques Noury (29/11) sur dette DiaHo→Euro Land ; JC+Alain (43 % DiaHo) portent le règlement auprès de Wu ; la constitution avance en parallèle |
 
 ---
 
 ## TTD — Pending
 
 - [ ] **P0 · — · (JC)** Envoyer le mail unique aux Chinois via Outlook — `legal/courriers/2026-11-24_email-vetalyx-documents-merged-EN.md` (statuts v3 + pacte v4 + statut contrat-cadre)
+- [ ] **P0 · — · (JC + Dobby)** Traiter l'alerte Jacques Noury (dette DiaHo→Euro Land) : valider le brouillon de réponse (scission + option désengagement), confirmer la structure du capital DiaHo (détenteurs des 57 %, Jacques actionnaire ?), puis sauvegarder le mail en `legal/courriers/`
 - [ ] **P1 · — · (Renard)** Relecture indépendante des statuts v3 + pacte v4 (traductions EN incluses) avant signature
 - [ ] **P1 · — · (Notaire)** Validation notaire (ISC, exercice fiscal 8 jan 2027 → 30 juin 2027, plafond « 2 administrateurs » Art. 15)
 - [ ] **P1 · — · (JC)** R3 garantie Dixun — trancher puis rédiger la v5 du contrat-cadre (à partir du rapport AB), suite au call Li Yan
 - [ ] **P2 · — · (Clio)** Trancher qualification AFMPS/FAMHP (DM vétérinaire vs médicament)
 - [ ] **P2 · — · (Dobby)** Export BP statique (PDF) pour tiers
 - [ ] **P2 · — · (veille)** 7 briefs actifs en mode exploration (voir tableau ci-dessous)
+
+## TTD — Done (session 2026-11-30)
+
+- [x] 2026-11-30 · Analyse du mail Jacques Noury (29/11) sur la dette DiaHo→Euro Land + brouillon de réponse (scission + option désengagement) produit ; faits clarifiés (Euro Land = société de Peiwen, JC+Alain = 43 % DiaHo)
 
 ## TTD — Done (session 2026-11-24)
 
@@ -114,6 +121,7 @@ Plateforme de diagnostics vétérinaires rapides — marché européen. **Struct
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-11-30 | Analyse mail Jacques Noury (dette DiaHo→Euro Land) + brouillon réponse (scission + désengagement) ; Renard briefé mais livrable non reçu | brouillon en chat (à sauvegarder en `legal/courriers/`) |
 | 2026-11-24 | Statuts v3 + pacte v4 finalisés (DIAHO observateur, capital 4 000 €) ; traductions EN v3/v4 ; mail unique aux Chinois ; PPTX pathway traduit EN + PDF ; `legal/` réorganisé par type | `legal/statuts/`, `legal/pacte/`, `legal/contrat-cadre/`, `legal/courriers/2026-11-24_email-vetalyx-documents-merged-EN.md` |
 | 2026-11-16 | Réponse « observateur vs administrateur » (Renard v2) envoyée à Li Yan via Outlook — EN seul, sans validation notaire | `legal/2026-11-16_renard_observateur-vs-administrateur-v2.md` |
 | 2026-11-12 | Analyse stick (dosage à la longueur) + appétence ; doc pédagogique non technique | `strategy/2026-11-12_dobby_stick-dosage-appetence-vetalyx.md` |
