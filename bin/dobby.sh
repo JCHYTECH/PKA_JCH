@@ -6,6 +6,7 @@
 PKA_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 MODEL="deepseek"
 QUICK="0"
+POCKET="0"
 PROJECT=""
 
 # Parse arguments
@@ -19,6 +20,10 @@ while [[ $# -gt 0 ]]; do
       QUICK="1"
       shift
       ;;
+    --pocket|-k)
+      POCKET="1"
+      shift
+      ;;
     --project|-p)
       PROJECT="$2"
       shift 2
@@ -30,8 +35,9 @@ Dobby — lanceur PKA_JCH
 USAGE
   ./bin/dobby.sh [options]
 
-BOOTSTRAP (3 modes)
+BOOTSTRAP (4 modes)
   (défaut)                  complet  — Config + State + TTD + Log + scans
+  --pocket, -k              pocket   — condensé léger (identité + règles + snapshot projets)
   --quick, -q               quick    — identité seule (Config)
   --project 11_IOT, -p 11_IOT   ciblé — Config + one-pager + thread du projet
 
@@ -77,7 +83,13 @@ BOOTSTRAP_CTX="$PKA_DIR/_local/bootstrap-context.md"
 #   --project X : ciblé (Config + one-pager + thread du projet)
 #   --quick     : identité seule (Config), sans State/scans
 #   (défaut)    : complet (Config + State + TTD + Log + scans)
-if [[ -n "$PROJECT" ]]; then
+if [[ "$POCKET" == "1" ]]; then
+  BOOTSTRAP_MODE="pocket (condensé léger)"
+  BOOTSTRAP="$PKA_DIR/JCH_Inbox/99_SYSTEM/dobby-pocket-prompt.md"
+  "$PYTHON" "$PKA_DIR/scripts/pka_pocket_build.py" >/dev/null || {
+    echo "⚠️  Régénération du snapshot pocket non effectuée — snapshot figé."
+  }
+elif [[ -n "$PROJECT" ]]; then
   BOOTSTRAP_MODE="projet ciblé ($PROJECT)"
   "$PYTHON" "$PKA_DIR/scripts/pka_bootstrap.py" --quick --project "$PROJECT" >/dev/null || {
     echo "⚠️  Bootstrap ciblé non généré — fallback lecture individuelle."

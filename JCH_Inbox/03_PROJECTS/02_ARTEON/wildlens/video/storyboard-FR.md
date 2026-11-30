@@ -3,14 +3,15 @@ date: 2026-11-01
 source: editorial-dobby
 domain: arteon/blogging
 project: WildLens
-status: draft
+status: rough-cut
 type: storyboard
 lang: fr
 ---
 
 # Storyboard FR — « L'IA ne parlera jamais le langage du vivant »
 
-> Video essay WildLens · **11 min** · voix off **FR** · YouTube (test Belgique).
+> Video essay WildLens · voix off **FR** · YouTube (test Belgique).
+> **Plan initial : 11 min. Rough-cut mesuré le 2026-11-29 : 8 min 11 s (491,32 s).** Les timings ci-dessous décrivent le plan initial ; le fichier rendu et les audios font foi pour le montage.
 > **Légende** : **REEL** = photos/vidéos réelles · **IA** = clip abstrait généré (jamais de faune) · **MOTION** = diagramme/typo animée.
 
 ---
@@ -61,14 +62,10 @@ lang: fr
 
 ---
 
-## Décisions restantes
+## Contrôles restants avant diffusion
 
-1. **Voix off** : choisir la voix Gemini la plus « WildLens » (test de 2-3 voix → écoute → validation).
-2. **Musique** : tes musiques IA existantes (OK, coût zéro) ou Epidemic Sound (~10-20 €/mois).
-
-## Ce que je produis ensuite (en solo)
-
-- **Voix off audio** complète (TTS Gemini, en français) dès que la voix est validée.
-- **Prompts IA** pour les 2-3 clips abstraits.
-- **Liste de plans stock** (baleine, papyrus, indicateur).
-- **Liste de coupe** pour Descript/DaVinci.
+1. **Faits et sources** : revoir chaque affirmation, notamment les formulations absolues, avant de verrouiller la voix définitive.
+2. **Voix off** : neuf voix Brian/ElevenLabs déjà générées ; écouter l'ensemble et valider le débit, les pauses et la prononciation.
+3. **Droits** : documenter la licence et l'autorisation de chaque image, clip, plan stock, voix et musique ; « IA » ne signifie pas « libre de droits ».
+4. **Accessibilité et son** : produire et relire les sous-titres, mesurer le loudness et vérifier le rendu sur mobile et ordinateur.
+5. **Validation** : accord explicite de JC sur le master final avant toute publication.

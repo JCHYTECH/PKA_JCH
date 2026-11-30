@@ -1,7 +1,7 @@
 # Thread — PHOTO_NATURE
 
 > Living document — mis à jour automatiquement par Dobby 🦉 en fin de session.
-> **Dernière mise à jour** : 2026-11-15 — presets Naturaliste 36 générés (02_ARTEON) + slider proportionnel MCP ; sources presets-argus conservées comme référence
+> **Dernière mise à jour** : 2026-11-30 — 3 transcripts d'édition animalière analysés et routés (Yarrow, Dumbleton ×2) vers `99_REFERENCES/` ; convention `-M` (masques) confirmée via `Dramatic-Wildlife-M` existant
 > **Statut** : 🟢 actif
 
 ---
@@ -18,7 +18,7 @@ Photographie naturaliste terrain — boîtiers Canon R7 + 90D, optiques RF 200-8
 |-----|--------|--------|
 | Global | 🟢 | Actif, workflow fluide |
 | Keyworder | 🟢 | 62 catégories, gemma4 local (M5), IPTC+XMP. Correctif `headline` du 22/10 confirmé dans `scripts/photo_keyworder.py` ; aucun nouveau run mesuré dans cette revue. |
-| Presets | 🟢 | 11 presets Argus stockés |
+| Presets | 🟢 | 11 presets Argus + 3 transcripts d'édition routés (Yarrow N&B, Dumbleton dramatique + vignette) vers `99_REFERENCES/` ; convention `-M` (masques) confirmée |
 | Cross-réfs | 🟢 | Liens ARTEON + PHOTO_AI_JURY créés (02/07) |
 
 ---
@@ -37,8 +37,6 @@ Photographie naturaliste terrain — boîtiers Canon R7 + 90D, optiques RF 200-8
 - [ ] **P2 · — · (Dobby)** Maintien — keyworder et presets ; valider le prochain traitement réel après le correctif `headline`
 
 ## TTD — Done
-
-- [x] 2026-11-05 · Revue documentaire : correctif `headline` confirmé et chemin des presets corrigé
 - [x] 2026-07-03 · Thread file créé
 
 ---
@@ -47,6 +45,7 @@ Photographie naturaliste terrain — boîtiers Canon R7 + 90D, optiques RF 200-8
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-11-30 | 3 transcripts d'édition animalière analysés (livrables TEAM_Inbox) + routés vers `99_REFERENCES/` ; doublon Dramatic-Wildlife identifié (existe déjà en `-M` dans presets-argus) | `TEAM_Inbox/2026-11-29_dobby_analyse-transcript-*.md`, `06_PHOTO_NATURE/99_REFERENCES/` |
 | 2026-11-05 | Cohérence documentaire, sans nouveau traitement d'images | `thread-photo-nature.md`, `executive-summary.md` |
 | 2026-10-22 | Initialisation systématique de `headline` et `description` confirmée dans le code | `scripts/photo_keyworder.py` |
 | 2026-07-02 | INDEX mis à jour, cross-réfs | — |

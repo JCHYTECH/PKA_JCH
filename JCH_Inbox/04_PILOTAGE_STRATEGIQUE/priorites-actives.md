@@ -1,7 +1,7 @@
 <!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # Priorités actives — Portefeuille PKA_JCH
 
-> Dernière mise à jour : 2026-11-26 — Dobby 🦉 — RPi Lupo booté + HA en ligne (25/11) ; statuts v3 + pacte v4 VETALYX finalisés (24/11, DIAHO observateur) ; Future Invest réactivé (21/11)
+> Dernière mise à jour : 2026-11-30 — Dobby 🦉 — pilote mobile vocal documenté dans AI_IT_TOOLS ; pilote vidéo WildLens #1 en attente de visionnage ; aucune promotion P0
 > Rôle : arbitrage transversal entre projets
 
 ---
@@ -34,14 +34,14 @@
 
 | Projet | Pourquoi |
 |--------|----------|
-| **ARTEON** | Pivot FR (19/11) : 3 éditions en production (#1 publiée 18/11, #3 28/11, #2 05/12). Reste : compétence impression (tireur) à trancher, presets brique 3. |
+| **ARTEON** | Replanifié : pilote vidéo WildLens #1 produit (master 197,52 s + vertical 37,20 s), à visionner avant toute suite ou diffusion. Reste aussi : compétence impression (tireur) à trancher, presets brique 3. |
 | **INSECTNET / NEXUS_ACOUSTIC** | Gelés — dépendent de la reprise de WILDNEXUS DEVICE (capture). |
 
 ## 🟢 Maintenir
 
 | Projet | Action |
 |--------|--------|
-| **AI_IT_TOOLS** | Thread files + TTD livrés. Maintien. Kanban du Hub découplé de Plane (26/11). |
+| **AI_IT_TOOLS** | Maintien. Guide Dobby mobile vocal et optimisation du contexte livré ; prochaine étape : installation et tests réels, sans promotion P0. Kanban du Hub découplé de Plane (26/11). |
 | **PHOTO_NATURE** | Keyworder fonctionnel, presets stockés, maintien. |
 | **PHOTO_AI_JURY** | 58 analyses dans argus_critique.db, MCP LR à activer (30 min JC). |
 

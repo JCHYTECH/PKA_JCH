@@ -1,7 +1,7 @@
 <!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # État des projets — One-Pager
 > Tableau de bord unique de tous les projets actifs PKA_JCH.
-> Dernière mise à jour : 2026-11-29 par Dobby 🦉 — batch DÉCOUVERTES SITES/ (120 screenshots → 71 fiches, 737 lieux validés, planner 591 spots) + fix analyzer (bloc thinking) + règle chemins cliquables (SOUL).
+> Dernière mise à jour : 2026-11-30 par Dobby 🦉 — guide Dobby mobile vocal et optimisation du contexte ; pilote vidéo WildLens #1 toujours en attente de visionnage.
 > 
 > **Lecture :** 🔴 = P0 deadline dure, 🟢 = actif autonome, ⚪ = gelé/reporté
 
@@ -21,8 +21,8 @@
 |---|--------|--------|-----------------|-----------------|----------------|
 | 2 | **PHOTO_NATURE** | 🟢 autonome | Keyworder et 11 presets Argus ; correctif `headline` confirmé dans le code (22/10) | Maintenance (aucun nouveau run mesuré dans cette revue) | Lynx, Nova, Héron |
 | 3 | **PHOTO_AI_JURY** | 🟢 autonome | Base canonique schéma v1 : 52 analyses et 16 évaluations conservées ; test MCP Lightroom `0 → +0,10 → 0` réussi sur copie virtuelle RAW | Recueillir les choix A/B de JCH avec tutoriel et validation sur image inédite ; aucun style déduit des votes sur les rapports | Argus |
-| 4 | **AI_IT_TOOLS** | 🟢 autonome | MCP HA Lupo read-only validé avec Kimi/DeepSeek ; `/save` Kimi déjà opérationnel | Réauthentifier Claude, traiter séparément les modèles Codex refusés et essayer le TUI Grok ; ne pas exposer HA publiquement | Dobby, Forge |
-| 7 | **ARTEON + WildLens** | 🟢 réactivé | **reel « Stillness » finalisé 28/11** + gabarit `gabarit-reel.md` ; Compte Ghost **récupéré** ; 1 post « Coming soon », 0 membre ; domaine final `wildlens.arteon.be` ; **VPS Hostinger créé + Ghost installé 15/11** (IP 2.25.8.208) ; **pilier tirage → « ARTEON Éditions » (GO conditionnel, conseil 17/11)** | **Pivot FR (19/11)** : 3 éditions FR en production (#1 publiée 18/11, #3 28/11, #2 05/12), thème FR + locale fr ; reste abonnement ; publication Instagram sur demande explicite ; **combler la compétence impression photo (lacune actée) avant toute édition** ; séquence presets → WildLens → édition #1 | Dobby, Forge |
+| 4 | **AI_IT_TOOLS** | 🟢 autonome | Guide mobile vocal et optimisation du contexte créé ; architecture Cherry Studio → Tailscale → agent Dobby complet sur M5 documentée ; impression lancée | Installer et appairer Cherry Studio, valider bootstrap/voix/Tailscale hors bureau ; développer ensuite la passerelle Siri/CarPlay | Dobby, Forge |
+| 7 | **ARTEON + WildLens** | 🟢 réactivé | 4 éditions présentes (#1 publiée, #3 28/11, #2 05/12, #4 brouillon) ; pilote vidéo #1 : master 197,52 s + vertical 37,20 s produits et contrôlés techniquement ; aucune publication | Visionner le pilote vidéo #1 puis faire évoluer le paquet/gabarits ; confirmer le témoignage des graines avant diffusion ; WildLens en pause jusqu'au retour de JC | Dobby, Forge |
 | 8 | **TRAVELS** | 🟢 actif — planification « en roulant » | Pipeline DÉCOUVERTES continu, **737 lieux validés** (+71 batch SITES 28/11), Planner synchronisé (**591 spots**) ; boîte vélo en conception | Traiter 60 éléments résiduels (46 skipped + 5 rejected + 9 parked) ; JC : importer le planner JSON | Cigogne, Dobby |
 | 9 | **VENTE_OCCASION** | 🟢 Phase 1 | Structure + skill `vente-occasion` créés (30/10) ; six objets en cours, aucun vendu | Finaliser photos/annonces, publication et suivi des six objets selon leur état réel | Dobby (+ Pie à confirmer) |
 

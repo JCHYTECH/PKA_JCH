@@ -2,7 +2,7 @@
 
 > Périmètre et baseline de la veille technologique demandée par JC le 2026-11-14.
 > Suivi par : veille hebdo automatisée (Dobby 🦉). Source racine : transcript **Spécio** (studio Sim).
-> Dernière mise à jour : 2026-11-23
+> Dernière mise à jour : 2026-11-30
 
 ## Pourquoi
 Spécio a montré qu'une nouvelle génération d'outils IA cible l'identification d'espèces sur photo.
@@ -26,7 +26,7 @@ veille amont mais pas un « produit » pour JC. Dernier dérivé relevé : BioCL
 ## Baseline — outils déjà connus (ne pas re-signaler)
 | Outil | Type | Éditeur | Note |
 |-------|------|---------|------|
-| **Spécio** | ID vision | Sim (FR) | 450 k espèces, IA locale, 249 € one-shot / 99 € famille — **s'en souvenir** (décision JC 14/11) |
+| **Spécio** | ID vision | Sim (FR) | 450 k espèces, IA locale, 249 € one-shot / 99 € famille — **s'en souvenir** (décision JC 14/11). Nov 2026 : import mots-clés Lightroom/CSV + Apple Photos (JPEG/RAW/HEIC/PSD), Peakto & Google Photos à venir |
 | iNaturalist | ID vision + communauté | iNaturalist (OSS) | gratuit, open data, 300 M+ observations |
 | Merlin Bird ID | ID vision + son | Cornell Lab | gratuit, oiseaux |
 | ObsIdentify | ID vision | Observation.org | gratuit, EU |

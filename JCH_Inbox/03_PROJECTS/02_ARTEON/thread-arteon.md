@@ -1,7 +1,7 @@
 # Thread — ARTEON
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-11-28 — machine à reels WildLens (A1–A3) ; reel « Stillness » finalisé (v1 canonique) + gabarit reel figé ; Ghost aval ✅ ; publication reel bloquée (vidéo à produire + `instagram_post.py` image-only)
+> **Dernière mise à jour** : 2026-11-30 — presets WildLens ajoutés (NB Yarrow Contraste/Sepia, Vignette radiale-M + masks.yaml) ; convention `-M` appliquée ; pilote vidéo édition #1 toujours en attente de validation JC
 > **Statut** : 🟢 actif — site FR en production (4 éditions : #1 publiée 18/11, #3 28/11, #2 05/12, #4 brouillon 22/11)
 
 ---
@@ -20,7 +20,8 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 | Roadmap 13 étapes | 🟠 | **4 ✅ · 8 ⏳ · 1 🔴** — étapes 1 à 4 closes ; étape 12 rouge |
 | Charte de marque | ✅ | Livrée (étape 4/13) |
 | WildLens / Ghost | 🟢 | **Site FR en production** — `https://wildlens.arteon.be` 200, DNS + SSL + Mailgun ✅ ; thème ARTEON **en français** déployé ; **4 éditions FR** : #1 publiée 18/11, #3 programmée 28/11, #2 programmée 05/12, #4 (pigeon ramier) brouillon 22/11 ; template v2 (Cadre/Virage/Objectif/Constat) + procédure `ref/procedure-redaction-edition.md` + double-check Ghost/Markdown ; reste : abonnement |
-| Presets Naturaliste | 🟢 | **36 XMP** (12 looks × 3 forces) + mode d'emploi + landing ; **slider proportionnel MCP** (brique 2 : sélecteur 12 looks) |
+| Presets Naturaliste | 🟢 | **39 XMP** (36 de base + NB Yarrow Contraste, NB Yarrow Sepia, Vignette radiale-M) + `README-wildlens-presets.md` ; slider proportionnel MCP conservé |
+| Vidéo / savoir | 🟠 | **Pilote édition #1 choisi par JC** — `wildlens/video/edition-01/paquet-edition-01.yaml` : récit long en huit scènes + court vertical natif en trois scènes ; photo réelle, faits web revérifiés, voix Brian, ambiance procédurale ; deux rough-cuts techniques prêts pour le visionnage JC, aucune approbation ni publication. Cible >90 % limitée aux opérations répétitives de consolidation, non mesurée. L'essai existant de 8 min 11 s sera repris après ce retour. |
 | Instagram | 🟢 | **1ᵉʳ post publié 17/11** (robin.jpg) → `https://www.instagram.com/p/Df2zb1LCDgT/` ; **légende passée en FR** ; **machine à reels prête (A1–A3)** dans `wildlens/instagram/` ; **reel « Stillness » finalisé** (`wildlens/instagram/reels/wl-reel_20261128_stillness_fr_v1.mp4` — 5 blocs, Space Grotesk Bold, CTA rouge-orange, musique « Hiver des Souffles Sauvages ») + **gabarit** `wildlens/instagram/gabarit-reel.md` ; **en attente de publication** — héberger la vidéo + étendre `instagram_post.py` au format REELS ; reste : lien en bio + insights |
 | Shopify | ⏳ | V1 non préparée (aucune action depuis 02/07) |
 | WhiteWall | 🟠 | **Repositionné** : fournisseur interchangeable (pas marchand de labo) — conseil 17/11 |
@@ -65,6 +66,7 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 
 ## TTD — Pending
 
+- [ ] **P1 · — · (JC + Dobby)** Visionner le prototype de l'édition #1, faire évoluer le paquet et les gabarits, puis choisir la suite ; JC confirme le témoignage des graines avant toute diffusion — `wildlens/video/edition-01/`
 - [ ] **P1 · — · (JC + Dobby)** Édition #3 : combler la photo Cadre + le Constat (trous signalés) ; vérifier les URLs FAO/UNEP du Constat #2 (fou de Bassan)
 - [ ] **P1 · 2026-12-12 · (JC)** Valider l'édition #4 (pigeon ramier) → `draft → scheduled` + poser la photo en feature image Ghost
 - [x] **P1 · — · (JC + Miel)** Valider le test voix JC #4 — ✅ validé par JC 23/11 (marqueur comblé + règle de modestie)
@@ -92,6 +94,9 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-11-30 | Presets WildLens ajoutés depuis 3 transcripts : NB Yarrow Contraste/Sepia (global) + Vignette radiale-M (+masks.yaml) ; doublon Dramatic-Wildlife retiré (existe en presets-argus) ; convention `-M` d'Argus appliquée | `02_ARTEON/presets-naturaliste/`, `TEAM_Inbox/2026-11-29_dobby_analyse-transcript-*.md` |
+| 2026-11-29 | **Pilote vidéo édition #1 rendu et contrôlé techniquement** — master 16:9 de 197,52 s et vertical natif de 37,20 s ; voix Brian, sous-titres incrustés, ambiances distinctes ; contrôle visuel ponctuel sur 11 frames ; écoute intégrale, revue humaine, confirmation des graines et publication toujours ouvertes. Le benchmark des autres outils reste documentaire ; temps humain et taux d'automatisation non mesurés | `wildlens/video/edition-01/etat-pilote.md`, `wildlens/video/edition-01/renders/`, `wildlens/video/edition-01/controle-rendu.json` |
+| 2026-11-29 | **Stratégie vidéo sonore proposée** — chaîne numéros/essais/PowerPoint → master → déclinaisons ; 27 captures classées ; contrat YAML ; cible >90 % limitée à la consolidation répétitive et non mesurée ; état des anciens documents vidéo réconcilié ; aucune publication | `wildlens/video/strategie-creation-video.md`, `wildlens/video/analyse-captures-inbox.md`, `wildlens/video/sources-web.md`, `wildlens/video/modele-paquet-video.yaml` |
 | 2026-11-28 | **Reel « Stillness » finalisé** (5 blocs, Space Grotesk Bold, CTA rouge-orange, musique « Hiver des Souffles Sauvages ») + gabarit `gabarit-reel.md` + règle multilingue (EN en réserve) | `wildlens/instagram/reels/wl-reel_20261128_stillness_fr_v1.mp4`, `wildlens/instagram/gabarit-reel.md` |
 | 2026-11-28 | Workflow de montage des reels WildLens sur CapCut (JC trouve DaVinci Resolve trop lourd) — 9:16, structure 4 blocs, gabarit texte, sous-titres, musique, export, checklist 7 points + plan 10 min + gabarit duplicable | `TEAM_Inbox/2026-11-28_miel_workflow-montage-reels-wildlens.md` |
 | 2026-11-24 | Restructuration WildLens 4→3 sections (panel lecteurs) : éditions 1-4 adaptées, mots-clés en fin, anciennes versions archivées ; architecture v3 + procédure + script weekly mis à jour | wildlens/editions/fr/, wildlens/ref/architecture-editoriale-v2.md, scripts/wildlens_weekly.py |
@@ -110,6 +115,7 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 
 - INDEX : `03_PROJECTS/02_ARTEON/INDEX.md`
 - WildLens INDEX : `03_PROJECTS/02_ARTEON/wildlens/INDEX.md`
+- Stratégie vidéo proposée : `03_PROJECTS/02_ARTEON/wildlens/video/strategie-creation-video.md`
 - Executive summary interne (chantiers / ordre / gardes-fous) : `strategy/arteon-executive-summary.md`
 - Plan « produit fini » WildLens : `strategy/plan-wildlens-produit-fini.md`
 - Roadmap : 13 étapes, 4 ✅, 8 ⏳, 1 🔴 (reprise des éditions WildLens)
