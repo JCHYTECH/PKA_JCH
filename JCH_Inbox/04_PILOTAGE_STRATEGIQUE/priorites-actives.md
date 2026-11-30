@@ -1,7 +1,7 @@
 <!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # Priorités actives — Portefeuille PKA_JCH
 
-> Dernière mise à jour : 2026-11-30 — Dobby 🦉 — pilote mobile vocal documenté dans AI_IT_TOOLS ; pilote vidéo WildLens #1 en attente de visionnage ; aucune promotion P0
+> Dernière mise à jour : 2026-11-30 — Dobby 🦉 — GRILLPLATS reste un chantier IOT bureau en diagnostic ; aucune promotion P0, priorité van et pilote vidéo WildLens #1 inchangés
 > Rôle : arbitrage transversal entre projets
 
 ---
@@ -41,7 +41,8 @@
 
 | Projet | Action |
 |--------|--------|
-| **AI_IT_TOOLS** | Maintien. Guide Dobby mobile vocal et optimisation du contexte livré ; prochaine étape : installation et tests réels, sans promotion P0. Kanban du Hub découplé de Plane (26/11). |
+| **AI_IT_TOOLS** | Maintien. Guide Dobby mobile vocal et optimisation du contexte livré ; prochaine étape : installation et tests réels, sans promotion P0. Thème terminal `jc-contraste` configuré. Kanban du Hub découplé de Plane (26/11). |
+| **IOT Bureau** | GRILLPLATS : socle Home Assistant/Matter/capteurs préparé ; reprendre par une tentative d’appairage contrôlée puis Apple Home/partage si nécessaire. Aucun test électrique ni promotion P0. |
 | **PHOTO_NATURE** | Keyworder fonctionnel, presets stockés, maintien. |
 | **PHOTO_AI_JURY** | 58 analyses dans argus_critique.db, MCP LR à activer (30 min JC). |
 

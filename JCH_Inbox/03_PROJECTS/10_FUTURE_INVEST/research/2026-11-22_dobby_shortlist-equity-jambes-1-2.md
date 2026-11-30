@@ -7,6 +7,8 @@ status: shortlist v1 — à passer au double-check IA + JC
 scope: Sociétés equity — jambes 1 (efficacité IA) et 2 (data centers actifs)
 ---
 
+> Dernière mise à jour : 2026-11-30 — revue administrative de clôture uniquement : shortlist toujours en attente du double-check IA + JC. Contenu et références figés au 22/11 ; données de marché non revalidées.
+
 # Shortlist equity — jambes 1 & 2
 
 ## Jambe 1 — Efficacité IA (réduire l'énergie/token)

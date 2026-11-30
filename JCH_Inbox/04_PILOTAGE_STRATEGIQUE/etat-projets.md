@@ -1,7 +1,7 @@
 <!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # État des projets — One-Pager
 > Tableau de bord unique de tous les projets actifs PKA_JCH.
-> Dernière mise à jour : 2026-11-30 par Dobby 🦉 — guide Dobby mobile vocal et optimisation du contexte ; pilote vidéo WildLens #1 toujours en attente de visionnage.
+> Dernière mise à jour : 2026-11-30 par Dobby 🦉 — socle GRILLPLATS/Matter préparé sur RPi Home mais appairage toujours bloqué ; P0 IOT Van et pilote vidéo WildLens #1 inchangés.
 > 
 > **Lecture :** 🔴 = P0 deadline dure, 🟢 = actif autonome, ⚪ = gelé/reporté
 
@@ -12,6 +12,8 @@
 | # | Projet | Statut | Dernière action | Prochaine étape | Blocage | Spécialiste(s) |
 |---|--------|--------|-----------------|-----------------|---------|----------------|
 | 1 | **IOT / Vanlife** | 🔴 P0 | MCP HA Lupo read-only testé avec Kimi/DeepSeek ; dashboard AirGuard et première copie Time Machine validés. | Vérifier la copie Time Machine automatique et hors RPi ; revalider le lot P1 puis intégrer WiCAN Pro + RUT240 dans Lupo. **RUT240 atelier (IP fixe + failover 4G vs coupures Proximus) — session à planifier. ⚠️ Ligne Proximus mesurée dégradée le 14/11 (2 s latence, 10,5 % perte, 6,15 Mbit/s) → rapport `rapport-box-proximus-2026-11-14.md`.** | Quantités et budget d'achat à consolider | Forge, Araignée, Dobby |
+
+**IOT / Bureau — chantier distinct, sans promotion P0 :** Matter Server, Thread, Companion et capteurs M5 préparés pour une future prise GRILLPLATS ; package installé et vérifié. Appairage toujours en échec, aucun nœud ni commande électrique. Prochaine étape : tentative contrôlée avec erreur exacte/journaux, puis test Apple Home/partage si nécessaire. Rapport : `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`.
 
 ---
 

@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-11-30 09:08 UTC` — régénéré automatiquement
+> `last_updated: 2026-11-30 20:27 UTC · by: kimi-code` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -84,7 +84,8 @@ Source : `08_VETALYX/thread-vetalyx.md`
 Source : `11_IOT/thread-iot.md`
 
 - [ ] **P2 · continu · (Dobby)** Surveiller que `binary_sensor.raspberry_pi_power_status` reste `off` ; ré-intervenir sur l'alimentation/câble si récidive.
-- [ ] **P0 · — · (JC)** RPi Home : diagnostic physique (alimentation/LED, microSD flash `rpi5-64`, Ethernet) puis probable re-flash HAOS — non joignable au 10/11.
+- [ ] **P1 · — · (JC + Dobby)** GRILLPLATS : une tentative contrôlée après redémarrages simples, avec erreur exacte et journaux ; vérifier le réseau Apple TV puis tester Apple Home/partage si aucune trace Matter. Ne pas répéter les essais sans information nouvelle.
+- [ ] **P1 · après appairage · (JC + Dobby)** Vérifier l’entité switch et ON/OFF sans enceintes, puis les libellés Chrome/Music, les délais 5/90 s, l’interrupteur manuel et le sommeil du M5 avant de déclarer la chaîne opérationnelle.
 - [ ] **P1 · après 03:17 · (Dobby)** Vérifier l'exécution automatique Time Machine et la rétention ; tester une restauration uniquement avec confirmation explicite de JC et prévoir une copie hors du RPi.
 - [ ] **P2 · — · (JC + Dobby)** Reconnecter Claude ; résoudre séparément les modèles Codex refusés par le compte. Ne pas exposer HA publiquement pour ChatGPT Web.
 - [ ] **P1 · si doute sur un capteur · (JC + Dobby)** Contrôler une mesure fraîche ; aucune entité LQI/linkquality/last_seen n'est exposée, donc ne pas conclure à une panne sur les seules valeurs retenues.
