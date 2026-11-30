@@ -7,6 +7,8 @@ status: shortlist v1 — à passer au double-check IA + JC
 scope: Jambe 3 — « nouvelle AI » (physical AI) + Healthcare AI
 ---
 
+> Dernière mise à jour : 2026-11-30 — revue administrative de clôture uniquement : shortlist toujours en attente du double-check IA + JC. Contenu et références figés au 22/11 ; données de marché non revalidées.
+
 # Shortlist Jambe 3 — Nouvelle AI & Healthcare
 
 ## Orientation

@@ -4,7 +4,8 @@
 > **Règle :** Dobby lit ce fichier AVANT de faire une affirmation sur le matériel.
 > **Mise à jour :** immédiate après chaque info de JC (réception, commande, panne, prêt).
 > **Ne pas déduire, ne pas deviner.** Si pas dans ce fichier → demander à JC.
-> **Dernière mise à jour :** 2026-11-27 — **Vérif réseau post re-câblage** : switch TL-SG605E OK. **M5 câblé** (adaptateur Sitecom CN-390, en7 1000baseT full-duplex, IP `192.168.129.59`, route par en7 → gateway `192.168.128.1` OK ; écran LG 3440×1440 @60 Hz ; alim PD ~86 W via CN-390, MagSafe retiré). **Lupo ✅** (HA `:8123` sur `192.168.129.27` = HTTP 200). **RPi home ✅ EN LIGNE** (rebranché ~15:33, HA `:80` = HTTP 200, Z2M + Mosquitto `started`). **M1 ✅ EN LIGNE** (en8 `.78` 1000baseT via dongle UGREEN, SSH OK, rearmé : `sleep 0` + `disablesleep 1` + auto-login `m1` FileVault Off, Ollama + Tailscale up). Équipement TP-Link visible sur `.77` (UI admin up). Kexts HighPoint x86_64 retirés. **EPSON ✅ USB M5** (file `EPSON_ET_8550_Series` `usb://`, WiFi abandonné 27/11) ; Hammerspoon actif.
+> **Dernière mise à jour :** 2026-11-30 — **IKEA GRILLPLATS `306.200.51`** déclarée achetée par JC pour les enceintes du bureau ; Matter over Thread, appairage non réussi et aucune commande électrique validée.
+> **État réseau du 2026-11-27 (conservé) :** **Vérif réseau post re-câblage** : switch TL-SG605E OK. **M5 câblé** (adaptateur Sitecom CN-390, en7 1000baseT full-duplex, IP `192.168.129.59`, route par en7 → gateway `192.168.128.1` OK ; écran LG 3440×1440 @60 Hz ; alim PD ~86 W via CN-390, MagSafe retiré). **Lupo ✅** (HA `:8123` sur `192.168.129.27` = HTTP 200). **RPi home ✅ EN LIGNE** (rebranché ~15:33, HA `:80` = HTTP 200, Z2M + Mosquitto `started`). **M1 ✅ EN LIGNE** (en8 `.78` 1000baseT via dongle UGREEN, SSH OK, rearmé : `sleep 0` + `disablesleep 1` + auto-login `m1` FileVault Off, Ollama + Tailscale up). Équipement TP-Link visible sur `.77` (UI admin up). Kexts HighPoint x86_64 retirés. **EPSON ✅ USB M5** (file `EPSON_ET_8550_Series` `usb://`, WiFi abandonné 27/11) ; Hammerspoon actif.
 
 ---
 
@@ -79,6 +80,7 @@
 | Ventilateur actif | 1 | ✅ | Obligatoire — surchauffe sinon |
 | Sonoff ZBDongle-E (Zigbee) | 1 | ✅ DÉTECTÉ | `/dev/ttyUSB0`, canal 15. 1 device joint (`serre_temp_hum`). `vanne_serre` + `LuxSerre` à ré-appairer. |
 | Coque de protection | 1 | ✅ | Installée 12/11 — power-cycle + perte Ethernet le temps du re-câblage |
+| IKEA GRILLPLATS `306.200.51` | Au moins 1 | 🟡 ACHETÉE / NON APPAIRÉE | Déclarée achetée par JC le 30/11 ; prix et quantité totale non renseignés. Matter over Thread pour alimenter les enceintes du bureau. Matter Server et réseau Thread préféré configurés, mais aucun nœud/entité et aucune commande électrique au 30/11. Rapport : `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`. |
 
 > **WiFi à prévoir en secours** (si capteurs trop loin → déplacer le RPi) : non configuré à ce jour. Méthode : `nmcli device wifi connect <SSID> password <PSK>` ou UI HA.
 

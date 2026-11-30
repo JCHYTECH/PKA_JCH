@@ -1,7 +1,7 @@
 # Thread — AI_IT_TOOLS
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-11-30 — briques Dobby pocket livrées : prompts mobile/pocket (`JCH_Inbox/99_SYSTEM/`), mode `--pocket` dans `bin/dobby.sh`, générateur `scripts/pka_pocket_build.py`, doc apports/défauts imprimée (`bin/pka-print` en ordre inverse)
+> **Dernière mise à jour** : 2026-11-30 — thème Kimi `jc-contraste` configuré pour la lisibilité du terminal ; briques Dobby pocket déjà livrées : prompts mobile/pocket, mode `--pocket`, générateur de snapshot et documentation imprimée
 > **Statut** : 🟢 actif
 
 ---
@@ -32,6 +32,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 | Miroir iMac↔M5 | 🟢 | Pont noVNC (websockify 6080 → VNC 5900 M5), launchd auto-start ; l'iMac 2017 affiche l'écran du M5 via Safari |
 | Miroir iMac↔M1 | 🟢 | **Nouveau 13/11** — pont noVNC port 6081 → VNC 5900 M1 (VNC legacy activé via kickstart) ; l'iMac affiche l'écran du M1 via Safari |
 | Dobby mobile / voix | 🟡 | Briques livrées : prompt mobile + prompt pocket (`99_SYSTEM/dobby-*-prompt.md`), mode `--pocket` dans `bin/dobby.sh`, générateur `scripts/pka_pocket_build.py`. Déploiement iPhone/iPad (Open WebUI/Cherry Studio) + raccourci Siri CarPlay restent à monter. |
+| Lisibilité terminal Kimi | 🟢 | Thème `jc-contraste` sélectionné dans `/Users/jchavauxm5/.kimi-code/tui.toml`, défini dans `/Users/jchavauxm5/.kimi-code/themes/jc-contraste.json` ; `kimi doctor` validé. Jaune pour la ligne de commande, cyan pour le code intégré ; rendu de toutes les sorties Bash non garanti |
 
 ---
 
@@ -39,6 +40,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-11-30 | **Thème terminal `jc-contraste`** — renforcer la lisibilité sans modifier les outils ni les données PKA | Configuration Kimi validée ; `/reload-tui` pour recharger l’interface. Aucune promesse de recoloration de toutes les sorties Bash |
 | 2026-11-30 | **Dobby Pocket = 4e mode bootstrap** (`--pocket`) — prompts condensés mobile (voix, sans workspace) et terminal (outils, contexte réduit) ; snapshot dérivé d'`etat-projets.md` via `pka_pocket_build.py` (un champ = un écrivain) | Conseil/planification rapide sans régénérer le bootstrap complet |
 | 2026-11-30 | **`bin/pka-print` en ordre inverse** — `outputorder=reverse` (pages N → 1), corrige la règle durable précédente (normal) | Stack qui retombe à l'endroit sur l'EPSON |
 | 2026-11-30 | **Voix = couche de transport** — DeepSeek texte-only ⇒ le prompt système marche tel quel en voix (dictée → texte → synthèse), pas de modèle audio séparé | Confirme que le condensé Dobby fonctionne en vocal |
@@ -88,6 +90,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 ## TTD — Done
 
+- [x] 2026-11-30 · Thème Kimi `jc-contraste` créé et sélectionné ; sauvegarde de `tui.toml` conservée et `kimi doctor` validé. Limites de coloration des sorties Bash explicitées.
 - [x] 2026-11-30 · Briques Dobby pocket livrées : prompts mobile/pocket + mode `--pocket` + générateur `pka_pocket_build.py` ; `bin/pka-print` corrigé (ordre inverse)
 - [x] 2026-11-30 · Architecture mobile et vocale documentée : Cherry Studio → Tailscale → Dobby complet sur M5 ; Siri/Raccourcis/CarPlay identifié comme passerelle à développer
 - [x] 2026-11-30 · Guide mobile, apports/défauts, installation et optimisation du contexte créé puis envoyé à l'impression (sortie papier non vérifiée)
@@ -103,6 +106,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-11-30 | Lisibilité terminal Kimi améliorée par le thème `jc-contraste` ; configuration validée, rendu Bash complet non garanti | `/Users/jchavauxm5/.kimi-code/tui.toml`, `/Users/jchavauxm5/.kimi-code/themes/jc-contraste.json` |
 | 2026-11-30 | Dobby pocket livré : prompts mobile/pocket + mode `--pocket` + générateur snapshot + doc apports/installation imprimé (ordre inverse) ; presets photo XMP (Yarrow/Vignette -M) + triage mail | `JCH_Inbox/99_SYSTEM/dobby-pocket-prompt.md`, `scripts/pka_pocket_build.py`, `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_pocket-launcher-apports-installation.md` |
 | 2026-11-30 | Dobby mobile vocal et optimisation du contexte : architecture Cherry Studio/Tailscale/M5 et CarPlay à développer ; bootstrap mesuré ; guide créé et envoyé à l'impression ; aucun test iPhone/iPad/voiture | `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_mobile_optimisation-tokens-et-installation.md`, `wiki/Daily/2026/11/2026-11-30-dobby-mobile-vocal-et-optimisation-du-contexte.md` |
 | 2026-11-25 | Audit skills (73→50) + reMarkable USB (19 SOP + 16 ADR WildNexus) + comparatif modèles locaux M1 (phi4:14b < qwen2.5:32b < V4) | TEAM_Inbox/2026-11-25_dobby_audit-skills-pka.md, docs/system/frontieres-skills-inbox.md, skills/introspection-jc/ |
