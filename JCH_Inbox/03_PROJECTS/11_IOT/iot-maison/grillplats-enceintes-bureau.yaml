@@ -1,0 +1,59 @@
+input_boolean:
+  enceintes_bureau_auto:
+    name: Enceintes bureau automatique
+    icon: mdi:speaker-play
+    initial: true
+
+template:
+  - binary_sensor:
+      - name: M5 média bureau
+        unique_id: m5_media_bureau_companion
+        icon: mdi:speaker-play
+        state: >-
+          {{ is_state('binary_sensor.alim_enceinte_audio_output_in_use', 'on')
+             and states('sensor.alim_enceinte_frontmost_app') in ['Google Chrome', 'Music'] }}
+        availability: >-
+          {{ has_value('binary_sensor.alim_enceinte_audio_output_in_use')
+             and has_value('sensor.alim_enceinte_frontmost_app') }}
+
+automation:
+  - id: m5_media_enceintes_bureau
+    alias: Enceintes bureau — lecture M5
+    description: Allumage après 5 s de lecture Chrome/Music au premier plan ; extinction après 90 s sans lecture.
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.m5_media_bureau
+        to: "on"
+        for: "00:00:05"
+        id: lecture
+      - trigger: state
+        entity_id: binary_sensor.m5_media_bureau
+        to: "off"
+        for: "00:01:30"
+        id: silence
+    actions:
+      - choose:
+          - conditions:
+              - condition: trigger
+                id: lecture
+              - condition: state
+                entity_id: input_boolean.enceintes_bureau_auto
+                state: "on"
+              - condition: state
+                entity_id: switch.grillplats_enceintes_bureau
+                state: "off"
+            sequence:
+              - action: switch.turn_on
+                target:
+                  entity_id: switch.grillplats_enceintes_bureau
+          - conditions:
+              - condition: trigger
+                id: silence
+              - condition: state
+                entity_id: switch.grillplats_enceintes_bureau
+                state: "on"
+            sequence:
+              - action: switch.turn_off
+                target:
+                  entity_id: switch.grillplats_enceintes_bureau

@@ -1,7 +1,7 @@
 # Thread — TRAVELS
 
 > Living document — mis à jour par Dobby 🦉 en fin de session.
-> **Dernière mise à jour** : 2026-11-29 — batch SITES/ (120 screenshots Instagram → 71 fiches validées) + fix analyzer (bloc thinking) + règle chemins cliquables
+> **Dernière mise à jour** : 2026-11-30 — inventaire matériel Lupo créé (CSV 40 items + taxonomie 15 familles / 4 axes)
 > **Statut** : 🟢 actif — pipeline DÉCOUVERTES en fonctionnement continu
 
 ---
@@ -28,7 +28,7 @@ Responsable : [[Cigogne]] 🦩 — Vanlife Travel Planner & Experience Curator
 | Fiches destinations | 🟢 | `VANLIFE/destinations/` — format `.md` canonique |
 | Logistique stationnement | 🟢 | `VANLIFE/logistique/` — camping-scout, méthodologie |
 | Voyages réalisés | ✅ | Italie (21/08–19/09), Wadden (30/06) dans `VANLIFE/TRIPS/` |
-| Van — équipement | 🟡 | Meuble banquette (design 104×55×25) ; boîte vélo pliant ADO (plan v1) |
+| Van — équipement | 🟢 | **Inventaire matériel créé** (`LUPO/inventaire-materiel.csv` + `-taxonomie.md`) ; meuble banquette (104×55×25) ; boîte vélo pliant ADO (plan v1) |
 
 **Volumétrie** : 729 fichiers `.md`, 726 Mo — le projet le plus volumineux du
 workspace PKA.
@@ -39,6 +39,7 @@ workspace PKA.
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-11-30 | Inventaire matériel Lupo : taxonomie à 4 axes orthogonaux (famille · alimentation · saison · localisation), CSV canonique séparateur `;` | `LUPO/inventaire-materiel.csv` (40 items techniques) + `LUPO/inventaire-materiel-taxonomie.md` |
 | 2026-11-12 | SELPHY CP1300 : alimentation 12V du van — boost DC-DC 12V→24V retenu | Fiche + BOM dans `LUPO/TECHNIQUES/ELECTRICITE/selphy-cp1300-alimentation-12v.md` ; écartés 30V et 220V AC |
 | 2026-10-19 | Lupo Planner synchronisé avec DÉCOUVERTES | Import JSON généré |
 | 2026-10-04 | INDEX restructuré | 4 axes clarifiés |
@@ -51,6 +52,11 @@ workspace PKA.
 - [ ] **P2 · — · (Cigogne + Dobby)** Traiter 36 `skipped` (OCR échoué → vision forcée) + 9 `parked_routes` + 5 `rejected`
 - [ ] **P2 · — · (Cigogne)** Finaliser le meuble banquette (design 104×55×25)
 - [ ] **P2 · — · (JC + Dobby)** Maquette boîte vélo pliant → marquer axes/boîtier/chainring → valider encoches
+- [ ] **P2 · — · (JC + Dobby)** Compléter l'inventaire matériel : colonnes `localisation` + `saison`, puis les 8 familles non techniques (éclairage, chauffage/clim, cuisine, couchage, camping, outillage, sport, divers)
+
+## TTD — Done (session 2026-11-30)
+
+- [x] 2026-11-30 · Créé `LUPO/inventaire-materiel.csv` (40 items techniques pré-remplis depuis lupo-materiel.md, BOM UTF-8) + `LUPO/inventaire-materiel-taxonomie.md` (15 familles, 4 axes, zones de localisation)
 
 ## TTD — Done (session 2026-11-29)
 
@@ -113,6 +119,7 @@ il ne faut pas compter les 590 entrées comme un arriéré.
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-11-30 | Inventaire matériel Lupo créé (CSV 40 items + taxonomie 15 familles / 4 axes) | `LUPO/inventaire-materiel.csv`, `LUPO/inventaire-materiel-taxonomie.md` |
 | 2026-11-29 | Batch DÉCOUVERTES SITES/ (120 screenshots → 71 fiches) + fix analyzer (bloc thinking) + génération planner (591 spots) | `lupo-planner-import.json`, `RAW/SITES_ARCHIVES/2026-11-28/` |
 | 2026-11-10 | Routage achats Lupo : factures suspension VB Air (2 417,58 € TTC) + douche intérieure (233,15 € TTC) vers `LUPO/TECHNIQUES/ACHATS/` + indexées file_index | `thread-travels.md`, `LUPO/TECHNIQUES/ACHATS/` |
 | 2026-11-05 | Revue de cohérence : 590 entrées = journal, 50 résidus ; aucune exécution du pipeline | `thread-travels.md`, `index.md` |

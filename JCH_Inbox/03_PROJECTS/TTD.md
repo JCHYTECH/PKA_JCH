@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-11-30 20:27 UTC · by: kimi-code` — régénéré automatiquement
+> `last_updated: 2026-11-30 · by: deepseek-v4-pro` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -66,12 +66,14 @@ Source : `07_TRAVELS/thread-travels.md`
 - [ ] **P2 · — · (Cigogne + Dobby)** Traiter 36 `skipped` (OCR échoué → vision forcée) + 9 `parked_routes` + 5 `rejected`
 - [ ] **P2 · — · (Cigogne)** Finaliser le meuble banquette (design 104×55×25)
 - [ ] **P2 · — · (JC + Dobby)** Maquette boîte vélo pliant → marquer axes/boîtier/chainring → valider encoches
+- [ ] **P2 · — · (JC + Dobby)** Compléter l'inventaire matériel : colonnes `localisation` + `saison`, puis les 8 familles non techniques (éclairage, chauffage/clim, cuisine, couchage, camping, outillage, sport, divers)
 
 ## 08_VETALYX
 
 Source : `08_VETALYX/thread-vetalyx.md`
 
 - [ ] **P0 · — · (JC)** Envoyer le mail unique aux Chinois via Outlook — `legal/courriers/2026-11-24_email-vetalyx-documents-merged-EN.md` (statuts v3 + pacte v4 + statut contrat-cadre)
+- [ ] **P0 · — · (JC + Dobby)** Traiter l'alerte Jacques Noury (dette DiaHo→Euro Land) : valider le brouillon de réponse (scission + option désengagement), confirmer la structure du capital DiaHo (détenteurs des 57 %, Jacques actionnaire ?), puis sauvegarder le mail en `legal/courriers/`
 - [ ] **P1 · — · (Renard)** Relecture indépendante des statuts v3 + pacte v4 (traductions EN incluses) avant signature
 - [ ] **P1 · — · (Notaire)** Validation notaire (ISC, exercice fiscal 8 jan 2027 → 30 juin 2027, plafond « 2 administrateurs » Art. 15)
 - [ ] **P1 · — · (JC)** R3 garantie Dixun — trancher puis rédiger la v5 du contrat-cadre (à partir du rapport AB), suite au call Li Yan
@@ -84,7 +86,7 @@ Source : `08_VETALYX/thread-vetalyx.md`
 Source : `11_IOT/thread-iot.md`
 
 - [ ] **P2 · continu · (Dobby)** Surveiller que `binary_sensor.raspberry_pi_power_status` reste `off` ; ré-intervenir sur l'alimentation/câble si récidive.
-- [ ] **P1 · — · (JC + Dobby)** GRILLPLATS : une tentative contrôlée après redémarrages simples, avec erreur exacte et journaux ; vérifier le réseau Apple TV puis tester Apple Home/partage si aucune trace Matter. Ne pas répéter les essais sans information nouvelle.
+- [ ] **P1 · prochaine session · (JC + Dobby)** GRILLPLATS : appairer dans **Apple Home** (scan QR, téléphone près de la prise), puis partage Matter multi-admin vers HA ; si Apple Home échoue, vérifier le réseau Thread de l'Apple TV (Wi-Fi vs Ethernet). Le mode Zigbee est écarté (non fonctionnel).
 - [ ] **P1 · après appairage · (JC + Dobby)** Vérifier l’entité switch et ON/OFF sans enceintes, puis les libellés Chrome/Music, les délais 5/90 s, l’interrupteur manuel et le sommeil du M5 avant de déclarer la chaîne opérationnelle.
 - [ ] **P1 · après 03:17 · (Dobby)** Vérifier l'exécution automatique Time Machine et la rétention ; tester une restauration uniquement avec confirmation explicite de JC et prévoir une copie hors du RPi.
 - [ ] **P2 · — · (JC + Dobby)** Reconnecter Claude ; résoudre séparément les modèles Codex refusés par le compte. Ne pas exposer HA publiquement pour ChatGPT Web.

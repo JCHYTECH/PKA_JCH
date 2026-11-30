@@ -1,8 +1,8 @@
 # Thread — IOT / Domotique
 
 > Living document maintenu par Dobby 🦉.
-> **Dernière mise à jour** : 2026-11-30 — chantier GRILLPLATS bureau : Matter Server, Thread, Companion et capteurs M5 préparés ; package installé et vérifié. **Appairage toujours en échec**, aucun nœud ni commande électrique. Rapport dans `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`.
-> **Statut** : 🔴 P0 van Lupo — échéance **15 décembre 2026**, inchangée. GRILLPLATS bureau : 🟡 diagnostic d’appairage ; serre/maison : pilote actif, développement fonctionnel gelé.
+> **Dernière mise à jour** : 2026-11-30 — GRILLPLATS : mode Zigbee « caché » confirmé **non fonctionnel** (4 essais, zéro join) ; pivot vers Matter/Apple Home. Accès SSH (`root@192.168.129.57:22222`) + MQTT (`:1883`, user `addons`) documentés.
+> **Statut** : 🔴 P0 van Lupo — échéance **15 décembre 2026**, inchangée. GRILLPLATS bureau : 🟡 pivot Matter/Apple Home (prochaine session) ; serre/maison : pilote actif, développement gelé.
 
 ---
 
@@ -23,7 +23,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 | RPi — mises à jour | 🟡 | Core **2026.11.0** installé et vérifié. HAOS **18.4**, Supervisor **2026.10.5** et autres modules proposés lors du diagnostic du 05/11 ; pas de nouvelle mise à jour forcée dans ce chantier |
 | RPi — alimentation | 🟢 | `binary_sensor.raspberry_pi_power_status` = **off** (pas de sous-tension) au 10/11 ; alerte Repairs acquittée après déplacement propre + re-rallumage. RPi joignable (ping ~9,5 ms) |
 | RPi Home — bureau | 🟡 | HAOS **18.5**, Core/Supervisor **2026.11.0**, HTTP 200 sur `http://192.168.129.57/`. Matter Server officiel **9.3.0** démarré ; intégrations Matter/Thread présentes ; réseau Thread Apple `Myhome718172319` préféré. Aucun nœud Matter au 30/11 |
-| GRILLPLATS — enceintes bureau | 🟡 | Prise IKEA `306.200.51` déclarée achetée par JC. Trois capteurs Companion M5 activés ; package local/distant installé, `ha core check` et redémarrage réussis. **Appairage non réussi**, aucune entité `switch.grillplats_enceintes_bureau`, aucune commande électrique ni validation de bout en bout |
+| GRILLPLATS — enceintes bureau | 🟡 | Prise IKEA `306.200.51`. **Mode Zigbee « caché » confirmé non fonctionnel** (4 essais, reset OK mais zéro join reçu par Z2M — firmware probablement sans ce mode). Pivot vers **Matter/Apple Home** : prochaine étape = appairer dans Apple Home (scan QR) puis partage multi-admin vers HA |
 | Van — NVMe | ⚫ | Fanxiang 256 Go retiré physiquement ; décision SD seule |
 | Van — alimentation | 🟡 | Remplacement **X1205 → X1200** envisagé, non commandé. X1200 validé sur datasheet en 5,1 V/5 A avec jauge I²C ; compatibilité du boîtier X1201-C1 et format réel des accus à vérifier. DC-DC USB-C PD 5 A à spécifier |
 | Van — réseau | 🔴 | **RUT240 en stock**, mais aucune liaison Ethernet sur le RPi et aucun réseau van configuré. Le RPi utilise `192.168.129.16` sur le Wi-Fi maison |
@@ -42,7 +42,8 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 
 | Date | Décision | Contexte |
 |------|----------|----------|
-| 2026-11-30 | GRILLPLATS : sortie audio M5 + Chrome/Music au premier plan ; ON après 5 s, OFF après 90 s | Pas de micro, pas de détection YouTube précise et pas de JavaScript from Apple Events. Interrupteur manuel conservé ; cible inactive tant que la prise n’est pas appairée |
+| 2026-11-30 | **Abandon du mode Zigbee GRILLPLATS** (indisponible sur l'exemplaire) → bascule sur Matter/Apple Home officiel | 4 essais de la séquence 10s/4×/8× sans aucun join reçu par Z2M malgré Permit Join ouvert ; la fiche Z2M avertit que le mode caché peut être retiré par firmware |
+| 2026-11-30 | GRILLPLATS : sortie audio M5 + Chrome/Music au premier plan ; ON après 5 s, OFF après 90 s | Pas de micro, pas de détection YouTube précise et pas de JavaScript from Apple Events. Interrupteur manuel conservé ; cible inactive tant que la prise n'est pas appairée |
 | 2026-11-30 | Diagnostic Matter par tentative contrôlée, réseau Apple TV puis test Apple Home/partage | Aucune trace de commissionnement visible dans les journaux consultés : cause non établie. Pas de flash Sonoff, reset Apple TV ou mise à jour corrective aveugle |
 | 2026-11-10 | Cozmo : cerveau local (Ollama M1 gemma3:27b vision) plutôt que cloud GPT | Cohérent avec le zéro cloud ; M5 = hôte SDK, RUT240 = SSID 2,4 GHz dédié si besoin |
 | 2026-11-06 | Exposer uniquement le MCP natif HA en lecture seule | Outils domotiques d'action filtrés ; boucle locale M5 et dernier kilomètre LAN, aucune exposition publique. Incendie, CO et sécurité restent locaux et déterministes |
@@ -62,7 +63,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 ## TTD — Pending
 
 - [ ] **P2 · continu · (Dobby)** Surveiller que `binary_sensor.raspberry_pi_power_status` reste `off` ; ré-intervenir sur l'alimentation/câble si récidive.
-- [ ] **P1 · — · (JC + Dobby)** GRILLPLATS : une tentative contrôlée après redémarrages simples, avec erreur exacte et journaux ; vérifier le réseau Apple TV puis tester Apple Home/partage si aucune trace Matter. Ne pas répéter les essais sans information nouvelle.
+- [ ] **P1 · prochaine session · (JC + Dobby)** GRILLPLATS : appairer dans **Apple Home** (scan QR, téléphone près de la prise), puis partage Matter multi-admin vers HA ; si Apple Home échoue, vérifier le réseau Thread de l'Apple TV (Wi-Fi vs Ethernet). Le mode Zigbee est écarté (non fonctionnel).
 - [ ] **P1 · après appairage · (JC + Dobby)** Vérifier l’entité switch et ON/OFF sans enceintes, puis les libellés Chrome/Music, les délais 5/90 s, l’interrupteur manuel et le sommeil du M5 avant de déclarer la chaîne opérationnelle.
 - [ ] **P1 · après 03:17 · (Dobby)** Vérifier l'exécution automatique Time Machine et la rétention ; tester une restauration uniquement avec confirmation explicite de JC et prévoir une copie hors du RPi.
 - [ ] **P2 · — · (JC + Dobby)** Reconnecter Claude ; résoudre séparément les modèles Codex refusés par le compte. Ne pas exposer HA publiquement pour ChatGPT Web.
@@ -81,7 +82,9 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 
 ## TTD — Done
 
-- [x] 2026-11-30 · RPi Home accessible sur `192.168.129.57` port 80 ; l’ancien diagnostic « non joignable au 10/11 » est soldé. Matter Server, Thread et Companion iOS configurés ; réseau Thread Apple préféré.
+- [x] 2026-11-30 · Confirmé que le mode Zigbee « caché » de la GRILLPLATS ne fonctionne pas (4 essais, reset OK, zéro join Z2M) ; pivot décidé vers Matter/Apple Home
+- [x] 2026-11-30 · Accès RPi Home établi : SSH `root@192.168.129.57:22222` (clé M5) + MQTT `:1883` (user `addons`) ; Z2M piloté via MQTT (Permit Join) ; identifiants lus dans `system_user.json`/config Z2M
+- [x] 2026-11-30 · RPi Home accessible sur `192.168.129.57` port 80 ; l'ancien diagnostic « non joignable au 10/11 » est soldé. Matter Server, Thread et Companion iOS configurés ; réseau Thread Apple préféré.
 - [x] 2026-11-30 · Capteurs Companion M5 activés et package `iot-maison/grillplats-enceintes-bureau.yaml` déployé après sauvegarde, contrôle de configuration et redémarrage. Cible switch toujours absente.
 - [x] 2026-11-30 · Rapport d’appairage GRILLPLATS créé dans `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md` ; faits, hypothèses et pistes A–E distingués.
 - [x] 2026-11-06 · MCP natif HA Lupo activé en lecture seule ; relais `launchd` vérifié actif sur `[::1]:8123` ; appels capteurs réels réussis dans Kimi et DeepSeek. Aucun outil d'action domotique ni exposition Internet.
@@ -108,6 +111,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 
 | Date | Résumé | Livrable |
 |------|--------|----------|
+| 2026-11-30 | GRILLPLATS : mode Zigbee caché écarté (4 essais, zéro join) ; pivot Matter/Apple Home ; accès SSH/MQTT RPi Home documentés | `thread-iot.md`, `wiki/Daily/2026/11/2026-11-30-inventaire-lupo-vetalyx-dette-diaho-grillplats-pivot-matter.md` |
 | 2026-11-30 | GRILLPLATS bureau : socle Matter/Thread/capteurs/package préparé ; appairage en échec sans cause établie ; aucune commande électrique. Lisibilité terminal traitée côté AI_IT_TOOLS | `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`, `JCH_Inbox/03_PROJECTS/11_IOT/iot-maison/grillplats-enceintes-bureau.yaml`, `wiki/Daily/2026/11/2026-11-30-grillplats-matter-automatisation-préparée-et-diagnostic-appa.md` |
 | 2026-11-10 | Cozmo compagnon IA : analyse + fichier de travail `cozmo-reborn/README.md` + backport Karotz | `cozmo-reborn/README.md`, `karotz-reborn/resurrection-karotz-2026-11-09.md` (backport), `INDEX.md`, `thread-iot.md`, `wiki/Daily/2026/11/2026-11-10-cozmo-compagnon-ia-corrections-wildnexus-caméra-et-graphe.md` |
 | 2026-11-10 | Box Proximus automatisée + sous-tension Lupo résolue + RPi Home non joignable | `bin/pka-watch-box`, `scripts/box_monitor.py`, `bin/install-box-watch-launchd.sh`, `_local/launchd-plists/com.dobby.pka-watch-box.plist`, `karotz-reborn/rapport-box-proximus-15min-2151-2026-11-10.md`, `iot-van/99_REFERENCES/claude-ha-mcp_2026-11-10/`, `thread-iot.md` |
