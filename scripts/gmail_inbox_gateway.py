@@ -34,11 +34,11 @@ from email.header import decode_header, make_header
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gmail_imap_fetch import parse_message, slugify  # noqa: E402
+from gmail_common import parse_message, slugify  # noqa: E402
 
 PKA_DIR = Path(__file__).resolve().parent.parent
 APP_PASSWORD_FILE = Path("~/.config/pka-jch/gmail_app_password.txt").expanduser()
-OUTPUT_ROOT = PKA_DIR / "JCH_Inbox" / "00_INBOX" / "email_imports"
+OUTPUT_ROOT = PKA_DIR / "JCH_Inbox" / "00_INBOX" / "email_triage"
 STATE_PATH = PKA_DIR / "_local" / "gmail_inbox_gateway_state.json"
 
 IMAP_HOST = "imap.gmail.com"
@@ -60,6 +60,7 @@ PROJECT_BY_SUFFIX = {
     "travels": "TRAVELS",
     "wildnexus": "WILDNEXUS",
     "photo": "PHOTO_NATURE",
+    "unsubscribe": "_UNSUBSCRIBE",
 }
 DEFAULT_PROJECT = "Autres"
 
@@ -195,9 +196,12 @@ def save_message(project: str, raw: bytes, uid: str) -> list[str]:
 def mark_read_archive(mbox: imaplib.IMAP4_SSL, uid: str) -> bool:
     """Marque lu + archive (retire de la boîte de réception). Gmail X-GM-LABELS."""
     try:
-        mbox.uid("STORE", uid, "+FLAGS", "\\Seen")
-        mbox.uid("STORE", uid, "-X-GM-LABELS", "\\Inbox")
-        return True
+        # fetch_unread a sélectionné INBOX en readonly → re-sélectionner en
+        # lecture-écriture, sinon STORE échoue silencieusement (réponse NO).
+        mbox.select("INBOX", readonly=False)
+        typ_seen, _ = mbox.uid("STORE", uid, "+FLAGS", "\\Seen")
+        typ_arch, _ = mbox.uid("STORE", uid, "-X-GM-LABELS", "\\Inbox")
+        return typ_seen == "OK"
     except Exception:
         return False
 
