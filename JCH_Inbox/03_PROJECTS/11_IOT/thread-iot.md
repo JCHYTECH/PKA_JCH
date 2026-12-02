@@ -1,7 +1,7 @@
 # Thread — IOT / Domotique
 
 > Living document maintenu par Dobby 🦉.
-> **Dernière mise à jour** : 2026-11-30 — GRILLPLATS : mode Zigbee « caché » confirmé **non fonctionnel** (4 essais, zéro join) ; pivot vers Matter/Apple Home. Accès SSH (`root@192.168.129.57:22222`) + MQTT (`:1883`, user `addons`) documentés.
+> **Dernière mise à jour** : 2026-12-02 — ajout TTD : MAJ **HAOS 18.5** (CVE-2026-98432) sur RPi Home + Lupo. GRILLPLATS : mode Zigbee non fonctionnel, pivot Matter/Apple Home. Accès SSH (`root@192.168.129.57:22222`) + MQTT (`:1883`) documentés.
 > **Statut** : 🔴 P0 van Lupo — échéance **15 décembre 2026**, inchangée. GRILLPLATS bureau : 🟡 pivot Matter/Apple Home (prochaine session) ; serre/maison : pilote actif, développement gelé.
 
 ---
@@ -62,6 +62,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 
 ## TTD — Pending
 
+- [ ] **P1 · prochaine session · (JC + Dobby)** Mettre à jour **RPi Home** et **RPi Lupo** vers **HAOS 18.5** (release sécurité RPi-only, fix CVE-2026-98432 — use-after-free IPv4, kernel 6.18.59) ; Lupo était encore en 18.3 au 25/11. Source : benchmark Nod du 02/12.
 - [ ] **P2 · continu · (Dobby)** Surveiller que `binary_sensor.raspberry_pi_power_status` reste `off` ; ré-intervenir sur l'alimentation/câble si récidive.
 - [ ] **P1 · prochaine session · (JC + Dobby)** GRILLPLATS : appairer dans **Apple Home** (scan QR, téléphone près de la prise), puis partage Matter multi-admin vers HA ; si Apple Home échoue, vérifier le réseau Thread de l'Apple TV (Wi-Fi vs Ethernet). Le mode Zigbee est écarté (non fonctionnel).
 - [ ] **P1 · après appairage · (JC + Dobby)** Vérifier l’entité switch et ON/OFF sans enceintes, puis les libellés Chrome/Music, les délais 5/90 s, l’interrupteur manuel et le sommeil du M5 avant de déclarer la chaîne opérationnelle.

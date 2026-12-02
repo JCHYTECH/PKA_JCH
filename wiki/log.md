@@ -339,3 +339,5 @@
 2026-11-30 22:02 — Save Codex [model=deepseek-v4-pro ; project=IOT+VETALYX+TRAVELS] : Inventaire Lupo + VETALYX dette DiaHo + GRILLPLATS pivot Matter (Session multi-projets. TRAVELS : inventaire matériel du van Lupo créé (CSV 40 items techniques + taxonomie 15 familles / 4 axes orthogonaux). VETALYX : analysé le mail de Jacque...) — `wiki/Daily/2026/11/2026-11-30-inventaire-lupo-vetalyx-dette-diaho-grillplats-pivot-matter.md`
 
 2026-12-02 11:02 — Save Codex [model=deepseek-v4-pro ; project=TRAVELS] : photos-apple-decouvertes-email-simplifie (Pont Apple Photos (albums SITES/AI KNOW HOW) vers pipeline decouvertes : photos_pull.py corrige, 35 photos tirees, 29 injectees, 17 lieux valides ; collecteur Telegram DECOUVERT...) — `wiki/Daily/2026/12/2026-12-02-photos-apple-decouvertes-email-simplifie.md`
+
+2026-12-02 23:19 — Save Codex [model=deepseek ; project=AI_IT_TOOLS] : Benchmark Nod n8n + désinstallation (Analyse transcript Nod (agent personnel open source n8n), benchmark sur M5 via WhatsApp + DeepSeek V4 Pro (5 tests OK : recherche exacte, rappel, mémoire, voix STT/WAV), verdict...) — `wiki/Daily/2026/12/2026-12-02-benchmark-nod-n8n-désinstallation.md`

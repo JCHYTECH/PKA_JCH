@@ -1,7 +1,7 @@
 # Thread — AI_IT_TOOLS
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-12-02 — pipeline email simplifié (archivage fetch/processor, gateway réparé + routage par alias `+dobby+<projet>`) ; liste adresses Dobby à jour
+> **Dernière mise à jour** : 2026-12-02 — benchmark Nod (n8n) sur M5 + désinstallation (patterns Vault/permission model retenus) ; pipeline email simplifié ; liste adresses Dobby à jour
 > **Statut** : 🟢 actif
 
 ---
@@ -40,6 +40,8 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-12-02 | **Nod (n8n) = référence d'architecture du Dobby mobile** — agent personnel open source (Apache 2.0), self-hosted, frontend WhatsApp/Telegram, BYO-model, et **Vault** isolant les credentials du modèle (anti prompt-injection) | Analyse transcript Nod (`TEAM_Inbox/2026-12-02_dobby_analyse-transcript-nod-n8n.md`) ; pattern réutilisable pour Cherry Studio/Tailscale/passerelle Siri et le garde-fou `decision-gate` |
+| 2026-12-02 | **Nod désinstallé** — benchmark 5 tests OK (WhatsApp + DeepSeek V4 Pro, voix STT/WAV) mais verdict JC « n'apporte rien de plus » que Dobby + Cherry Studio → désinstallation complète (app + VM Lima + données). On retient les 2 patterns (Vault, permission model) pour le harnais | Rapport `TEAM_Inbox/2026-12-02_dobby_benchmark-nod-vs-cherry-studio.md` |
 | 2026-11-30 | **Thème terminal `jc-contraste`** — renforcer la lisibilité sans modifier les outils ni les données PKA | Configuration Kimi validée ; `/reload-tui` pour recharger l’interface. Aucune promesse de recoloration de toutes les sorties Bash |
 | 2026-11-30 | **Dobby Pocket = 4e mode bootstrap** (`--pocket`) — prompts condensés mobile (voix, sans workspace) et terminal (outils, contexte réduit) ; snapshot dérivé d'`etat-projets.md` via `pka_pocket_build.py` (un champ = un écrivain) | Conseil/planification rapide sans régénérer le bootstrap complet |
 | 2026-11-30 | **`bin/pka-print` en ordre inverse** — `outputorder=reverse` (pages N → 1), corrige la règle durable précédente (normal) | Stack qui retombe à l'endroit sur l'EPSON |
@@ -71,6 +73,8 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 ## TTD — Pending
 
+- [x] **P2 · — · (Dobby)** ✅ Benchmark Nod fait le 02/12 (WhatsApp, DeepSeek V4 Pro, voix) — 5 tests OK mais JC conclut « n'apporte rien de plus » → **désinstallé**. Patterns retenus (Vault, permission model). Rapport `TEAM_Inbox/2026-12-02_dobby_benchmark-nod-vs-cherry-studio.md`.
+- [ ] **P2 · — · (Forge/Araignée)** Intégrer la leçon sécurité Nod (Vault isolant les credentials du modèle + checker de permissions) au harnais Dobby et au garde-fou `decision-gate`
 - [ ] **P1 · — · (JC + Dobby)** Installer et appairer Cherry Studio Desktop/Mobile puis valider lecture seule, bootstrap complet, voix et Tailscale sur iPhone/iPad hors du bureau
 - [ ] **P2 · — · (Dobby)** Mesurer tokens non cachés, cache, latence, coût et qualité avant d'automatiser la compaction ou le routage des modèles
 - [ ] **P2 · — · (JC + Dobby)** Développer la passerelle Siri authentifiée, limitée à Tailscale, puis tester le dialogue tour par tour dans le véhicule à l'arrêt
@@ -108,6 +112,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-12-02 | Benchmark Nod (n8n) sur M5 : canal WhatsApp + DeepSeek V4 Pro, 5 tests OK (recherche exacte, rappel programmé, mémoire), verdict « complément pas remplacement » ; découverte HAOS 18.5 (CVE-2026-98432) → TTD IOT | `TEAM_Inbox/2026-12-02_dobby_benchmark-nod-vs-cherry-studio.md` |
 | 2026-12-02 | Pipeline email simplifié : archivage fetch/processor/email_imports, gateway réparé (routage alias, +unsubscribe) ; liste adresses Dobby à jour + tri alpha + impression | `scripts/gmail_common.py`, `scripts/gmail_inbox_gateway.py`, `docs/system/liste-adresses-mail-dobby.md` |
 | 2026-11-30 | Lisibilité terminal Kimi améliorée par le thème `jc-contraste` ; configuration validée, rendu Bash complet non garanti | `/Users/jchavauxm5/.kimi-code/tui.toml`, `/Users/jchavauxm5/.kimi-code/themes/jc-contraste.json` |
 | 2026-11-30 | Dobby pocket livré : prompts mobile/pocket + mode `--pocket` + générateur snapshot + doc apports/installation imprimé (ordre inverse) ; presets photo XMP (Yarrow/Vignette -M) + triage mail | `JCH_Inbox/99_SYSTEM/dobby-pocket-prompt.md`, `scripts/pka_pocket_build.py`, `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_pocket-launcher-apports-installation.md` |
