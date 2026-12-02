@@ -67,6 +67,7 @@
 - bin/pka-watch-inbox — Surveille `00_INBOX/` (nouveaux fichiers)
 - bin/pka-watch-host — Santé machine hôte (disque, Time Machine, CPU)
 - bin/pka-watch-box — Surveille la box Proximus (ping LAN+WAN)
+- bin/pka-net — **Diagnostic réseau local** : état WiFi, hôtes connus (B-box, M1, RPi Home, RPi Lupo), détection TP-Link (table ARP + scan actif). Usage : `bin/pka-net [--scan] [--json]`
 - bin/pka-watch-deadline — Surveille les échéances projets
 - bin/pka-watch-freshness — Fraîcheur des State files
 - bin/pka-watch-bluetti — Surveille les prix Bluetti

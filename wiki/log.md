@@ -341,3 +341,5 @@
 2026-12-02 11:02 — Save Codex [model=deepseek-v4-pro ; project=TRAVELS] : photos-apple-decouvertes-email-simplifie (Pont Apple Photos (albums SITES/AI KNOW HOW) vers pipeline decouvertes : photos_pull.py corrige, 35 photos tirees, 29 injectees, 17 lieux valides ; collecteur Telegram DECOUVERT...) — `wiki/Daily/2026/12/2026-12-02-photos-apple-decouvertes-email-simplifie.md`
 
 2026-12-02 23:19 — Save Codex [model=deepseek ; project=AI_IT_TOOLS] : Benchmark Nod n8n + désinstallation (Analyse transcript Nod (agent personnel open source n8n), benchmark sur M5 via WhatsApp + DeepSeek V4 Pro (5 tests OK : recherche exacte, rappel, mémoire, voix STT/WAV), verdict...) — `wiki/Daily/2026/12/2026-12-02-benchmark-nod-n8n-désinstallation.md`
+
+2026-12-02 23:58 — Save Codex [model=deepseek ; project=11_IOT] : Réseau bureau — IP statiques (7/8) + outil pka-net (Diagnostic complet du LAN du bureau (un seul /23 192.168.128.0/23, Internet Box Proximus) révélant une dérive d'IP DHCP après coupures de courant. Création de l'outil bin/pka-ne...) — `wiki/Daily/2026/12/2026-12-02-réseau-bureau-ip-statiques-7-8-outil-pka-net.md`
