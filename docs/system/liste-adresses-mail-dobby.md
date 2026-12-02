@@ -17,16 +17,16 @@ il n'y a rien à écrire dans le corps du message.
 | Transférer vers… | Dossier / usage |
 |---|---|
 | `jc.havaux+dobby@gmail.com` | Courrier divers (sans dossier précis) |
-| `jc.havaux+dobby+vetalyx@gmail.com` | VETALYX — projet chinois / Omega 3 |
-| `jc.havaux+dobby+arteon@gmail.com` | ARTEON / WildLens — photographie animalière |
 | `jc.havaux+dobby+admin@gmail.com` | Administratif — factures, abonnements, comptes |
-| `jc.havaux+dobby+iot@gmail.com` | IOT — van Lupo / domotique |
+| `jc.havaux+dobby+arteon@gmail.com` | ARTEON / WildLens — photographie animalière |
+| `jc.havaux+dobby+futureinvest@gmail.com` | Placements — Future Invest (alias de `+invest`) |
 | `jc.havaux+dobby+invest@gmail.com` | Placements — Future Invest |
-| `jc.havaux+dobby+futureinvest@gmail.com` | Placements — Future Invest (alias) |
-| `jc.havaux+dobby+travels@gmail.com` | Voyages |
+| `jc.havaux+dobby+iot@gmail.com` | IOT — van Lupo / domotique |
 | `jc.havaux+dobby+photo@gmail.com` | Photos nature |
-| `jc.havaux+dobby+wildnexus@gmail.com` | WildNexus — projet faune sauvage |
+| `jc.havaux+dobby+travels@gmail.com` | Voyages |
 | `jc.havaux+dobby+unsubscribe@gmail.com` | Désabonnement — lettres d'information à trier |
+| `jc.havaux+dobby+vetalyx@gmail.com` | VETALYX — projet chinois / Omega 3 |
+| `jc.havaux+dobby+wildnexus@gmail.com` | WildNexus — projet faune sauvage |
 
 ## Comment faire (en 3 étapes)
 
