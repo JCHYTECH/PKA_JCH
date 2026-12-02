@@ -1,7 +1,7 @@
 # Thread — TRAVELS
 
 > Living document — mis à jour par Dobby 🦉 en fin de session.
-> **Dernière mise à jour** : 2026-11-30 — inventaire matériel Lupo créé (CSV 40 items + taxonomie 15 familles / 4 axes)
+> **Dernière mise à jour** : 2026-12-02 — collecteur Telegram DÉCOUVERTES mis en silence, nouveau canal Apple Photos (photos_pull.py) ; 17 lieux validés (737 → 754)
 > **Statut** : 🟢 actif — pipeline DÉCOUVERTES en fonctionnement continu
 
 ---
@@ -21,8 +21,8 @@ Responsable : [[Cigogne]] 🦩 — Vanlife Travel Planner & Experience Curator
 
 | Axe | Statut | Détail |
 |-----|--------|--------|
-| DÉCOUVERTES — collecteur | 🟢 | Process actif, interroge Telegram en continu (log du 22/10 16:47) |
-| DÉCOUVERTES — fiches validées | 🟢 | **737 lieux** validés dans `validated_places/` |
+| DÉCOUVERTES — collecteur | 🟡 | Telegram mis en silence (plist `.disabled`) ; nouveau canal Apple Photos via `scripts/photos_pull.py` (album `SITES`) |
+| DÉCOUVERTES — fiches validées | 🟢 | **754 lieux** validés dans `validated_places/` (+17 le 02/12) |
 | DÉCOUVERTES — file d'attente | 🟢 | **695 éléments** en `queue/` (journal historique), dont **635 analysés**. Reste réel : 46 `skipped` + 5 `rejected` + 9 `parked_routes` |
 | Lupo Planner | 🟢 | `lupo-planner-import.json` (214 Ko, **591 spots**) généré le 28/11 |
 | Fiches destinations | 🟢 | `VANLIFE/destinations/` — format `.md` canonique |
@@ -53,6 +53,11 @@ workspace PKA.
 - [ ] **P2 · — · (Cigogne)** Finaliser le meuble banquette (design 104×55×25)
 - [ ] **P2 · — · (JC + Dobby)** Maquette boîte vélo pliant → marquer axes/boîtier/chainring → valider encoches
 - [ ] **P2 · — · (JC + Dobby)** Compléter l'inventaire matériel : colonnes `localisation` + `saison`, puis les 8 familles non techniques (éclairage, chauffage/clim, cuisine, couchage, camping, outillage, sport, divers)
+
+## TTD — Done (session 2026-12-02)
+
+- [x] 2026-12-02 · Canal Apple Photos : `scripts/photos_pull.py` corrigé (casse, dédoublonnage, fallback iCloud) — 35 photos tirées (31 SITES + 4 AI KNOW HOW), 29 injectées, 12 fiches + 15 non-lieux → 17 validées
+- [x] 2026-12-02 · Collecteur Telegram DÉCOUVERTES mis en silence (`com.pka.decouvertes` → `.disabled`, réversible)
 
 ## TTD — Done (session 2026-11-30)
 
@@ -119,6 +124,7 @@ il ne faut pas compter les 590 entrées comme un arriéré.
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-12-02 | Canal Apple Photos (photos_pull.py) + mute Telegram + 17 lieux validés (737 → 754) | `scripts/photos_pull.py`, `validated_places/*2026-12-01*` |
 | 2026-11-30 | Inventaire matériel Lupo créé (CSV 40 items + taxonomie 15 familles / 4 axes) | `LUPO/inventaire-materiel.csv`, `LUPO/inventaire-materiel-taxonomie.md` |
 | 2026-11-29 | Batch DÉCOUVERTES SITES/ (120 screenshots → 71 fiches) + fix analyzer (bloc thinking) + génération planner (591 spots) | `lupo-planner-import.json`, `RAW/SITES_ARCHIVES/2026-11-28/` |
 | 2026-11-10 | Routage achats Lupo : factures suspension VB Air (2 417,58 € TTC) + douche intérieure (233,15 € TTC) vers `LUPO/TECHNIQUES/ACHATS/` + indexées file_index | `thread-travels.md`, `LUPO/TECHNIQUES/ACHATS/` |
