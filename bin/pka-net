@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+"""pka-net — Diagnostic réseau local : WiFi + appareils TP-Link.
+
+PKA_JCH / Dobby 🦉 — 2026-12-02
+
+Lit l'état WiFi de la machine courante, ping les hôtes connus du LAN
+(router Proximus, M1, RPi Home, RPi Lupo) et détecte les appareils TP-Link
+dans la table ARP, puis sonde leurs interfaces d'administration.
+
+Usage :
+    bin/pka-net              # rapport complet (WiFi + hôtes + TP-Link)
+    bin/pka-net --scan       # + scan actif du LAN (ports 80/443/23/22)
+    bin/pka-net --json       # sortie machine-readable
+    bin/pka-net --help
+
+Sans danger : lecture seule, aucun changement de config réseau.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import ipaddress
+import json
+import re
+import socket
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+WAN_HOST = "8.8.8.8"
+
+# Source de vérité réseau (hôtes canoniques + plan de réservations DHCP).
+ROOT = Path(__file__).resolve().parent.parent
+NETWORK_JSON = ROOT / "_local" / "network-hosts.json"
+
+# --- Préfixes OUI TP-Link (3 premiers octets MAC, minuscules, sans séparateur) ---
+TP_LINK_OUIS = {
+    "001c25", "001e58", "002327", "0024b2", "0026ce", "0027c8", "0028f8",
+    "002a3e", "002aa9", "003192", "003d5f", "004d18", "005f86", "00a07b",
+    "00b0fc", "00bf0a", "00c6f8", "00d0cb", "00e04c", "00e0b0", "04d5b2",
+    "080023", "0c80e3", "0c80f7", "1067cd", "10feed",
+    "14cc20", "1482f8", "188f0c", "1c61b4", "20d5bf", "2047ed",
+    "2421ab", "282cb2", "2c3aa8", "2c3ae8", "305a3a", "34e894",
+    "3831ac", "40ed00", "403f8c", "44d5e3", "48a6b8", "48d224",
+    "4c6fe8", "4ce176", "503a7d", "50c7bf", "50fa84", "54c80f",
+    "5c8674", "603b26", "60e327", "64e950", "685b35", "68ff7b",
+    "6ce873", "704f57", "741489", "78a106", "7cc2c6", "807173",
+    "882c07", "88d7f6", "8cdcd4", "9018ae", "90f652", "949f3e",
+    "94bf2d", "983f9f", "984246", "9c5322", "a42bb0", "a84e3f",
+    "ac84c6", "b0487a", "b04e26", "b0958e", "b0f2e8", "bc4cc4",
+    "c025e9", "c0b3c8", "c46e1f", "c64d66", "cc32e5", "d8068b",
+    "d807b6", "d84c90", "e005c5", "e46f13", "e498d1", "e4f3f5",
+    "ec086b", "f03929", "f0a4d7", "f44848", "f4f26d",
+    "f8a03d", "fc5e5b", "fc7ce2", "fc9f6e",
+    # constatés sur le LAN PKA (02/12) : RE450, TL-SG605E, TL-WPA8631P
+    "58d812", "98dac4",
+}
+
+
+def run(cmd: list[str], timeout: float = 8) -> str:
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout).stdout
+    except Exception:
+        return ""
+
+
+def ping_once(host: str, timeout_ms: int = 1000) -> tuple[bool, float | None]:
+    """Un ping. Retourne (ok, latence_ms|None)."""
+    try:
+        p = subprocess.run(
+            ["ping", "-c", "1", "-W", str(timeout_ms), host],
+            capture_output=True, text=True, timeout=3,
+        )
+        m = re.search(r"time[=<]([\d.]+)\s*ms", p.stdout + p.stderr)
+        ok = p.returncode == 0 and m is not None
+        return ok, (float(m.group(1)) if m else None)
+    except Exception:
+        return False, None
+
+
+def tcp_open(ip: str, port: int, timeout: float = 0.4) -> bool:
+    try:
+        with socket.socket() as s:
+            s.settimeout(timeout)
+            return s.connect_ex((ip, port)) == 0
+    except OSError:
+        return False
+
+
+# --- WiFi ---
+
+def wifi_interface() -> str | None:
+    """Nom du device Wi-Fi (ex. en0), via networksetup."""
+    out = run(["networksetup", "-listallhardwareports"])
+    dev = None
+    current = ""
+    for line in out.splitlines():
+        if line.startswith("Hardware Port:"):
+            current = line.split(":", 1)[1].strip()
+        elif line.startswith("Device:"):
+            if current == "Wi-Fi":
+                dev = line.split(":", 1)[1].strip()
+    return dev
+
+
+def wifi_status() -> dict[str, Any]:
+    """État WiFi courant : SSID, signal, canal, débit, mode PHY."""
+    info: dict[str, Any] = {"available": False}
+    dev = wifi_interface()
+    info["device"] = dev
+    if not dev:
+        return info
+
+    # 1. SSID via networksetup (source fiable pour « associé ou non »).
+    raw = run(["networksetup", "-getairportnetwork", dev])
+    ssid = raw.split(": ", 1)[-1].strip() if ": " in raw else raw.strip()
+    if not ssid or "not associated" in ssid.lower():
+        info["ssid"] = None
+        return info
+
+    # 2. Associé → détails signal/canal depuis system_profiler.
+    info["available"] = True
+    info["ssid"] = ssid
+
+    profiler = run(["system_profiler", "SPAirPortDataType"], timeout=20)
+    cur: dict[str, str] = {}
+    in_current = False
+    for line in profiler.splitlines():
+        if "Current Network Information" in line:
+            in_current = True
+            continue
+        if in_current:
+            if line.strip() == "":
+                break
+            if ":" in line:
+                k, v = line.split(":", 1)
+                cur[k.strip()] = v.strip()
+
+    info["bssid"] = cur.get("BSSID")
+    info["channel"] = cur.get("Channel")
+    info["phy_mode"] = cur.get("PHY Mode")
+    info["tx_rate"] = cur.get("Transmit Rate") or cur.get("Link Speed")
+    rssi = cur.get("RSSI") or cur.get("Signal / Noise")
+    info["rssi"] = rssi
+    info["noise"] = cur.get("Noise")
+    info["security"] = cur.get("Security")
+
+    # Signal sous forme numérique pour --json (ex. "-54 dBm" → -54)
+    m = re.search(r"-?\d+", rssi or "")
+    info["rssi_dbm"] = int(m.group()) if m else None
+    return info
+
+
+# --- Interfaces & ARP ---
+
+def active_interfaces() -> list[ipaddress.IPv4Interface]:
+    result: list[ipaddress.IPv4Interface] = []
+    for name in run(["ifconfig", "-l"]).split():
+        if name in ("lo0",) or name.startswith("utun"):
+            continue
+        out = run(["ifconfig", name])
+        if "status: active" not in out:
+            continue
+        ip = re.search(r"inet (\d+\.\d+\.\d+\.\d+)", out)
+        mask = re.search(r"netmask (0x[0-9a-fA-F]+)", out)
+        if not ip or not mask:
+            continue
+        try:
+            result.append(ipaddress.IPv4Interface(
+                f"{ip.group(1)}/{ipaddress.IPv4Address(int(mask.group(1), 16))}"))
+        except Exception:
+            continue
+    return result
+
+
+def arp_table() -> list[dict[str, str]]:
+    """Table ARP dédupliquée par (ip, mac) : [(ip, mac, iface), ...]."""
+    rows: list[dict[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    out = run(["arp", "-a"])
+    for line in out.splitlines():
+        m = re.search(r"\((\d+\.\d+\.\d+\.\d+)\) at ([0-9a-fA-F:]{17})(?: on (\w+))?", line)
+        if m:
+            mac = m.group(2).lower()
+            if mac == "ff:ff:ff:ff:ff:ff" or mac.startswith("00:00:00"):
+                continue
+            key = (m.group(1), mac)
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append({"ip": m.group(1), "mac": mac, "iface": m.group(3) or ""})
+    return rows
+
+
+def is_tp_link(mac: str) -> bool:
+    oui = mac.replace(":", "")[:6]
+    return oui in TP_LINK_OUIS
+
+
+def lan_scan(ifaces: list[ipaddress.IPv4Interface], ports=(80, 443, 23, 22)) -> list[dict[str, Any]]:
+    """Scan actif des réseaux locaux : hôtes répondant sur les ports donnés."""
+    hosts: list[str] = []
+    for iface in ifaces:
+        if str(iface.ip).startswith("169.254."):
+            continue
+        if iface.network.prefixlen < 22:  # réseau trop large, on saute
+            continue
+        hosts.extend(str(h) for h in iface.network.hosts())
+    hosts = list(dict.fromkeys(hosts))[:1024]
+    self_ips = {str(i.ip) for i in ifaces}
+
+    found: dict[str, dict[str, Any]] = {}
+
+    def probe(host: str):
+        open_ports = [p for p in ports if tcp_open(host, p)]
+        if open_ports:
+            return host, open_ports
+        return host, []
+
+    with cf.ThreadPoolExecutor(max_workers=128) as ex:
+        for host, open_ports in ex.map(probe, hosts):
+            if host in self_ips:
+                continue
+            if open_ports:
+                found[host] = {"ip": host, "ports": open_ports}
+
+    return list(found.values())
+
+
+def resolve_hostname(name: str) -> str | None:
+    """Résout un hostname (mDNS .local/.home) → IP, sinon None."""
+    out = run(["dscacheutil", "-q", "host", "-a", "name", name], timeout=6)
+    m = re.search(r"ip_address: (\d+\.\d+\.\d+\.\d+)", out)
+    if m:
+        return m.group(1)
+    out = run(["ping", "-c", "1", "-W", "1500", name], timeout=6)
+    m = re.search(r"\((\d+\.\d+\.\d+\.\d+)\)", out)
+    return m.group(1) if m else None
+
+
+def drift_check(path: Path) -> list[dict[str, Any]]:
+    """Compare l'IP LAN actuelle (table ARP, clé MAC) aux IP canoniques du fichier réseau.
+
+    Clé = MAC (c'est aussi la clé des réservations DHCP) → insensible aux
+    résolutions mDNS polluées par Tailscale (MagicDNS 100.x) ou le modem (10.0.0.1).
+    """
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text())
+    except Exception:
+        return []
+    mac_to_ips: dict[str, list[str]] = {}
+    for r in arp_table():
+        mac_to_ips.setdefault(r["mac"], []).append(r["ip"])
+    rows: list[dict[str, Any]] = []
+    for h in data.get("hotes", []):
+        canon = h.get("ip_canonique")
+        mac = h.get("mac")
+        # 1. IP actuelle par MAC (table ARP) — préférer l'IP canonique si présente.
+        cands = mac_to_ips.get(mac, []) if mac else []
+        current = canon if (canon in cands) else (cands[0] if cands else None)
+        # 2. fallback hostname (ignore Tailscale 100.x) si MAC absente de l'ARP.
+        if not current and h.get("hostname"):
+            resolved = resolve_hostname(h["hostname"])
+            if resolved and not resolved.startswith("100."):
+                current = resolved
+        ip = current or canon
+        ok, lat = (ping_once(ip) if ip else (False, None))
+        open_ports = [p for p in (h.get("ports") or []) if tcp_open(ip, p)] if ip else []
+        present = current is not None
+        alive = present or ok or bool(open_ports)
+        rows.append({
+            "nom": h.get("nom"),
+            "hostname": h.get("hostname"),
+            "ip_canonique": canon,
+            "ip_actuelle": current if current else (ip if alive else None),
+            "alive": alive,
+            "latence_ms": lat,
+            "ports_ouverts": open_ports,
+            "derive": present and bool(canon) and current != canon,
+            "mac": mac,
+            "reserve_dhcp": h.get("reserve_dhcp"),
+        })
+    return rows
+
+
+# --- Rapport ---
+
+def render_status(wifi: dict[str, Any], arp: list[dict[str, str]],
+                  scan: list[dict[str, Any]] | None, wan_ok: bool, wan_lat: float | None,
+                  drift: list[dict[str, Any]] | None) -> str:
+    lines: list[str] = []
+    lines.append("═" * 62)
+    lines.append("  pka-net — Diagnostic réseau local (WiFi + TP-Link)")
+    lines.append("═" * 62)
+
+    # WiFi
+    lines.append("")
+    lines.append("▸ WIFI")
+    if not wifi.get("device"):
+        lines.append("  ⚠ Aucune interface Wi-Fi détectée (networksetup).")
+    elif not wifi.get("available"):
+        lines.append(f"  device {wifi['device']} : non associé à un réseau (déconnecté).")
+    else:
+        lines.append(f"  SSID      : {wifi.get('ssid')}")
+        lines.append(f"  BSSID     : {wifi.get('bssid') or '—'}")
+        lines.append(f"  Canal     : {wifi.get('channel') or '—'}")
+        lines.append(f"  Signal    : {wifi.get('rssi') or '—'}  (noise {wifi.get('noise') or '—'})")
+        lines.append(f"  Débit     : {wifi.get('tx_rate') or '—'}")
+        lines.append(f"  Mode PHY  : {wifi.get('phy_mode') or '—'}")
+        lines.append(f"  Sécurité  : {wifi.get('security') or '—'}")
+
+    # Interfaces actives
+    ifaces = active_interfaces()
+    lines.append("")
+    lines.append("▸ INTERFACES ACTIVES")
+    for i in ifaces:
+        lines.append(f"  {i}")
+
+    # WAN
+    lines.append("")
+    lines.append("▸ WAN (internet)")
+    if wan_ok:
+        lines.append(f"  ✓ 8.8.8.8 joignable — {wan_lat:.1f} ms")
+    else:
+        lines.append("  ✗ 8.8.8.8 injoignable — pas d'accès internet (ou ICMP filtré)")
+
+    # Stabilité / dérive (source : _local/network-hosts.json)
+    if drift:
+        lines.append("")
+        lines.append("▸ STABILITÉ RÉSEAU (vs _local/network-hosts.json)")
+        for r in drift:
+            mark = "✓" if r["alive"] else "✗"
+            ip = r["ip_actuelle"] or r["ip_canonique"] or "—"
+            lat = f" {r['latence_ms']:.0f}ms" if r.get("latence_ms") is not None else ""
+            drift_tag = "  ⚠ DÉRIVE" if r["derive"] else ""
+            lock_tag = "  [réservé]" if r.get("reserve_dhcp") else ""
+            mac_tag = f"  MAC {r['mac']}" if r.get("mac") else ""
+            lines.append(f"  {mark} {r['nom']} — {ip}{lat}{drift_tag}{lock_tag}{mac_tag}")
+
+    # TP-Link dans la table ARP
+    lines.append("")
+    lines.append("▸ APPAREILS TP-LINK (table ARP)")
+    tpl = [r for r in arp if is_tp_link(r["mac"])]
+    if not tpl:
+        lines.append("  · aucun appareil TP-Link dans la table ARP (vider avec --scan ou pinger les hôtes).")
+    for r in tpl:
+        lines.append(f"  • {r['ip']}  MAC {r['mac']}  ({r['iface']})")
+
+    # Autres appareils du LAN
+    lines.append("")
+    lines.append("▸ AUTRES APPAREILS (table ARP)")
+    others = [r for r in arp if not is_tp_link(r["mac"])]
+    if not others:
+        lines.append("  · table ARP vide.")
+    for r in others:
+        lines.append(f"  • {r['ip']}  MAC {r['mac']}")
+
+    # Scan actif
+    if scan is not None:
+        lines.append("")
+        lines.append("▸ SCAN ACTIF DU LAN (ports 80/443/23/22)")
+        if not scan:
+            lines.append("  · aucun hôte répondant.")
+        for h in scan:
+            lines.append(f"  • {h['ip']}  ports ouverts {sorted(h['ports'])}")
+
+    lines.append("")
+    lines.append("═" * 62)
+    return "\n".join(lines)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Diagnostic réseau local : WiFi + TP-Link")
+    ap.add_argument("--scan", action="store_true", help="scan actif du LAN (ports 80/443/23/22)")
+    ap.add_argument("--json", action="store_true", help="sortie machine-readable")
+    ap.add_argument("--hosts", default=str(NETWORK_JSON),
+                    help="fichier réseau JSON (défaut _local/network-hosts.json)")
+    args = ap.parse_args()
+
+    wifi = wifi_status()
+    ifaces = active_interfaces()
+    arp = arp_table()
+    wan_ok, wan_lat = ping_once(WAN_HOST)
+
+    scan = lan_scan(ifaces) if args.scan else None
+    hosts_path = Path(args.hosts)
+    drift = drift_check(hosts_path) if hosts_path.exists() else None
+
+    if args.json:
+        payload = {
+            "wifi": wifi,
+            "interfaces": [str(i) for i in ifaces],
+            "wan": {"host": WAN_HOST, "ok": wan_ok, "latency_ms": wan_lat},
+            "stabilite": drift,
+            "arp_tp_link": [r for r in arp if is_tp_link(r["mac"])],
+            "arp_others": [r for r in arp if not is_tp_link(r["mac"])],
+            "scan": scan,
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+
+    print(render_status(wifi, arp, scan, wan_ok, wan_lat, drift))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -13,7 +13,7 @@
 |---|--------|--------|-----------------|-----------------|---------|----------------|
 | 1 | **IOT / Vanlife** | 🔴 P0 | MCP HA Lupo read-only testé avec Kimi/DeepSeek ; dashboard AirGuard et première copie Time Machine validés. | Vérifier la copie Time Machine automatique et hors RPi ; revalider le lot P1 puis intégrer WiCAN Pro + RUT240 dans Lupo. **RUT240 atelier (IP fixe + failover 4G vs coupures Proximus) — session à planifier. ⚠️ Ligne Proximus mesurée dégradée le 14/11 (2 s latence, 10,5 % perte, 6,15 Mbit/s) → rapport `rapport-box-proximus-2026-11-14.md`.** | Quantités et budget d'achat à consolider | Forge, Araignée, Dobby |
 
-**IOT / Bureau — chantier distinct, sans promotion P0 :** prise GRILLPLATS — mode Zigbee « caché » confirmé non fonctionnel (4 essais, zéro join), pivot vers **Matter/Apple Home** (prochaine session : appairage Apple Home puis partage multi-admin vers HA). Accès SSH `root@192.168.129.57:22222` + MQTT `:1883` documentés. Rapport : `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`.
+**IOT / Bureau — chantier distinct, sans promotion P0 :** prise GRILLPLATS — mode Zigbee « caché » confirmé non fonctionnel (4 essais, zéro join), pivot vers **Matter/Apple Home** (prochaine session : appairage Apple Home puis partage multi-admin vers HA). Accès SSH `root@192.168.128.132:22222` + MQTT `:1883` documentés. IP statiques appliquées le 02/12 (pool 128.128-254). Rapport : `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`.
 
 ---
 
