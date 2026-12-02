@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-11-30 · by: deepseek-v4-pro` — régénéré automatiquement
+> `last_updated: 2026-12-02 10:05 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -42,7 +42,7 @@ Source : `02_ARTEON/thread-arteon.md`
 - [ ] **P9 · — · (JC + Dobby)** Choisir le tireur (compétence impression) — JC : s'associer à un pro du tirage ; Dobby : fournisseur white-label maintenant (coût unitaire + clause défauts), association différée post-édition #1 + apport marché B2B. Gate trafic avant galerie (2 000 visites qualifiées / 60 j)
 - [ ] **P10 · — · (Dobby)** Tester l'édition #1 en pré-vente bornée (coût ~300–400 €, kill criteria : ≥ 8 préventes = GO) — uniquement après presets + WildLens
 - [x] **P2 · — · (JC)** Valider le workflow montage reels CapCut (Miel) comme gabarit — ✅ validé 28/11 (`gabarit-reel.md` figé)
-- [ ] **P1 · — · (Forge + Dobby)** Publier le reel « Stillness » — héberger la vidéo + étendre `instagram_post.py` au format REELS ; renseigner le lien en bio
+- [x] **P1 · — · (Forge + Dobby)** Publier le reel « Stillness » — ✅ publié 01/12 (`instagram.com/reel/Dga8N9Figal/`) ; vidéo hébergée sur VPS + script étendu au format REELS ; lien en bio ✅ vérifié (`wildlens.arteon.be`) ; reste : insights
 
 ## 05_PHOTO_AI_JURY
 
@@ -100,8 +100,8 @@ Source : `11_IOT/thread-iot.md`
 - [ ] **P0 · 15/12 · (Dobby + JC)** Installer et tester l'ensemble dans Lupo.
 - [ ] **À réception · (JC + Dobby)** Confirmer le second ZBDongle-E puis documenter son installation ; ne pas rouvrir pour autant le gel serre/maison.
 - [ ] **P2 · quand JC voudra · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz (compatibilité WiFi, flash, interface web) → `cozmo-reborn/README.md` (fichier de travail) + `karotz-reborn/resurrection-karotz-2026-11-09.md`.
-- [ ] **P2 · avant achat · (JC + Dobby)** Acheter des prises Zigbee IKEA TRETAKT (bureau + van) — remplacent HS100/Tuya (cloud-only, non pilotables par Dobby). Appairer : bureau → RPi Home (`192.168.129.57`), van → RPi Lupo. Vérifier le dongle Zigbee du van.
-- [ ] **P2 · quand JC voudra · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisation : couper la prise IKEA (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Vérifier la compatibilité BLE du modèle.
+- [ ] **P1 · à la réception · (JC + Dobby)** Appairer les 2 prises **Sonoff S60ZBTPF** achetées le 30/11 : bureau → RPi Home (`192.168.129.57`, canal 11) pour l'automatisation enceintes ; van → RPi Lupo (canal 15) pour la coupure 230 V. Ne pas confondre les deux coordinateurs.
+- [ ] **P2 · après appairage van · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisation : couper la prise **S60ZBTPF** (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Plancher batterie et charge à couper à définir.
 
 ## 12_VENTE_OCCASION
 

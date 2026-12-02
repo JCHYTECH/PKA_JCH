@@ -1,7 +1,7 @@
 # Thread — AI_IT_TOOLS
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-11-30 — thème Kimi `jc-contraste` configuré pour la lisibilité du terminal ; briques Dobby pocket déjà livrées : prompts mobile/pocket, mode `--pocket`, générateur de snapshot et documentation imprimée
+> **Dernière mise à jour** : 2026-12-02 — pipeline email simplifié (archivage fetch/processor, gateway réparé + routage par alias `+dobby+<projet>`) ; liste adresses Dobby à jour
 > **Statut** : 🟢 actif
 
 ---
@@ -90,6 +90,8 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 ## TTD — Done
 
+- [x] 2026-12-02 · Pipeline email simplifié : archivage `gmail_imap_fetch`/`gmail_imap_processor` + `email_imports` + `email_routing.json` ; `gmail_common.py` extrait ; gateway réparé (import, OUTPUT_ROOT→email_triage, +unsubscribe, mark_read_archive)
+- [x] 2026-12-02 · Liste adresses Dobby mise à jour (11 alias + tri alphabétique) + règle « chemin en tête de fichier » ajoutée à SOUL.md
 - [x] 2026-11-30 · Thème Kimi `jc-contraste` créé et sélectionné ; sauvegarde de `tui.toml` conservée et `kimi doctor` validé. Limites de coloration des sorties Bash explicitées.
 - [x] 2026-11-30 · Briques Dobby pocket livrées : prompts mobile/pocket + mode `--pocket` + générateur `pka_pocket_build.py` ; `bin/pka-print` corrigé (ordre inverse)
 - [x] 2026-11-30 · Architecture mobile et vocale documentée : Cherry Studio → Tailscale → Dobby complet sur M5 ; Siri/Raccourcis/CarPlay identifié comme passerelle à développer
@@ -106,6 +108,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-12-02 | Pipeline email simplifié : archivage fetch/processor/email_imports, gateway réparé (routage alias, +unsubscribe) ; liste adresses Dobby à jour + tri alpha + impression | `scripts/gmail_common.py`, `scripts/gmail_inbox_gateway.py`, `docs/system/liste-adresses-mail-dobby.md` |
 | 2026-11-30 | Lisibilité terminal Kimi améliorée par le thème `jc-contraste` ; configuration validée, rendu Bash complet non garanti | `/Users/jchavauxm5/.kimi-code/tui.toml`, `/Users/jchavauxm5/.kimi-code/themes/jc-contraste.json` |
 | 2026-11-30 | Dobby pocket livré : prompts mobile/pocket + mode `--pocket` + générateur snapshot + doc apports/installation imprimé (ordre inverse) ; presets photo XMP (Yarrow/Vignette -M) + triage mail | `JCH_Inbox/99_SYSTEM/dobby-pocket-prompt.md`, `scripts/pka_pocket_build.py`, `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_pocket-launcher-apports-installation.md` |
 | 2026-11-30 | Dobby mobile vocal et optimisation du contexte : architecture Cherry Studio/Tailscale/M5 et CarPlay à développer ; bootstrap mesuré ; guide créé et envoyé à l'impression ; aucun test iPhone/iPad/voiture | `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_mobile_optimisation-tokens-et-installation.md`, `wiki/Daily/2026/11/2026-11-30-dobby-mobile-vocal-et-optimisation-du-contexte.md` |

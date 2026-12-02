@@ -1,7 +1,7 @@
 <!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # Décisions actives — En attente de JC
 
-last_updated: 2026-11-30
+last_updated: 2026-12-02
 
 > **Fichier State** — Décisions non encore tranchées, en attente d'arbitrage explicite de JC.
 > Lire avant toute suggestion d'action qui pourrait déjà avoir été tranchée.
@@ -116,6 +116,9 @@ last_updated: 2026-11-30
 
 | Date | Sujet | Décision |
 |------|-------|----------|
+| 2026-12-02 | Canal DÉCOUVERTES | **Collecteur Telegram mis en silence** (plist `.disabled`, réversible) — remplacé par le canal Apple Photos : album `SITES` → `scripts/photos_pull.py` → pipeline. Bot Dobby Telegram conservé. |
+| 2026-12-02 | Pipeline email | **Gateway par alias `+dobby+<projet>` = source unique** de routage ; `gmail_imap_fetch`/`gmail_imap_processor`/`email_imports`/`email_routing.json` archivés. Digest quotidien conservé. |
+| 2026-12-02 | Désabonnement mail | **`+unsubscribe` → `_UNSUBSCRIBE`** ; Dobby prépare la liste, JC valide avant exécution (jamais automatique). |
 | 2026-11-30 | GRILLPLATS — déclenchement des enceintes bureau | **Sortie audio M5 + Chrome/Music au premier plan**, ON après 5 s et OFF après 90 s ; interrupteur manuel conservé. Pas de micro, de détection YouTube précise ou de JavaScript from Apple Events. Décision technique seulement : appairage et validation de bout en bout toujours ouverts. |
 | 2026-11-30 | GRILLPLATS — stratégie de diagnostic Matter | **Tentative contrôlée avec erreur exacte et journaux**, vérification réseau Apple TV, puis test Apple Home/partage si absence persistante de commissionnement. Pas de flash Sonoff, reset Apple TV ou mise à jour corrective aveugle. |
 | 2026-11-30 | Dobby mobile centralisé sur M5 | **Cherry Studio iPhone/iPad → Tailscale → agent Dobby complet sur M5** ; pour CarPlay, **Siri/Raccourcis → passerelle authentifiée à développer sur M5**, avec dialogue tour par tour. Aucune installation ni validation réelle à ce stade. |
