@@ -1,6 +1,6 @@
 # Matrice des modèles — PKA_JCH
 > Quel modèle utiliser pour quel type de tâche, et comment.
-> Dernière mise à jour : 2026-11-24 par Dobby 🦉
+> Dernière mise à jour : 2026-12-02 par Dobby 🦉 — matrice vérifiée (V4 Pro agentique confirmé via provider DeepSeek natif, benchmark Nod)
 > 
 > **Lecture :** une ligne = un modèle disponible. Choisir selon la tâche.
 
