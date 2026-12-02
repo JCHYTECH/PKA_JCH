@@ -176,3 +176,6 @@ _local/remarkable-backup/
 _local/remarkable-export/
 # Backups temporaires (nettoyage 2026-11-29)
 *.bak-*
+
+# Archives email importés — contenu personnel (.eml/.md/.png), jamais versionné
+_local/archives/email_imports_*/
