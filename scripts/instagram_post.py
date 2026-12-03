@@ -66,6 +66,14 @@ def validate_image_url(url: str) -> None:
         raise InstagramError("Instagram exige un JPEG ; les PNG ne sont pas acceptés.")
 
 
+def validate_video_url(url: str) -> None:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise InstagramError("La vidéo doit utiliser une URL HTTPS publique.")
+    if Path(parsed.path).suffix.lower() not in {".mp4", ".mov"}:
+        raise InstagramError("Instagram exige un MP4 (ou MOV) pour les reels.")
+
+
 def read_caption(args: argparse.Namespace) -> str:
     if args.caption_file:
         try:
@@ -129,6 +137,22 @@ class InstagramClient:
             raise InstagramError("Meta n’a pas renvoyé d’identifiant de conteneur.")
         return str(container_id)
 
+    def create_reel_container(
+        self, video_url: str, caption: str, cover_url: str | None = None
+    ) -> str:
+        data: dict[str, Any] = {
+            "media_type": "REELS",
+            "video_url": video_url,
+            "caption": caption,
+        }
+        if cover_url:
+            data["cover_url"] = cover_url
+        payload = self.request("POST", f"{self.user_id}/media", data=data)
+        container_id = payload.get("id")
+        if not container_id:
+            raise InstagramError("Meta n’a pas renvoyé d’identifiant de conteneur (reel).")
+        return str(container_id)
+
     def wait_for_container(self, container_id: str, timeout: int, interval: float) -> None:
         deadline = time.monotonic() + timeout
         while True:
@@ -185,6 +209,58 @@ class InstagramClient:
         )
         return payload.get("data", [])
 
+    def delete_media(self, media_id: str) -> dict[str, Any]:
+        """Supprime un média (reel ou post) publié via la Graph API.
+
+        ⚠️ Exige la permission `instagram_manage_contents` (introduite par Meta en
+        nov. 2025), distincte de `instagram_content_publish` (publication). Sans
+        cette permission, l'API renvoie (#10) Insufficient permissions.
+        """
+        return self.request("DELETE", media_id)
+
+    def account_insights(
+        self,
+        metrics: str,
+        period: str,
+        metric_type: str | None = None,
+        breakdown: str | None = None,
+    ) -> dict[str, Any]:
+        """Insights du compte (portée, abonnés, démographies ville/pays/âge/genre).
+
+        Démographies : `follower_demographics`, `reached_audience_demographics`,
+        `engaged_audience_demographics` — exigent `metric_type="total_value"` +
+        `breakdown="city,country,age,gender"` et en général ≥ 100 followers.
+        Portée : `reach`, `follower_count` (période `day`) ; `profile_views`,
+        `website_clicks` exigent `metric_type="total_value"`.
+        """
+        params: dict[str, Any] = {"metric": metrics, "period": period}
+        if metric_type:
+            params["metric_type"] = metric_type
+        if breakdown:
+            params["breakdown"] = breakdown
+        return self.request("GET", f"{self.user_id}/insights", params=params)
+
+    def media_comments(self, media_id: str) -> dict[str, Any]:
+        """Liste les commentaires d'un média (lecture seule)."""
+        return self.request(
+            "GET",
+            f"{media_id}/comments",
+            params={"fields": "id,text,username,timestamp,like_count"},
+        )
+
+    def reply_comment(
+        self, media_id: str, message: str, comment_id: str | None = None
+    ) -> str:
+        """Poste un commentaire racine, ou répond à `comment_id` (parent_id).
+
+        ⚠️ Exige la permission `instagram_manage_comments` (absente du token actuel).
+        """
+        data: dict[str, Any] = {"message": message}
+        if comment_id:
+            data["parent_id"] = comment_id
+        payload = self.request("POST", f"{media_id}/comments", data=data)
+        return str(payload.get("id", ""))
+
 
 def build_client(args: argparse.Namespace) -> InstagramClient:
     token, user_id = credentials()
@@ -226,6 +302,38 @@ def cmd_publish(args: argparse.Namespace) -> None:
     )
 
 
+def cmd_reel(args: argparse.Namespace) -> None:
+    validate_video_url(args.video_url)
+    caption = read_caption(args)
+    if not args.confirm:
+        print(
+            json.dumps(
+                {
+                    "mode": "simulation",
+                    "media_type": "REELS",
+                    "video_url": args.video_url,
+                    "cover_url": args.cover_url,
+                    "caption_characters": len(caption),
+                    "next_step": "Ajouter --confirm pour publier réellement.",
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return
+    client = build_client(args)
+    container_id = client.create_reel_container(args.video_url, caption, args.cover_url)
+    client.wait_for_container(container_id, args.timeout, args.poll_interval)
+    media_id = client.publish_container(container_id)
+    print(
+        json.dumps(
+            {"container_id": container_id, "media_id": media_id, "published": True},
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+
+
 def cmd_media(args: argparse.Namespace) -> None:
     payload = build_client(args).recent_media(args.limit, args.with_insights)
     print(json.dumps(payload, ensure_ascii=False, indent=2))
@@ -234,6 +342,66 @@ def cmd_media(args: argparse.Namespace) -> None:
 def cmd_insights(args: argparse.Namespace) -> None:
     data = build_client(args).insights(args.media_id, args.metrics)
     print(json.dumps({"data": data}, ensure_ascii=False, indent=2))
+
+
+def cmd_delete(args: argparse.Namespace) -> None:
+    if not args.confirm:
+        print(
+            json.dumps(
+                {
+                    "mode": "simulation",
+                    "media_ids": args.media_ids,
+                    "next_step": "Ajouter --confirm pour supprimer réellement.",
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return
+    client = build_client(args)
+    for media_id in args.media_ids:
+        try:
+            client.delete_media(media_id)
+            print(json.dumps({"media_id": media_id, "deleted": True}, ensure_ascii=False))
+        except InstagramError as exc:
+            print(
+                json.dumps(
+                    {"media_id": media_id, "deleted": False, "error": str(exc)},
+                    ensure_ascii=False,
+                )
+            )
+
+
+def cmd_account_insights(args: argparse.Namespace) -> None:
+    data = build_client(args).account_insights(
+        args.metrics, args.period, args.metric_type, args.breakdown
+    )
+    print(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+def cmd_comments(args: argparse.Namespace) -> None:
+    data = build_client(args).media_comments(args.media_id)
+    print(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+def cmd_reply(args: argparse.Namespace) -> None:
+    if not args.confirm:
+        print(
+            json.dumps(
+                {
+                    "mode": "simulation",
+                    "media_id": args.media_id,
+                    "comment_id": args.comment_id,
+                    "message_characters": len(args.message),
+                    "next_step": "Ajouter --confirm pour poster réellement.",
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return
+    comment_id = build_client(args).reply_comment(args.media_id, args.message, args.comment_id)
+    print(json.dumps({"comment_id": comment_id, "posted": True}, ensure_ascii=False))
 
 
 def parse_args() -> argparse.Namespace:
@@ -260,6 +428,17 @@ def parse_args() -> argparse.Namespace:
     publish.add_argument("--poll-interval", type=float, default=5)
     publish.set_defaults(func=cmd_publish)
 
+    reel = subparsers.add_parser("reel", help="Publier un reel (vidéo MP4)")
+    reel.add_argument("--video-url", required=True, help="URL HTTPS publique du MP4")
+    reel.add_argument("--cover-url", help="URL HTTPS de la couverture (optionnel)")
+    reel_captions = reel.add_mutually_exclusive_group(required=True)
+    reel_captions.add_argument("--caption", help="Légende et hashtags")
+    reel_captions.add_argument("--caption-file", type=Path, help="Fichier texte de la légende")
+    reel.add_argument("--confirm", action="store_true", help="Publier réellement")
+    reel.add_argument("--timeout", type=int, default=180)
+    reel.add_argument("--poll-interval", type=float, default=5)
+    reel.set_defaults(func=cmd_reel)
+
     media = subparsers.add_parser("media", help="Lister les publications récentes")
     media.add_argument("--limit", type=int, default=5, choices=range(1, 26))
     media.add_argument("--with-insights", action="store_true")
@@ -269,6 +448,51 @@ def parse_args() -> argparse.Namespace:
     insights.add_argument("--media-id", required=True)
     insights.add_argument("--metrics", default=DEFAULT_INSIGHT_METRICS)
     insights.set_defaults(func=cmd_insights)
+
+    delete = subparsers.add_parser("delete", help="Supprimer un ou plusieurs médias (reels/posts)")
+    delete.add_argument("media_ids", nargs="+", help="Un ou plusieurs media_id à supprimer")
+    delete.add_argument(
+        "--confirm",
+        action="store_true",
+        help="Supprimer réellement ; sans cette option, simulation uniquement",
+    )
+    delete.set_defaults(func=cmd_delete)
+
+    account_insights = subparsers.add_parser(
+        "account-insights",
+        help="Insights du compte (portée, démographies ville/pays/âge/genre)",
+    )
+    account_insights.add_argument("--metrics", default="reach,follower_count")
+    account_insights.add_argument(
+        "--period", default="day", choices=["day", "week", "days_28", "lifetime"]
+    )
+    account_insights.add_argument(
+        "--metric-type",
+        help="`total_value` requis pour profile_views/website_clicks/démographies",
+    )
+    account_insights.add_argument(
+        "--breakdown",
+        help="`city,country,age,gender` requis pour les démographies",
+    )
+    account_insights.set_defaults(func=cmd_account_insights)
+
+    comments = subparsers.add_parser("comments", help="Lire les commentaires d’un média")
+    comments.add_argument("--media-id", required=True)
+    comments.set_defaults(func=cmd_comments)
+
+    reply = subparsers.add_parser(
+        "comment-reply",
+        help="Répondre à un commentaire (exige instagram_manage_comments)",
+    )
+    reply.add_argument("--media-id", required=True)
+    reply.add_argument("--message", required=True)
+    reply.add_argument(
+        "--comment-id", help="ID du commentaire auquel répondre (omis = commentaire racine)"
+    )
+    reply.add_argument(
+        "--confirm", action="store_true", help="Poster réellement ; sans cette option, simulation"
+    )
+    reply.set_defaults(func=cmd_reply)
 
     return parser.parse_args()
 
