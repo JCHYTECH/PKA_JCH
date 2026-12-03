@@ -343,3 +343,5 @@
 2026-12-02 23:19 — Save Codex [model=deepseek ; project=AI_IT_TOOLS] : Benchmark Nod n8n + désinstallation (Analyse transcript Nod (agent personnel open source n8n), benchmark sur M5 via WhatsApp + DeepSeek V4 Pro (5 tests OK : recherche exacte, rappel, mémoire, voix STT/WAV), verdict...) — `wiki/Daily/2026/12/2026-12-02-benchmark-nod-n8n-désinstallation.md`
 
 2026-12-02 23:58 — Save Codex [model=deepseek ; project=11_IOT] : Réseau bureau — IP statiques (7/8) + outil pka-net (Diagnostic complet du LAN du bureau (un seul /23 192.168.128.0/23, Internet Box Proximus) révélant une dérive d'IP DHCP après coupures de courant. Création de l'outil bin/pka-ne...) — `wiki/Daily/2026/12/2026-12-02-réseau-bureau-ip-statiques-7-8-outil-pka-net.md`
+
+2026-12-03 23:54 — Save Codex [model=deepseek ; project=ARTEON] : WildLens thème mobile + reels Instagram + trace WILDNEXUS_BAT (Session WildLens/ARTEON + WILDNEXUS : resserrement du thème Ghost mobile (sommaire remonté de 1101→663 px, visible au 1er écran iPhone), gestion des reels Instagram (v3 retenu,...) — `wiki/Daily/2026/12/2026-12-03-wildlens-thème-mobile-reels-instagram-trace-wildnexus-bat.md`

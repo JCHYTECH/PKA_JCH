@@ -1,7 +1,7 @@
 # Thread — ARTEON
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-11-30 — presets WildLens ajoutés (NB Yarrow Contraste/Sepia, Vignette radiale-M + masks.yaml) ; convention `-M` appliquée ; pilote vidéo édition #1 toujours en attente de validation JC
+> **Dernière mise à jour** : 2026-12-03 — **reel « Stillness » v3 retenu** (design corrigé : texte gris foncé + halo clair + bandeaux sombres) → `instagram.com/reel/DgfEdcTBwfa/` ; **v1 (`Dga8N9Figal`) + v2 (`Dge7hzdBHsS`) à supprimer manuellement** (suppression API bloquée : permission `instagram_manage_contents` manquante) ; sous-commande `delete` ajoutée à `scripts/instagram_post.py`
 > **Statut** : 🟢 actif — site FR en production (4 éditions : #1 publiée 18/11, #3 28/11, #2 05/12, #4 brouillon 22/11)
 
 ---
@@ -22,7 +22,7 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 | WildLens / Ghost | 🟢 | **Site FR en production** — `https://wildlens.arteon.be` 200, DNS + SSL + Mailgun ✅ ; thème ARTEON **en français** déployé ; **4 éditions FR** : #1 publiée 18/11, #3 programmée 28/11, #2 programmée 05/12, #4 (pigeon ramier) brouillon 22/11 ; template v2 (Cadre/Virage/Objectif/Constat) + procédure `ref/procedure-redaction-edition.md` + double-check Ghost/Markdown ; reste : abonnement |
 | Presets Naturaliste | 🟢 | **39 XMP** (36 de base + NB Yarrow Contraste, NB Yarrow Sepia, Vignette radiale-M) + `README-wildlens-presets.md` ; slider proportionnel MCP conservé |
 | Vidéo / savoir | 🟠 | **Pilote édition #1 choisi par JC** — `wildlens/video/edition-01/paquet-edition-01.yaml` : récit long en huit scènes + court vertical natif en trois scènes ; photo réelle, faits web revérifiés, voix Brian, ambiance procédurale ; deux rough-cuts techniques prêts pour le visionnage JC, aucune approbation ni publication. Cible >90 % limitée aux opérations répétitives de consolidation, non mesurée. L'essai existant de 8 min 11 s sera repris après ce retour. |
-| Instagram | 🟢 | **1ᵉʳ post publié 17/11** (robin.jpg) → `https://www.instagram.com/p/Df2zb1LCDgT/` ; **légende passée en FR** ; **machine à reels prête (A1–A3)** dans `wildlens/instagram/` ; **reel « Stillness » finalisé** (`wildlens/instagram/reels/wl-reel_20261128_stillness_fr_v1.mp4` — 5 blocs, Space Grotesk Bold, CTA rouge-orange, musique « Hiver des Souffles Sauvages ») + **gabarit** `wildlens/instagram/gabarit-reel.md` ; **en attente de publication** — héberger la vidéo + étendre `instagram_post.py` au format REELS ; reste : lien en bio + insights |
+| Instagram | 🟢 | **1ᵉʳ post publié 17/11** (robin.jpg) → `https://www.instagram.com/p/Df2zb1LCDgT/` ; **légende passée en FR** ; **machine à reels prête (A1–A3)** dans `wildlens/instagram/` ; **reel « Stillness » v3 retenu 03/12** → `https://www.instagram.com/reel/DgfEdcTBwfa/` (v1 `Dga8N9Figal` + v2 `Dge7hzdBHsS` à supprimer manuellement) ; **gabarit** `wildlens/instagram/gabarit-reel.md` ; lien en bio ✅ (`wildlens.arteon.be`) + bio FR alignée (« Des questions, des techniques, des constats et débats ») ; reste : insights + suppression v1/v2 |
 | Shopify | ⏳ | V1 non préparée (aucune action depuis 02/07) |
 | WhiteWall | 🟠 | **Repositionné** : fournisseur interchangeable (pas marchand de labo) — conseil 17/11 |
 | Tirages / Éditions | 🟠 | **GO conditionnel** — « ARTEON Éditions, le tirage documenté » (édition numérotée, corpus propre, provenance anti-IA) ; séquence presets → WildLens → édition #1 → affiliation (label) → B2B |
@@ -74,6 +74,7 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 - [ ] **P1 · — · (Jade)** Traduire les 3 éditions en italien (FR livré, EN en réserve) — après traction FR
 - [ ] **P2 · — · (Dobby)** Recoller le hashtag #photographyethics (coupé au collage Instagram)
 - [ ] **P3 · — · (JC)** Renouveler le token Instagram avant le 04/01/2026 (60 j)
+- [ ] **P3 · — · (JC)** Débloquer les 2 permissions Instagram manquantes dans Meta Developer Dashboard (app WildLens) : `instagram_manage_comments` (répondre aux commentaires) + `instagram_manage_contents` (supprimer les médias) puis re-auth → active les sous-commandes `comment-reply` et `delete` de `scripts/instagram_post.py`. En attendant : réponse aux commentaires + suppression v1/v2 à la main dans l'app
 - [ ] **P4 · — · (JC)** Allouer du temps créatif éditorial — blocage structurel : 8 étapes roadmap non closes
 - [ ] **P6 · — · (Forge)** Presets brique 3 : masques IA (sujet/œil/plumage/arrière-plan) — design `strategy/brique-3-masques-ia-design.md`, tâche `task_a60c239c` ; brique 4 : endpoint `/recommend` (EXIF niveau 1 d'abord, Dobby)
 - [ ] **P7 · — · (JC)** Nettoyer le doublon de preset LRC (37 importés au lieu de 36) + galerie avant/après définitive (12 paires)
@@ -81,7 +82,7 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 - [ ] **P9 · — · (JC + Dobby)** Choisir le tireur (compétence impression) — JC : s'associer à un pro du tirage ; Dobby : fournisseur white-label maintenant (coût unitaire + clause défauts), association différée post-édition #1 + apport marché B2B. Gate trafic avant galerie (2 000 visites qualifiées / 60 j)
 - [ ] **P10 · — · (Dobby)** Tester l'édition #1 en pré-vente bornée (coût ~300–400 €, kill criteria : ≥ 8 préventes = GO) — uniquement après presets + WildLens
 - [x] **P2 · — · (JC)** Valider le workflow montage reels CapCut (Miel) comme gabarit — ✅ validé 28/11 (`gabarit-reel.md` figé)
-- [ ] **P1 · — · (Forge + Dobby)** Publier le reel « Stillness » — héberger la vidéo + étendre `instagram_post.py` au format REELS ; renseigner le lien en bio
+- [x] **P1 · — · (Forge + Dobby)** Publier le reel « Stillness » — ✅ publié, **v3 retenu 03/12** (`instagram.com/reel/DgfEdcTBwfa/`) ; vidéo hébergée sur VPS + script étendu au format REELS ; lien en bio ✅ vérifié (`wildlens.arteon.be`) ; reste : insights + **suppression manuelle v1 (`Dga8N9Figal`) et v2 (`Dge7hzdBHsS`)** — suppression API bloquée (permission `instagram_manage_contents` manquante)
 
 ## TTD — Done (session 2026-11-05)
 
@@ -94,6 +95,11 @@ Photographie naturaliste éditoriale — marque ARTEON + service WildLens + futu
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-12-03 | **Reel « Stillness » v3 retenu** — JC désigne v3 (`DgfEdcTBwfa`) comme keeper ; suppression API v1+v2 **bloquée** (`(#10) Insufficient permissions` → permission `instagram_manage_contents` manquante, distincte de `instagram_content_publish`) ; sous-commande `delete` ajoutée à `scripts/instagram_post.py` ; **v1 + v2 à supprimer manuellement** dans l'app | `scripts/instagram_post.py` |
+| 2026-12-03 | **Thème Ghost mobile resserré** — espacement vertical harmonisé + doublon excerpt/thème retiré + masthead mobile masqué → sommaire remonté de 1101 px à 663 px (visible au 1ᵉʳ écran iPhone) ; thème v1.1.0 packagé (`wildlens-arteon.zip`) prêt à upload | `wildlens/theme/wildlens-arteon/` |
+| 2026-12-01 | **Ghost : édition #1 restructurée repoussée + ordre corrigé** — contenu v3 (3 sections, mots-clés en fin, Constat unifié) poussé via Admin API (`?source=html`) ; **édition #1 passée en featured** ; **édition #3 repassée en draft** (photo Cadre + Constat à combler avant repub) | `wildlens.arteon.be` |
+| 2026-12-01 | **Reel « Stillness » publié sur Instagram** — légende « L'affût est un chemin, pas un arrêt. ❄️ », couverture auto, vidéo hébergée sur VPS (`https://wildlens.arteon.be/reels/wl-reel_20261128_stillness_fr_v1.mp4`), `instagram_post.py` étendu (sous-commande `reel`) | `instagram.com/reel/Dga8N9Figal/`, `scripts/instagram_post.py` |
+| 2026-12-01 | **Annexe suite — 48 captures inbox restantes analysées** (OCR) : 4 sources nouvelles (`@ai.byarsh`, `@seb.ai`, `@ibraviz.ai`, `@startup.snack`) + bruit growth écarté ; pistes : Instagram Edits sur Mac (à confirmer), trial reels, Filmmaker Prompt Framework | `wildlens/video/analyse-captures-inbox-suite.md` |
 | 2026-11-30 | Presets WildLens ajoutés depuis 3 transcripts : NB Yarrow Contraste/Sepia (global) + Vignette radiale-M (+masks.yaml) ; doublon Dramatic-Wildlife retiré (existe en presets-argus) ; convention `-M` d'Argus appliquée | `02_ARTEON/presets-naturaliste/`, `TEAM_Inbox/2026-11-29_dobby_analyse-transcript-*.md` |
 | 2026-11-29 | **Pilote vidéo édition #1 rendu et contrôlé techniquement** — master 16:9 de 197,52 s et vertical natif de 37,20 s ; voix Brian, sous-titres incrustés, ambiances distinctes ; contrôle visuel ponctuel sur 11 frames ; écoute intégrale, revue humaine, confirmation des graines et publication toujours ouvertes. Le benchmark des autres outils reste documentaire ; temps humain et taux d'automatisation non mesurés | `wildlens/video/edition-01/etat-pilote.md`, `wildlens/video/edition-01/renders/`, `wildlens/video/edition-01/controle-rendu.json` |
 | 2026-11-29 | **Stratégie vidéo sonore proposée** — chaîne numéros/essais/PowerPoint → master → déclinaisons ; 27 captures classées ; contrat YAML ; cible >90 % limitée à la consolidation répétitive et non mesurée ; état des anciens documents vidéo réconcilié ; aucune publication | `wildlens/video/strategie-creation-video.md`, `wildlens/video/analyse-captures-inbox.md`, `wildlens/video/sources-web.md`, `wildlens/video/modele-paquet-video.yaml` |

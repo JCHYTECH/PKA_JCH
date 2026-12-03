@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-02 23:01 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-03 22:55 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -37,6 +37,7 @@ Source : `02_ARTEON/thread-arteon.md`
 - [ ] **P1 · — · (Jade)** Traduire les 3 éditions en italien (FR livré, EN en réserve) — après traction FR
 - [ ] **P2 · — · (Dobby)** Recoller le hashtag #photographyethics (coupé au collage Instagram)
 - [ ] **P3 · — · (JC)** Renouveler le token Instagram avant le 04/01/2026 (60 j)
+- [ ] **P3 · — · (JC)** Débloquer les 2 permissions Instagram manquantes dans Meta Developer Dashboard (app WildLens) : `instagram_manage_comments` (répondre aux commentaires) + `instagram_manage_contents` (supprimer les médias) puis re-auth → active les sous-commandes `comment-reply` et `delete` de `scripts/instagram_post.py`. En attendant : réponse aux commentaires + suppression v1/v2 à la main dans l'app
 - [ ] **P4 · — · (JC)** Allouer du temps créatif éditorial — blocage structurel : 8 étapes roadmap non closes
 - [ ] **P6 · — · (Forge)** Presets brique 3 : masques IA (sujet/œil/plumage/arrière-plan) — design `strategy/brique-3-masques-ia-design.md`, tâche `task_a60c239c` ; brique 4 : endpoint `/recommend` (EXIF niveau 1 d'abord, Dobby)
 - [ ] **P7 · — · (JC)** Nettoyer le doublon de preset LRC (37 importés au lieu de 36) + galerie avant/après définitive (12 paires)
@@ -44,7 +45,7 @@ Source : `02_ARTEON/thread-arteon.md`
 - [ ] **P9 · — · (JC + Dobby)** Choisir le tireur (compétence impression) — JC : s'associer à un pro du tirage ; Dobby : fournisseur white-label maintenant (coût unitaire + clause défauts), association différée post-édition #1 + apport marché B2B. Gate trafic avant galerie (2 000 visites qualifiées / 60 j)
 - [ ] **P10 · — · (Dobby)** Tester l'édition #1 en pré-vente bornée (coût ~300–400 €, kill criteria : ≥ 8 préventes = GO) — uniquement après presets + WildLens
 - [x] **P2 · — · (JC)** Valider le workflow montage reels CapCut (Miel) comme gabarit — ✅ validé 28/11 (`gabarit-reel.md` figé)
-- [x] **P1 · — · (Forge + Dobby)** Publier le reel « Stillness » — ✅ publié 01/12 (`instagram.com/reel/Dga8N9Figal/`) ; vidéo hébergée sur VPS + script étendu au format REELS ; lien en bio ✅ vérifié (`wildlens.arteon.be`) ; reste : insights
+- [x] **P1 · — · (Forge + Dobby)** Publier le reel « Stillness » — ✅ publié, **v3 retenu 03/12** (`instagram.com/reel/DgfEdcTBwfa/`) ; vidéo hébergée sur VPS + script étendu au format REELS ; lien en bio ✅ vérifié (`wildlens.arteon.be`) ; reste : insights + **suppression manuelle v1 (`Dga8N9Figal`) et v2 (`Dge7hzdBHsS`)** — suppression API bloquée (permission `instagram_manage_contents` manquante)
 
 ## 05_PHOTO_AI_JURY
 

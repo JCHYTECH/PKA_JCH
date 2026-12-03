@@ -13,6 +13,9 @@
 | **INSECTNET/** | Classification acoustique des orthoptères (~30 spp, InsectNet-CNN) | **Classe** les insectes |
 | **NEXUS_ACOUSTIC/** | BirdNET (oiseaux 200 spp), TweetyBERT, AmphibianNet, LEAFNET | **Classe** oiseaux/amphibiens + bioélectrique |
 
+> **Référence (hors sous-projets)** : `WILDNEXUS_BAT/` — trace d'outils de détection de
+> chauves-souris (ex. 01Space ESP32 Bat Detector Display). Simple référence, pas un projet.
+
 ## La chaîne de valeur (capture → classification)
 
 ```
