@@ -28,7 +28,7 @@ Responsable : [[Cigogne]] 🦩 — Vanlife Travel Planner & Experience Curator
 | Fiches destinations | 🟢 | `VANLIFE/destinations/` — format `.md` canonique |
 | Logistique stationnement | 🟢 | `VANLIFE/logistique/` — camping-scout, méthodologie |
 | Voyages réalisés | ✅ | Italie (21/08–19/09), Wadden (30/06) dans `VANLIFE/TRIPS/` |
-| Van — équipement | 🟢 | **Inventaire matériel créé** (`LUPO/inventaire-materiel.csv` + `-taxonomie.md`) ; meuble banquette (104×55×25) ; boîte vélo pliant ADO (plan v1) |
+| Van — équipement | 🟢 | **Inventaire matériel créé** (`LUPO/inventaire-materiel.csv` + `-taxonomie.md`) ; meuble banquette **v10** (91×55×25,7 mm — DESIGN FINAL) ; boîte vélo pliant ADO (plan v1) |
 
 **Volumétrie** : 729 fichiers `.md`, 726 Mo — le projet le plus volumineux du
 workspace PKA.
@@ -39,6 +39,7 @@ workspace PKA.
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-12-04 | Meuble banquette **v10 DESIGN FINAL** : 3 caissons 340+285+285 ×550×257 mm, cornières U (jour 11) + VHB 4941/AP115, assise HPL compact 10 mm, panneaux Alupanel 3 mm | Dossier complet (brief CAD, BOM, STEP/STL, plan découpe, 3 vues PNG) — v9 archivé |
 | 2026-12-04 | Roadtrip Moselle : passage en « rythme libre » (suppression de toute durée/horaire/J1-J4) + priorité photo sur les cabanes d'observation | Réécriture complète du `.md` + HTML ; règle « cabane/observatoire = signal de spot photo wildlife » |
 | 2026-11-30 | Inventaire matériel Lupo : taxonomie à 4 axes orthogonaux (famille · alimentation · saison · localisation), CSV canonique séparateur `;` | `LUPO/inventaire-materiel.csv` (40 items techniques) + `LUPO/inventaire-materiel-taxonomie.md` |
 | 2026-11-12 | SELPHY CP1300 : alimentation 12V du van — boost DC-DC 12V→24V retenu | Fiche + BOM dans `LUPO/TECHNIQUES/ELECTRICITE/selphy-cp1300-alimentation-12v.md` ; écartés 30V et 220V AC |
@@ -51,7 +52,7 @@ workspace PKA.
 ## TTD — Pending
 
 - [ ] **P2 · — · (Cigogne + Dobby)** Traiter 36 `skipped` (OCR échoué → vision forcée) + 9 `parked_routes` + 5 `rejected`
-- [ ] **P2 · — · (Cigogne)** Finaliser le meuble banquette (design 104×55×25)
+- [ ] **P2 · — · (JC + Dobby)** Valider le **proto v10** de la banquette (design finalisé 04/12 : cornières U + VHB)
 - [ ] **P2 · — · (JC + Dobby)** Maquette boîte vélo pliant → marquer axes/boîtier/chainring → valider encoches
 - [ ] **P2 · — · (JC + Dobby)** Compléter l'inventaire matériel : colonnes `localisation` + `saison`, puis les 8 familles non techniques (éclairage, chauffage/clim, cuisine, couchage, camping, outillage, sport, divers)
 

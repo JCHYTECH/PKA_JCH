@@ -113,6 +113,21 @@ confiance) dérivé de `team.db`, réimportable — utile si on branche un jour 
 
 ---
 
+## Modèles candidats — veille (évaluer plus tard)
+
+> Ajouté 2026-12-04 · décision JC : « garde la possibilité en mémoire » — pas d'action.
+
+- **Amazon Ergo** (`amazon/ergo-1.0`) — open-weight MoE 1,1 T / 55 Mds actifs, 1 M contexte,
+  texte seul, code + agents, $1/$3/M (cache $0.03). Déjà routable sur OpenRouter (~145-158 tok/s,
+  uptime 100 %). Verdict (analyse 04/12) : **pas de bascule** (Flash moins cher, Pro meilleur),
+  mais créneau possible = sous-agents « explore » à contexte long + diversification fournisseur
+  DeepSeek. **Statut : en veille, ne pas exécuter.** Si on le décide → A/B Flash vs Ergo sur
+  2-3 tâches réelles, livrable `01_AI_IT_TOOLS/llm-eval/`.
+  Livrable : `TEAM_Inbox/2026-12-04_dobby_analyse-transcript-amazon-ergo.md` · transcript :
+  `99_REFERENCES/amazon-ergo_2026-12-03/`.
+
+---
+
 ## Ordre recommandé
 
 1. **P2** (gouvernance MCP) — sécurité, rapide, risque réel.
