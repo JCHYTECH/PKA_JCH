@@ -95,6 +95,10 @@ Ouvrir `http://192.168.129.5` / `http://192.168.129.77` / `http://192.168.129.74
 
 `http://192.168.129.200` → **Network Settings → TCP/IP → Manual** → IP cible / masque / gateway.
 
+> ⚠️ **Après changement d'IP, réaligner la file CUPS du Mac** (sinon l'impression pointe sur l'ancienne IP morte) :
+> `[M5] lpadmin -p EPSON_ET_8550_Series_3 -v "ipp://<nouvelle-ip>/ipp/print"`
+> *Constaté le 04/12 : file restée sur `.200` alors que l'EPSON était déjà à `.143`.*
+
 ## 5. Ordre d'exécution (pour ne jamais perdre le contrôle)
 
 1. **Appareils secondaires** : EPSON → CPL → switch → RE450 (via UI).
@@ -110,3 +114,4 @@ Après chaque appareil : `ping 192.168.128.1` + `ping 8.8.8.8` pour valider.
 - Mettre à jour la section réseau de `hardware-state.md`.
 - Re-vérifier `bin/pka-net` → la section « STABILITÉ » doit afficher zéro dérive.
 - Corriger les intégrations qui pointaient vers les anciennes IP (MQTT broker, HA, `pka-vision` M1).
+- **Réaligner les files CUPS** des imprimantes sur leurs nouvelles IP (`lpadmin -p <file> -v ipp://<ip>/ipp/print`) — maillon souvent oublié.
