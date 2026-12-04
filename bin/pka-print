@@ -18,7 +18,7 @@ Usage :
   pka-print <fichier> --dry-run        # convertit sans imprimer (vérification)
   pka-print --list                     # liste les imprimantes
 
-Formats supportés : .md .txt .docx .html .odt (convertis) ; .pdf (direct).
+Formats supportés : .md .txt .docx .html .odt (convertis en A4) ; .pdf (ré-encodé en A4).
 """
 from __future__ import annotations
 
@@ -63,11 +63,28 @@ def default_printer() -> str | None:
     return None
 
 
+def force_a4(src: Path) -> Path:
+    """Ré-encode un PDF en A4 (contenu mis à l'échelle pour tenir dans A4)."""
+    tmpdir = Path(tempfile.mkdtemp(prefix="pka-print-a4-"))
+    out_pdf = tmpdir / "a4.pdf"
+    cmd = [
+        "gs", "-sDEVICE=pdfwrite", "-sPAPERSIZE=a4",
+        "-dFIXEDMEDIA", "-dPDFFitPage",
+        "-dBATCH", "-dNOPAUSE",
+        "-o", str(out_pdf), str(src),
+    ]
+    r = run(cmd)
+    if r.returncode != 0:
+        sys.stderr.write(r.stderr[-800:])
+        raise SystemExit(f"Échec de mise en A4 de {src.name}")
+    return out_pdf
+
+
 def to_pdf(src: Path) -> Path:
     """Convertit vers un PDF propre ; renvoie le chemin du PDF."""
     suffix = src.suffix.lower()
     if suffix == ".pdf":
-        return src  # imprimé directement
+        return force_a4(src)  # PDF entrant : forcé en A4
 
     tmpdir = Path(tempfile.mkdtemp(prefix="pka-print-"))
     out_pdf = tmpdir / "out.pdf"
@@ -87,6 +104,7 @@ def to_pdf(src: Path) -> Path:
         "-V", f"mainfont={MAIN_FONT}",
         "-V", f"CJKmainfont={CJK_FONT}",
         "-V", "geometry:margin=2.5cm",
+        "-V", "papersize=a4",
     ]
     r = run(cmd)
     if r.returncode != 0:

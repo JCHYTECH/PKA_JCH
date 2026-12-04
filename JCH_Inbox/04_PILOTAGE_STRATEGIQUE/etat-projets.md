@@ -1,7 +1,7 @@
 <!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # État des projets — One-Pager
 > Tableau de bord unique de tous les projets actifs PKA_JCH.
-> Dernière mise à jour : 2026-12-02 par Dobby 🦉 — collecteur Telegram DÉCOUVERTES en silence (canal Apple Photos via photos_pull.py) ; +17 lieux validés ; pipeline email simplifié (gateway par alias +dobby+projet)
+> Dernière mise à jour : 2026-12-04 par Dobby 🦉 — Roadtrip Moselle enrichi (zones protégées + spots nuit réserves) puis réécrit en « rythme libre » ; impression PKA forcée en A4 (pka-print + défaut EPSON)
 > 
 > **Lecture :** 🔴 = P0 deadline dure, 🟢 = actif autonome, ⚪ = gelé/reporté
 
@@ -13,7 +13,7 @@
 |---|--------|--------|-----------------|-----------------|---------|----------------|
 | 1 | **IOT / Vanlife** | 🔴 P0 | MCP HA Lupo read-only testé avec Kimi/DeepSeek ; dashboard AirGuard et première copie Time Machine validés. | Vérifier la copie Time Machine automatique et hors RPi ; revalider le lot P1 puis intégrer WiCAN Pro + RUT240 dans Lupo. **RUT240 atelier (IP fixe + failover 4G vs coupures Proximus) — session à planifier. ⚠️ Ligne Proximus mesurée dégradée le 14/11 (2 s latence, 10,5 % perte, 6,15 Mbit/s) → rapport `rapport-box-proximus-2026-11-14.md`.** | Quantités et budget d'achat à consolider | Forge, Araignée, Dobby |
 
-**IOT / Bureau — chantier distinct, sans promotion P0 :** prise GRILLPLATS — mode Zigbee « caché » confirmé non fonctionnel (4 essais, zéro join), pivot vers **Matter/Apple Home** (prochaine session : appairage Apple Home puis partage multi-admin vers HA). Accès SSH `root@192.168.128.132:22222` + MQTT `:1883` documentés. IP statiques appliquées le 02/12 (pool 128.128-254). Rapport : `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`.
+**IOT / Bureau — chantier distinct, sans promotion P0 :** prise **SONOFF S60ZBTPF (Zigbee)** appairée le 03/12 sur le RPi Home (Z2M canal 11, dongle `/dev/ttyUSB0`), friendly_name `enceintes_bureau`, 14 entités HA, ON/OFF + mesure puissance validés (signal 248). **GRILLPLATS (Matter/Thread) abandonnée** — trop complexe/instable. **Automatisation « son → Phantom » OPÉRATIONNELLE** : détection audio locale (daemons M5 launchd `m5-frontmost-audio` + `m5-audio-switch`) → prise ON (5 s) → connexion BT + bascule sortie Phantom ; 90 s silence → haut-parleurs + prise OFF. Déclencheur Companion remplacé (indépendant de l'app au premier plan). Latence ~36 s (boot Phantom ~25 s dominant). Accès SSH `root@192.168.128.132:22222` + MQTT `:1883`. Rapport GRILLPLATS : `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`.
 
 ---
 
@@ -25,7 +25,7 @@
 | 3 | **PHOTO_AI_JURY** | 🟢 autonome | Base canonique schéma v1 : 52 analyses et 16 évaluations conservées ; test MCP Lightroom `0 → +0,10 → 0` réussi sur copie virtuelle RAW | Recueillir les choix A/B de JCH avec tutoriel et validation sur image inédite ; aucun style déduit des votes sur les rapports | Argus |
 | 4 | **AI_IT_TOOLS** | 🟢 autonome | Guide mobile vocal et optimisation du contexte créé ; architecture Cherry Studio → Tailscale → agent Dobby complet sur M5 documentée ; impression lancée | Installer et appairer Cherry Studio, valider bootstrap/voix/Tailscale hors bureau ; développer ensuite la passerelle Siri/CarPlay | Dobby, Forge |
 | 7 | **ARTEON + WildLens** | 🟢 réactivé | 4 éditions présentes (#1 publiée, #3 28/11, #2 05/12, #4 brouillon) ; pilote vidéo #1 : master 197,52 s + vertical 37,20 s produits et contrôlés techniquement ; aucune publication | Visionner le pilote vidéo #1 puis faire évoluer le paquet/gabarits ; confirmer le témoignage des graines avant diffusion ; WildLens en pause jusqu'au retour de JC | Dobby, Forge |
-| 8 | **TRAVELS** | 🟢 actif — planification « en roulant » | Pipeline DÉCOUVERTES : **754 lieux validés** (+17 le 02/12 via Apple Photos), Planner synchronisé (**591 spots**) ; collecteur Telegram mis en silence, nouveau canal `photos_pull.py` (album `SITES`) ; **inventaire matériel Lupo créé** (CSV + taxonomie) ; boîte vélo en conception | Traiter 60 éléments résiduels (46 skipped + 5 rejected + 9 parked) ; JC : remplir l'inventaire (localisation/saison) + importer le planner JSON + régénérer planner après +17 lieux | Cigogne, Dobby |
+| 8 | **TRAVELS** | 🟢 actif — planification « en roulant » | Pipeline DÉCOUVERTES : **754 lieux validés** (+17 le 02/12 via Apple Photos), Planner synchronisé (**591 spots**) ; collecteur Telegram mis en silence, nouveau canal `photos_pull.py` (album `SITES`) ; **inventaire matériel Lupo créé** (CSV + taxonomie) ; boîte vélo en conception ; **roadtrip Moselle réécrit en « rythme libre » + zones protégées + spots nuit réserves (04/12)** | Traiter 60 éléments résiduels (46 skipped + 5 rejected + 9 parked) ; JC : remplir l'inventaire (localisation/saison) + importer le planner JSON + régénérer planner après +17 lieux | Cigogne, Dobby |
 | 9 | **VENTE_OCCASION** | 🟢 Phase 1 | Structure + skill `vente-occasion` créés (30/10) ; six objets en cours, aucun vendu | Finaliser photos/annonces, publication et suivi des six objets selon leur état réel | Dobby (+ Pie à confirmer) |
 
 ---

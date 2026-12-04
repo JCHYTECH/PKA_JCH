@@ -1,7 +1,7 @@
 # Thread — TRAVELS
 
 > Living document — mis à jour par Dobby 🦉 en fin de session.
-> **Dernière mise à jour** : 2026-12-02 — collecteur Telegram DÉCOUVERTES mis en silence, nouveau canal Apple Photos (photos_pull.py) ; 17 lieux validés (737 → 754)
+> **Dernière mise à jour** : 2026-12-04 — Roadtrip Moselle enrichi (zones protégées + spots nuit réserves) puis réécrit en « rythme libre » ; bin/pka-print forcé en A4
 > **Statut** : 🟢 actif — pipeline DÉCOUVERTES en fonctionnement continu
 
 ---
@@ -39,6 +39,7 @@ workspace PKA.
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-12-04 | Roadtrip Moselle : passage en « rythme libre » (suppression de toute durée/horaire/J1-J4) + priorité photo sur les cabanes d'observation | Réécriture complète du `.md` + HTML ; règle « cabane/observatoire = signal de spot photo wildlife » |
 | 2026-11-30 | Inventaire matériel Lupo : taxonomie à 4 axes orthogonaux (famille · alimentation · saison · localisation), CSV canonique séparateur `;` | `LUPO/inventaire-materiel.csv` (40 items techniques) + `LUPO/inventaire-materiel-taxonomie.md` |
 | 2026-11-12 | SELPHY CP1300 : alimentation 12V du van — boost DC-DC 12V→24V retenu | Fiche + BOM dans `LUPO/TECHNIQUES/ELECTRICITE/selphy-cp1300-alimentation-12v.md` ; écartés 30V et 220V AC |
 | 2026-10-19 | Lupo Planner synchronisé avec DÉCOUVERTES | Import JSON généré |
@@ -58,6 +59,12 @@ workspace PKA.
 
 - [x] 2026-12-02 · Canal Apple Photos : `scripts/photos_pull.py` corrigé (casse, dédoublonnage, fallback iCloud) — 35 photos tirées (31 SITES + 4 AI KNOW HOW), 29 injectées, 12 fiches + 15 non-lieux → 17 validées
 - [x] 2026-12-02 · Collecteur Telegram DÉCOUVERTES mis en silence (`com.pka.decouvertes` → `.disabled`, réversible)
+
+## TTD — Done (session 2026-12-04)
+
+- [x] 2026-12-04 · Roadtrip Moselle : ajout « Zones protégées & points d'observation » (PNR Ballons des Vosges, Moselle sauvage, Haff Réimech, Natura 2000 Mosel) + priorité photo sur cabanes/observatoires (🔭)
+- [x] 2026-12-04 · Roadtrip Moselle : ajout « Nuit près des réserves » (Haff Réimech→Remerschen Breicherwee, Moselle sauvage→Bayon, Calmont→Bremm)
+- [x] 2026-12-04 · Roadtrip Moselle : réécriture « rythme libre » (.md + ARTEON.html + carte.html) — suppression durée/horaire/J1-J4
 
 ## TTD — Done (session 2026-11-30)
 
@@ -124,6 +131,7 @@ il ne faut pas compter les 590 entrées comme un arriéré.
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-12-04 | Roadtrip Moselle enrichi (zones protégées + spots nuit réserves) puis réécrit en « rythme libre » ; impression A4 (pka-print) | `moselle_koblenz_a_la_source.md` + 2 HTML |
 | 2026-12-02 | Canal Apple Photos (photos_pull.py) + mute Telegram + 17 lieux validés (737 → 754) | `scripts/photos_pull.py`, `validated_places/*2026-12-01*` |
 | 2026-11-30 | Inventaire matériel Lupo créé (CSV 40 items + taxonomie 15 familles / 4 axes) | `LUPO/inventaire-materiel.csv`, `LUPO/inventaire-materiel-taxonomie.md` |
 | 2026-11-29 | Batch DÉCOUVERTES SITES/ (120 screenshots → 71 fiches) + fix analyzer (bloc thinking) + génération planner (591 spots) | `lupo-planner-import.json`, `RAW/SITES_ARCHIVES/2026-11-28/` |
