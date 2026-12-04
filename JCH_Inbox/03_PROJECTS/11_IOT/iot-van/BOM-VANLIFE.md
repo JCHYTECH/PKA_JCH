@@ -1,6 +1,6 @@
 # BOM-VANLIFE — Bill of Materials IoT Vanlife Lupo 🐺
 
-> **Date :** 2026-11-26 (revalidation) | **Rédacteur :** [[Dobby]] 🦉  
+> **Date :** 2026-12-05 (revue fraîcheur — contenu inchangé, deadline 15/12 approche) | **Rédacteur :** [[Dobby]] 🦉  
 > **Deadline projet :** 15 décembre 2026 (installation IOT)  
 > **Fichier maître.** Toute modif de BOM passe par ici.  
 > ⚠️ **Revalidation 26/11** : prix §3.1 historiques — 10 articles P1 (~121 €) à revalider ; aucun total final tant que les prix réels ne sont pas obtenus. X1205/accus + boîtier + DC-DC PD 5 A à identifier physiquement avant achat.
