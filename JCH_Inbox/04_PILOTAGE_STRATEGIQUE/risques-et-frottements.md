@@ -1,6 +1,6 @@
 # Risques et frottements — Transverses PKA_JCH
 
-> Dernière mise à jour : 2026-11-26 — Dobby 🦉 — statuts v3 + pacte v4 VETALYX finalisés (24/11, DIAHO observateur) ; RPi Lupo booté (25/11) ; CPL réseau décidé (25/11)
+> Dernière mise à jour : 2026-12-05 — Dobby 🦉 — revue de fraîcheur : risques inchangés ; banquette v10 finalisée (04/12), EPSON en IP fixe opérationnelle.
 > Rôle : lister les points qui ralentissent plusieurs projets à la fois
 
 ---

@@ -1,6 +1,6 @@
 # Roadmap 90 jours — PKA_JCH
 
-> Dernière mise à jour : 2026-11-26 — Dobby 🦉 — statuts v3 + pacte v4 VETALYX finalisés (24/11) ; RPi Lupo booté (25/11) ; CPL réseau décidé (25/11)
+> Dernière mise à jour : 2026-12-05 — Dobby 🦉 — banquette v10 finalisée (04/12) ; revue de fraîcheur
 > Horizon : octobre → décembre 2026
 
 ---
@@ -37,6 +37,7 @@
 
 ## Décembre 2026
 
+- [x] **TRAVELS :** meuble banquette Lupo v10 DESIGN FINAL (04/12) — cornières U + VHB, dossier complet ✅
 - [ ] **IOT Van :** installation complète sur Lupo — deadline **15 décembre**
 - [ ] WILDNEXUS : reprendre bench loop (à replanifier)
 - [ ] Bilan Q4 — ajustement priorités

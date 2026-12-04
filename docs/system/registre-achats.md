@@ -1,6 +1,6 @@
 # Registre d'Achats — PKA_JCH
 
-> Dernière mise à jour : 2026-11-26
+> Dernière mise à jour : 2026-12-05 (revue — aucun achat confirmé depuis ; banquette v10 à commander, pas encore passée)
 > Fichier central des commandes et achats effectués.
 > Mis à jour par [[Dobby]] après chaque réception de confirmation dans `JCH_Inbox/00_INBOX/`.
 > Chaque entrée est liée à un ou plusieurs projets.
