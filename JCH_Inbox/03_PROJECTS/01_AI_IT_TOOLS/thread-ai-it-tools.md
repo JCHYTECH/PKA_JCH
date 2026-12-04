@@ -1,7 +1,7 @@
 # Thread — AI_IT_TOOLS
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-12-02 — benchmark Nod (n8n) sur M5 + désinstallation (patterns Vault/permission model retenus) ; pipeline email simplifié ; liste adresses Dobby à jour
+> **Dernière mise à jour** : 2026-12-04 — bin/pka-print forcé en A4 (papersize + Ghostscript) ; défaut papier EPSON ET-8550 en A4
 > **Statut** : 🟢 actif
 
 ---
@@ -94,6 +94,8 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 ## TTD — Done
 
+- [x] 2026-12-04 · bin/pka-print : force A4 (papersize=a4 + force_a4 Ghostscript sur PDF entrants) — tout PDF ré-encodé A4 avant impression
+- [x] 2026-12-04 · Défaut papier EPSON ET-8550 passé en A4 (lpoptions media=A4 sur 3 files) ; vérif IPP : media-default = iso_a4_210x297mm
 - [x] 2026-12-02 · Pipeline email simplifié : archivage `gmail_imap_fetch`/`gmail_imap_processor` + `email_imports` + `email_routing.json` ; `gmail_common.py` extrait ; gateway réparé (import, OUTPUT_ROOT→email_triage, +unsubscribe, mark_read_archive)
 - [x] 2026-12-02 · Liste adresses Dobby mise à jour (11 alias + tri alphabétique) + règle « chemin en tête de fichier » ajoutée à SOUL.md
 - [x] 2026-11-30 · Thème Kimi `jc-contraste` créé et sélectionné ; sauvegarde de `tui.toml` conservée et `kimi doctor` validé. Limites de coloration des sorties Bash explicitées.
@@ -112,6 +114,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-12-04 | Impression A4 : pka-print (papersize + Ghostscript) + défaut EPSON A4 | `bin/pka-print` |
 | 2026-12-02 | Benchmark Nod (n8n) sur M5 : canal WhatsApp + DeepSeek V4 Pro, 5 tests OK (recherche exacte, rappel programmé, mémoire), verdict « complément pas remplacement » ; découverte HAOS 18.5 (CVE-2026-98432) → TTD IOT | `TEAM_Inbox/2026-12-02_dobby_benchmark-nod-vs-cherry-studio.md` |
 | 2026-12-02 | Pipeline email simplifié : archivage fetch/processor/email_imports, gateway réparé (routage alias, +unsubscribe) ; liste adresses Dobby à jour + tri alpha + impression | `scripts/gmail_common.py`, `scripts/gmail_inbox_gateway.py`, `docs/system/liste-adresses-mail-dobby.md` |
 | 2026-11-30 | Lisibilité terminal Kimi améliorée par le thème `jc-contraste` ; configuration validée, rendu Bash complet non garanti | `/Users/jchavauxm5/.kimi-code/tui.toml`, `/Users/jchavauxm5/.kimi-code/themes/jc-contraste.json` |
