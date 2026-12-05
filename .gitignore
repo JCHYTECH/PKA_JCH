@@ -179,3 +179,8 @@ _local/remarkable-export/
 
 # Archives email importés — contenu personnel (.eml/.md/.png), jamais versionné
 _local/archives/email_imports_*/
+
+# 2026-12-05 — durcissement : secrets/état internes jamais versionnés
+JCH_Inbox/99_SYSTEM/mcp_registry.json
+_local/network-hosts.json
+_local/state/
