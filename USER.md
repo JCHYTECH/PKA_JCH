@@ -1,6 +1,6 @@
 # USER — Jean-Claude Havaux (JC)
 > Profil utilisateur, setup technique, projets actifs et préférences.
-> Dernière mise à jour : 2026-11-24 — concept « harnais » (LLM vs harnais + 4 natures) ajouté au setup technique
+> Dernière mise à jour : 2026-12-06 — chien Dobby ajouté au profil (compagnon de voyage en van)
 > Inspiré du pattern Hermes (user.md) — séparation Personnalité / Utilisateur / Mémoire.
 
 ---
@@ -9,6 +9,7 @@
 
 - **Nom :** Jean-Claude Havaux (JC) — né le 9 août 1955, double nationalité belge/italienne
 - **Résidences :** Liège (Esneux/Tilff) + Trentin-Haut-Adige (Italie)
+- **Chien :** **Dobby** — compagnon de voyage en van (part avec JC sur les roadtrips)
 - **Langues :** Français, Anglais, Italien
 - **Formation :** Master Zoologie/Biologie animale — ULiège (1973–1979) + Agrégation supérieure
 - **Consul honoraire de Malaisie** depuis 2012
