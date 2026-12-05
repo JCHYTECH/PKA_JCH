@@ -151,7 +151,7 @@ Quand le RPi est connecté en direct au M5 via Ethernet + partage Internet, le `
 
 ### Règle chemins cliquables — ne jamais piloter Terminal pour ouvrir un fichier (2026-11-29)
 Pour ouvrir ou localiser un fichier depuis une réponse Dobby, utiliser uniquement des moyens **passifs** — jamais `osascript … "do script"` ni de pilotage de Terminal.app (ça peut fermer la fenêtre Zsh de JC — incident vécu) :
-- Ouvrir une note `.md` / PDF / image du vault → lien `obsidian://open?vault=PKA_JCH&file=…` (clic : ⌘+clic iTerm2, ⌘+double-clic Terminal.app)
+- Ouvrir une note `.md` / PDF / image du vault → lien `obsidian://advanced-uri?vault=PKA_JCH&filepath=…&openmode=split` (clic : ⌘+clic iTerm2, ⌘+double-clic Terminal.app — panneau scindé, le terminal reste visible)
 - Ouvrir un autre type (`.docx` `.json` `.py` `.csv`) ou hors vault → lien `file:///…`
 - Localiser dans Finder → commande `open -R <chemin>` (non-bloquante, sans risque)
 `osascript … "with administrator privileges"` reste autorisé (dialogue mot de passe natif, ne touche pas aux fenêtres). Pense-bête complet : `wiki/chemins-cliquables.md`.

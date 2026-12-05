@@ -1,7 +1,7 @@
 # Pense-bête — Chemins cliquables & Finder
 
 > Comment ouvrir / localiser un fichier depuis une réponse de Dobby.
-> Dernière mise à jour : 2026-11-29 — test réel concluant (`obsidian://` + `open -R`).
+> Dernière mise à jour : 2026-12-05 — passage à `obsidian://advanced-uri` (`openmode=split`, le terminal reste visible) + plugin **Advanced URI** v2.2.1 installé.
 
 ## Le geste (quand la souris est sur le lien)
 
@@ -12,7 +12,7 @@
 
 | Besoin | Format | Exemple |
 |--------|--------|---------|
-| Ouvrir une note `.md`, PDF ou image **du vault** | `obsidian://open?vault=PKA_JCH&file=…` | `obsidian://open?vault=PKA_JCH&file=JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Burg-Satzvey` |
+| Ouvrir une note `.md`, PDF ou image **du vault** (panneau scindé) | `obsidian://advanced-uri?vault=PKA_JCH&filepath=…&openmode=split` | `obsidian://advanced-uri?vault=PKA_JCH&filepath=JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Burg-Satzvey&openmode=split` |
 | Ouvrir un autre type (`.docx` `.json` `.py` `.csv`) ou **hors vault** | `file:///…` | `file:///Users/jchavauxm5/PKA_JCH/…/fiche.docx` |
 | **Localiser dans Finder** (sélectionner le fichier) | commande `open -R <chemin>` | `open -R /Users/jchavauxm5/PKA_JCH/…/fiche.md` |
 
