@@ -4,6 +4,25 @@ Checklist systématique avant de produire une fiche destination. À exécuter da
 
 ---
 
+## 0. Cadrage préalable — OBLIGATOIRE avant tout roadtrip
+
+> 🚦 **Passage obligatoire.** Avant de produire quoi que ce soit, [[Cigogne]] pose ces questions à JC et attend ses réponses. Sans réponses, ne pas commencer (risque de reprise intégrale — leçon du roadtrip Moselle, 05/12/2026 : saison inversée, livrables demandés au fil de l'eau, tracé en ligne droite à refaire, carte illisible sur Safari…).
+
+1. **Qui voyage ?** — JC seul · JC + Anne · avec le chien (lequel ?)
+2. **Dates** — départ exact ? retour fixe, libre ou plafond ?
+3. **Saison** — impact météo, équipement (pneus hiver, gel), affluence, migrations.
+4. **Itinéraire** — points départ/arrivée imposés ? étapes incontournables ? zones à éviter ?
+5. **Rythme** — nombre de jours/nuits fixe, ou libre ?
+6. **Priorités** *(selon qui voyage)* — photo wildlife (JC) / patrimoine-baignade (Anne) / balades-chien / repos.
+7. **Livrables attendus** — fiche, carte, PDF, KML/GPX, HTML, impression papier.
+8. **Carte** — interactive ou statique ? tracé routier **réel** (OSRM) ou schématique ?
+9. **Public & lecture** — perso / partage / impression ? appareil & navigateur ? hors-ligne requis ?
+10. **Logistique** — contraintes véhicule (nuit, services eau/élec/vidange) ? budget indicatif ?
+11. ***(si chien)*** — spots nuit dog-friendly, arrêts, accès ?
+12. **Exécution** — délégation au spécialiste ou direct ? dossier de rangement dédié ?
+
+---
+
 ## 1. Règles de base (non négociables)
 
 - **⏰ Départ voyage :** 10h00 · **Départ étape :** 9h00 · **Retour :** 9h00
@@ -16,6 +35,7 @@ Checklist systématique avant de produire une fiche destination. À exécuter da
 - **🗺️ Google Maps :** lien 🔗 dans chaque tableau
 - **⬛ Carte :** tous les points d'arrêt marqués, nuitées en noir
 - **⛴️ Bateau/ferry :** compter navigation aller + retour + temps sur place (~3h) selon horaires marée
+- **🚫 Camping sauvage :** chaque fiche rappelle dans sa section « vigilance » la législation du pays concerné — interdit en van en FR/LU/DE/BE ; stationnement de nuit uniquement sur aires/Stellplatz, jamais en réserve naturelle.
 
 ---
 
@@ -50,15 +70,13 @@ Checklist systématique avant de produire une fiche destination. À exécuter da
 
 ---
 
-## 5. Carte interactive
+## 5. Carte & tracé (routier réel)
 
-1. Lister tous les points du trajet avec coordonnées GPS
-2. Générer le code Leaflet avec :
-   - Tuiles OpenStreetMap
-   - Polyligne ocre (#C17F3A) pour le tracé
-   - Circle markers : étapes mi-chemin en ocre, autres en ardoise
-   - Popups avec le nom du lieu
-3. Intégrer dans le HTML via la section `.map-container`
+1. **Tracé réel (OSRM)** — calculer l'itinéraire routier via `router.project-osrm.org` (gratuit, sans clé), jamais de lignes droites entre étapes.
+2. **KML/GPX** — produire un `.kml` (tracé + repères) importable dans Google Maps / Earth / app GPS.
+3. **Carte statique hors-ligne** — rendre le tracé sur fond OSM (bibliothèque `staticmap`) → image, puis l'**embarquer en base64** dans un `.html` autonome. ⚠️ Pas de tuiles dynamiques en `file://` : Safari bloque les requêtes tierces → carte grise. Le hors-ligne fiable = image embarquée.
+4. **Carte interactive** (uniquement si demandée + en ligne) — Leaflet tuiles OSM + repli OpenTopoMap.
+5. **Marqueurs** : nuitées en noir, étapes en gris, tracé ocre `#C17F3A`.
 
 ---
 

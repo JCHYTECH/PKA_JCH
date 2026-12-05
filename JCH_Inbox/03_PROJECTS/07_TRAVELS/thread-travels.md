@@ -1,7 +1,7 @@
 # Thread — TRAVELS
 
 > Living document — mis à jour par Dobby 🦉 en fin de session.
-> **Dernière mise à jour** : 2026-12-05 — Plan de découpe caisson A (kerf 3 mm, barres 60 cm) ; proto banquette v10 prêt à produire
+> **Dernière mise à jour** : 2026-12-05 — Banquette **v11** (575 mm) + Roadtrip Moselle **v2** (circuit en boucle, JC + Dobby le chien)
 > **Statut** : 🟢 actif — pipeline DÉCOUVERTES en fonctionnement continu
 
 ---
@@ -28,7 +28,7 @@ Responsable : [[Cigogne]] 🦩 — Vanlife Travel Planner & Experience Curator
 | Fiches destinations | 🟢 | `VANLIFE/destinations/` — format `.md` canonique |
 | Logistique stationnement | 🟢 | `VANLIFE/logistique/` — camping-scout, méthodologie |
 | Voyages réalisés | ✅ | Italie (21/08–19/09), Wadden (30/06) dans `VANLIFE/TRIPS/` |
-| Van — équipement | 🟢 | **Inventaire matériel créé** (`LUPO/inventaire-materiel.csv` + `-taxonomie.md`) ; meuble banquette **v10** (91×55×25,7 mm — DESIGN FINAL) ; **plan de découpe caisson A prêt** (kerf 3 mm) ; boîte vélo pliant ADO (plan v1) |
+| Van — équipement | 🟢 | **Inventaire matériel créé** (`LUPO/inventaire-materiel.csv` + `-taxonomie.md`) ; meuble banquette **v11** (91×57,5×25,7 cm — profondeur 575) ; **plan de découpe caisson A v11 prêt** (kerf 3 mm) ; boîte vélo pliant ADO (plan v1) |
 
 **Volumétrie** : 729 fichiers `.md`, 726 Mo — le projet le plus volumineux du
 workspace PKA.
@@ -41,6 +41,11 @@ workspace PKA.
 |------|----------|----------|
 | 2026-12-04 | Meuble banquette **v10 DESIGN FINAL** : 3 caissons 340+285+285 ×550×257 mm, cornières U (jour 11) + VHB 4941/AP115, assise HPL compact 10 mm, panneaux Alupanel 3 mm | Dossier complet (brief CAD, BOM, STEP/STL, plan découpe, 3 vues PNG) — v9 archivé |
 | 2026-12-05 | Plan de découpe caisson A : kerf 3 mm **pris dans la chute**, cotes nominales exactes (550/300/245/200 mm) — ne pas raccourcir à 298,5 mm | `meuble-banquette-v10-plan-decoupe-caisson-A.md` (10 barres 60 cm) |
+| 2026-12-05 | Profondeur caisson **550 → 575 mm** (+25 mm) sur **les 3 caissons** : rails profondeur + cornières U + assise + fond/côtés recalculés → **v11** | `meuble-banquette-v11.md` + `meuble-banquette-v11-plan-decoupe-caisson-A.md` |
+| 2026-12-05 | Panneaux fixes **option B** : fond + côtés à cotes **intérieures + 12 mm** (2 × 6 mm de rainure engagée) ; volets/assise inchangés ; joint contre le jeu 3 mm (rainure 6 vs panneau 3) | `meuble-banquette-v11.md` §5 |
+| 2026-12-05 | Roadtrip Moselle : **départ 13 décembre 2026**, retour non fixé + section « Hiver » ajoutée (marchés de Noël, neige, froid, jours courts, migration passée) | `moselle_koblenz_a_la_source.md` |
+| 2026-12-05 | Roadtrip Moselle **fusionné Dobby + Cigogne** : fiche Cigogne (8 nuits, hiver, Umweltplakette, thermes) adoptée comme référence + **Haff Réimech** réinjecté depuis Dobby | `moselle_koblenz_a_la_source.md` |
+| 2026-12-05 | Roadtrip Moselle **v2 — circuit en boucle** (Schengen → source → Ballon d'Alsace → Koblenz → vallée → Schengen, ≈ 1 353 km réels) : cadrage préalable (étape 0) + session Cigogne + OSRM/KML/PDF ; **v1 effacée** | `Moselle_v2/` (fiche + KML + carte + PDF) |
 | 2026-12-04 | Roadtrip Moselle : passage en « rythme libre » (suppression de toute durée/horaire/J1-J4) + priorité photo sur les cabanes d'observation | Réécriture complète du `.md` + HTML ; règle « cabane/observatoire = signal de spot photo wildlife » |
 | 2026-11-30 | Inventaire matériel Lupo : taxonomie à 4 axes orthogonaux (famille · alimentation · saison · localisation), CSV canonique séparateur `;` | `LUPO/inventaire-materiel.csv` (40 items techniques) + `LUPO/inventaire-materiel-taxonomie.md` |
 | 2026-11-12 | SELPHY CP1300 : alimentation 12V du van — boost DC-DC 12V→24V retenu | Fiche + BOM dans `LUPO/TECHNIQUES/ELECTRICITE/selphy-cp1300-alimentation-12v.md` ; écartés 30V et 220V AC |
@@ -53,7 +58,7 @@ workspace PKA.
 ## TTD — Pending
 
 - [ ] **P2 · — · (Cigogne + Dobby)** Traiter 36 `skipped` (OCR échoué → vision forcée) + 9 `parked_routes` + 5 `rejected`
-- [ ] **P2 · — · (JC + Dobby)** Produire le **proto caisson A** (plan de découpe prêt : `meuble-banquette-v10-plan-decoupe-caisson-A.md`)
+- [ ] **P2 · — · (JC + Dobby)** Produire le **proto caisson A** (plan de découpe v11 prêt : `meuble-banquette-v11-plan-decoupe-caisson-A.md`)
 - [ ] **P2 · — · (JC + Dobby)** Maquette boîte vélo pliant → marquer axes/boîtier/chainring → valider encoches
 - [ ] **P2 · — · (JC + Dobby)** Compléter l'inventaire matériel : colonnes `localisation` + `saison`, puis les 8 familles non techniques (éclairage, chauffage/clim, cuisine, couchage, camping, outillage, sport, divers)
 
@@ -71,6 +76,12 @@ workspace PKA.
 ## TTD — Done (session 2026-12-05)
 
 - [x] 2026-12-05 · Plan de découpe caisson A créé (`meuble-banquette-v10-plan-decoupe-caisson-A.md`) — 12 profilés 2020 + 2 cornières U, 10 barres de 60 cm, kerf 3 mm pris dans la chute
+- [x] 2026-12-05 · Meuble banquette **v11** créé (profondeur 550 → 575 mm) + plan caisson A recalculé (`meuble-banquette-v11.md`, `meuble-banquette-v11-plan-decoupe-caisson-A.md`)
+- [x] 2026-12-05 · Nettoyage MEUBLE-BANQUETTE : v10 archivés (12 fichiers → `ARCHIVE/`), 43 fichiers antérieurs à v9 supprimés
+- [x] 2026-12-05 · Roadtrip Moselle : départ fixé au 13 déc. + section « Hiver » ajoutée
+- [x] 2026-12-05 · Roadtrip Moselle : délégué à une session Cigogne → fiche 8 nuits/hiver adoptée comme référence + fusion Haff Réimech (`moselle_koblenz_a_la_source.md`)
+- [x] 2026-12-05 · Roadtrip Moselle : carte Leaflet régénérée (16 waypoints) + **PDF partageable 9 pages** (`Moselle_roadtrip_fiche.pdf`) ; ARTEON périmés supprimés
+- [x] 2026-12-05 · Roadtrip Moselle **v2** : cadrage préalable (étape 0) → Cigogne (circuit en boucle, 8 nuits, JC + Dobby le chien) → OSRM/KML/carte/PDF (`Moselle_v2/`) ; **v1 effacée** ; routine Cigogne enrichie (étape 0 obligatoire + carte réelle OSRM + camping sauvage)
 
 ## TTD — Done (session 2026-11-30)
 
@@ -137,7 +148,7 @@ il ne faut pas compter les 590 entrées comme un arriéré.
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
-| 2026-12-05 | Plan de découpe caisson A (kerf 3 mm) + proto banquette prêt | `meuble-banquette-v10-plan-decoupe-caisson-A.md` |
+| 2026-12-05 | Meuble banquette **v11** (profondeur 575 mm) + plan de découpe caisson A recalculé | `meuble-banquette-v11.md`, `meuble-banquette-v11-plan-decoupe-caisson-A.md` |
 | 2026-12-04 | Roadtrip Moselle enrichi (zones protégées + spots nuit réserves) puis réécrit en « rythme libre » ; impression A4 (pka-print) | `moselle_koblenz_a_la_source.md` + 2 HTML |
 | 2026-12-02 | Canal Apple Photos (photos_pull.py) + mute Telegram + 17 lieux validés (737 → 754) | `scripts/photos_pull.py`, `validated_places/*2026-12-01*` |
 | 2026-11-30 | Inventaire matériel Lupo créé (CSV 40 items + taxonomie 15 familles / 4 axes) | `LUPO/inventaire-materiel.csv`, `LUPO/inventaire-materiel-taxonomie.md` |
