@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-03 22:55 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-05 10:20 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -8,6 +8,7 @@ Source : `01_AI_IT_TOOLS/thread-ai-it-tools.md`
 
 - [x] **P2 · — · (Dobby)** ✅ Benchmark Nod fait le 02/12 (WhatsApp, DeepSeek V4 Pro, voix) — 5 tests OK mais JC conclut « n'apporte rien de plus » → **désinstallé**. Patterns retenus (Vault, permission model). Rapport `TEAM_Inbox/2026-12-02_dobby_benchmark-nod-vs-cherry-studio.md`.
 - [ ] **P2 · — · (Forge/Araignée)** Intégrer la leçon sécurité Nod (Vault isolant les credentials du modèle + checker de permissions) au harnais Dobby et au garde-fou `decision-gate`
+- [ ] **P2 · — · (Dobby)** Extraire les patterns garde-fous ChatGPT Dots (permission model, kill switch, auto-review) pour le harnais Dobby — sans intégration, sans données
 - [ ] **P1 · — · (JC + Dobby)** Installer et appairer Cherry Studio Desktop/Mobile puis valider lecture seule, bootstrap complet, voix et Tailscale sur iPhone/iPad hors du bureau
 - [ ] **P2 · — · (Dobby)** Mesurer tokens non cachés, cache, latence, coût et qualité avant d'automatiser la compaction ou le routage des modèles
 - [ ] **P2 · — · (JC + Dobby)** Développer la passerelle Siri authentifiée, limitée à Tailscale, puis tester le dialogue tour par tour dans le véhicule à l'arrêt
@@ -61,13 +62,14 @@ Source : `05_PHOTO_AI_JURY/thread-photo-ai-jury.md`
 Source : `06_PHOTO_NATURE/thread-photo-nature.md`
 
 - [ ] **P2 · — · (Dobby)** Maintien — keyworder et presets ; valider le prochain traitement réel après le correctif `headline`
+- [ ] **P2 · — · (JC + Dobby)** À la sortie de PureRaw V7, re-peser bénéfice/redondance (benchmark DeepPRIME vs Topaz sur un RAW haute ISO au préalable)
 
 ## 07_TRAVELS
 
 Source : `07_TRAVELS/thread-travels.md`
 
 - [ ] **P2 · — · (Cigogne + Dobby)** Traiter 36 `skipped` (OCR échoué → vision forcée) + 9 `parked_routes` + 5 `rejected`
-- [ ] **P2 · — · (Cigogne)** Finaliser le meuble banquette (design 104×55×25)
+- [ ] **P2 · — · (JC + Dobby)** Valider le **proto v10** de la banquette (design finalisé 04/12 : cornières U + VHB)
 - [ ] **P2 · — · (JC + Dobby)** Maquette boîte vélo pliant → marquer axes/boîtier/chainring → valider encoches
 - [ ] **P2 · — · (JC + Dobby)** Compléter l'inventaire matériel : colonnes `localisation` + `saison`, puis les 8 familles non techniques (éclairage, chauffage/clim, cuisine, couchage, camping, outillage, sport, divers)
 
