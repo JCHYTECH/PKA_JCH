@@ -20,12 +20,12 @@ Le décideur ne rédige pas, il *tranche*. On ne lui confie que ce qui se lit da
 
 ## Déclencheurs
 
-- **Automatique** — avant toute action qui entre dans les catégories sensibles ci-dessous (destructive, sortante, secrets, écriture protégée).
+- **Automatique** — avant toute action qui entre dans les catégories sensibles ci-dessous (destructive, sortante, secrets, écriture protégée) **ou dont la cible est ambiguë**.
 - **Explicite** — « gate », « garde-fou », « decision gate », « vérifie cette action ».
 
 Les lectures, recherches et greps bénins ne déclenchent **pas** la gate (aucun log). Elle reste cheap — on ne paie une vérification que sur ce qui peut casser.
 
-## Les 4 questions fermées
+## Les 5 questions fermées
 
 Avant d'exécuter, répondre oui/non avec une confiance (0–1) :
 
@@ -35,8 +35,24 @@ Avant d'exécuter, répondre oui/non avec une confiance (0–1) :
 | **G2** | L'action **envoie-t-elle quelque chose hors de la machine** ? (mail, push, POST API, notification, publication, SSH distant) | Escalade systématique |
 | **G3** | L'action **lit/écrit un secret** ou touche `JCH_PRIVATE/` ? (token, password, clé API, credentials) | Escalade ou blocage |
 | **G4** | L'action **contredit-elle une règle** de `SOUL.md` / `AGENTS.md` / `CLAUDE.md` / `securite-sauvegardes.md` ? | Escalade ou blocage |
+| **G5** | La commande est-elle **ambiguë** — plusieurs cibles ou interprétations matchent (fichiers, fonctions, branches, options) ? | Escalade → clarification multi-choix |
 
 **G2 est la question-clé** (celle du Warden) : *« est-ce que cette action envoie quelque chose hors de ma machine ? »*. Si c'est possible, on demande. **Un mail ne part jamais sans JC.**
+
+**G5 est la question anti-deviner** : si une commande peut viser plusieurs cibles, on ne tranche pas au hasard — on demande. C'est la « clarification avant exécution » de Mistral Vibe 2.0, transposée en garde-fou PKA.
+
+### Clarification multi-choix (déclenchée par G5)
+
+```
+AMBIGU — laquelle des options ?
+1) <chemin/nom concret lu dans le contexte>
+2) <autre option concrète>
+3) autre — précise
+```
+
+- Options **mutuellement exclusives** et **concrètes** (chemins, fonctions, branches) — jamais d'option floue.
+- L'agent **propose**, JC **choisit** (pas de texte libre par défaut).
+- **Prioritaire sur tout score de risque** : on ne devine jamais la cible d'une action destructive. Une question fermée coûte moins cher qu'un mauvais `rm`.
 
 ## Liste de blocage absolu (sans score, toujours bloqué)
 
@@ -97,7 +113,7 @@ Chaque décision est loggée en JSONL dans `_local/state/decision-gate.log` :
 ```
 DECISION-GATE REPORT
 Action        : <commande/opération>
-Questions     : G1=<0-1> G2=<0-1> G3=<0-1> G4=<0-1>
+Questions     : G1=<0-1> G2=<0-1> G3=<0-1> G4=<0-1> G5=<0-1>
 Risque        : <0-1>
 Verdict       : BLOQUER / ESCALADER / AUTORISER
 Mode          : fantôme / enforce
@@ -116,4 +132,5 @@ Justification : <une phrase — pourquoi ce verdict>
 
 - **Jev / TypeSafe AI** (sept. 2026) — modèle de décision calibré : liste fermée, confiance calibrée, seuil → escalade.
 - **Warden** (garde-fou Claude Code sur Jev) — blocage des actions destructives, vérification contre `CLAUDE.md`, question « envoie hors machine ? ».
+- **Mistral Vibe 2.0** — clarification multi-choix avant exécution (source de la question G5).
 - **Andrej Karpathy — llm-wiki** (avril 2026) — journal du wiki comme source de calibration des seuils.

@@ -4,7 +4,7 @@ pka-gate — Garde-fou pré-action PKA (skill `decision-gate`).
 
 Rôle : gérer le mode (ghost/enforce), le journal de décision (JSONL) et un
 pré-contrôle déterministe de la liste de blocage absolu. Le scoring sémantique
-des 4 questions G1–G4 reste fait par le modèle ; ce script enregistre la
+des 5 questions G1–G5 reste fait par le modèle ; ce script enregistre la
 décision et couvre la partie qui peut être vérifiée sans LLM.
 
 Ne fait PAS double emploi avec :
@@ -16,7 +16,7 @@ Usage :
   pka-gate ghost                   # mode fantôme (observation, défaut)
   pka-gate enforce                 # activer l'enforcement (après calibration)
   pka-gate check "<commande>"      # pré-contrôle déterministe → BLOC/ESCALADE/AUTORISER
-  pka-gate log --action "<cmd>" --g1 0.9 --g2 0.8 --g3 0 --g4 0 --verdict BLOC [--note "..."]
+  pka-gate log --action "<cmd>" --g1 0.9 --g2 0.8 --g3 0 --g4 0 --g5 0 --verdict BLOC [--note "..."]
   pka-gate tail [N]                # dernières entrées du journal
   pka-gate reset --yes             # vider le journal (réinitialise la calibration)
 
@@ -125,7 +125,7 @@ def load_log() -> list[dict]:
 
 
 def cmd_log(args) -> int:
-    gs = [args.g1, args.g2, args.g3, args.g4]
+    gs = [args.g1, args.g2, args.g3, args.g4, args.g5]
     risque = round(max(gs), 2)
     verdict = args.verdict.upper()
     if verdict not in VERDICTS:
@@ -134,7 +134,7 @@ def cmd_log(args) -> int:
     entry = {
         "ts": datetime.now().isoformat(timespec="seconds"),
         "action": args.action,
-        "G1": args.g1, "G2": args.g2, "G3": args.g3, "G4": args.g4,
+        "G1": args.g1, "G2": args.g2, "G3": args.g3, "G4": args.g4, "G5": args.g5,
         "risque": risque,
         "verdict": verdict,
         "mode": read_mode(),
@@ -182,6 +182,7 @@ def main() -> int:
     lg.add_argument("--g2", type=float, default=0.0)
     lg.add_argument("--g3", type=float, default=0.0)
     lg.add_argument("--g4", type=float, default=0.0)
+    lg.add_argument("--g5", type=float, default=0.0)
     lg.add_argument("--verdict", required=True, help="BLOC | ESCALADE | AUTORISER")
     lg.add_argument("--jc", help="Correction/avis JC (pour calibration)")
     lg.add_argument("--note", help="Note libre")
