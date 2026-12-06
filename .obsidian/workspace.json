@@ -52,6 +52,20 @@
             }
           },
           {
+            "id": "c57739ee1c15c473",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://www.supermagnete.be/eng/protective-rubber-caps-for-magnets/rubber-discs-self-adhesive-20mm_M-SIL-20",
+                "title": "Rubber discs silicone discs self-adhesive Ø 20 mm",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "Rubber discs silicone discs self-adhesive Ø 20 mm"
+            }
+          },
+          {
             "id": "0e16d488059e738c",
             "type": "leaf",
             "state": {
@@ -94,20 +108,6 @@
             }
           },
           {
-            "id": "d7fd55cff70bcbd6",
-            "type": "leaf",
-            "state": {
-              "type": "webviewer",
-              "state": {
-                "url": "https://document.technique-achat.com/FATH/TALOQ_AIM1_schema.webp",
-                "title": "TALOQ_AIM1_schema.webp (450×113)",
-                "mode": "webview"
-              },
-              "icon": "globe-2",
-              "title": "TALOQ_AIM1_schema.webp (450×113)"
-            }
-          },
-          {
             "id": "1ab086c35be2951d",
             "type": "leaf",
             "state": {
@@ -121,7 +121,8 @@
               "title": "Commande terminée | METALXACT"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       },
       {
         "id": "b9ae44f7e892571c",
@@ -382,7 +383,7 @@
       "column-explorer:Column Explorer": false
     }
   },
-  "active": "ddc1e970b8e5aa4a",
+  "active": "c57739ee1c15c473",
   "lastOpenFiles": [
     "JCH_Inbox/03_PROJECTS/07_TRAVELS/LUPO/TECHNIQUES/MEUBLE-BANQUETTE/meuble-banquette-v11-plan-decoupe-caisson-BC.md",
     "wiki/Daily/2026/12/2026-12-06-harnais-engineering-2-0-veille-revue-audit-mcp-scoping.md",
