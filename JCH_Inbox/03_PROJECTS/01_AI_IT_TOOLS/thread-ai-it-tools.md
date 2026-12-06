@@ -1,7 +1,7 @@
 # Thread — AI_IT_TOOLS
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-12-05 — transcript ChatGPT Dots analysé → pas d'application (risque sécurité) ; patterns garde-fous à étudier
+> **Dernière mise à jour** : 2026-12-06 — veille IA coût/puissance + purge Honcho (21 insights validés) + cartographie leviers + automation veille
 > **Statut** : 🟢 actif
 
 ---
@@ -40,6 +40,8 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-12-06 | **Veille élargie aux leviers coût/puissance + 2 champs libres + automation** — 6 leviers (serving, ternaire/MatMul-free, silicium, distillation, quantisation, test-time), 3 fiches dans TEAM_Inbox, automation hebdo `veille-champs-libres-ia` | Demandé par JC ; cf. `TEAM_Inbox/2026-12-06_dobby_veille-efficacite-cout-puissance.md` |
+| 2026-12-06 | **Purge Honcho + USER.md** — 9 doublons → rejected, 21 insights validés (JC rejette id 23), 18 lignes appliquées à USER.md | Protocole Honcho ; « purge d'abord » puis « 23 à rejeter » |
 | 2026-12-05 | **Pas d'application ChatGPT Dots (risque sécurité)** — agents autonomes OpenAI écartés : mémoire opaque non supprimable, prompt injection, verrou fournisseur. On retient 2 patterns (garde-fous par permission, kill switch + auto-review) pour le harnais Dobby | Analyse transcript (`TEAM_Inbox/2026-12-05_dobby_analyse-transcript-chatgpt-dots.md`) ; cohérent avec la leçon Nod du 02/12 |
 | 2026-12-02 | **Nod (n8n) = référence d'architecture du Dobby mobile** — agent personnel open source (Apache 2.0), self-hosted, frontend WhatsApp/Telegram, BYO-model, et **Vault** isolant les credentials du modèle (anti prompt-injection) | Analyse transcript Nod (`TEAM_Inbox/2026-12-02_dobby_analyse-transcript-nod-n8n.md`) ; pattern réutilisable pour Cherry Studio/Tailscale/passerelle Siri et le garde-fou `decision-gate` |
 | 2026-12-02 | **Nod désinstallé** — benchmark 5 tests OK (WhatsApp + DeepSeek V4 Pro, voix STT/WAV) mais verdict JC « n'apporte rien de plus » que Dobby + Cherry Studio → désinstallation complète (app + VM Lima + données). On retient les 2 patterns (Vault, permission model) pour le harnais | Rapport `TEAM_Inbox/2026-12-02_dobby_benchmark-nod-vs-cherry-studio.md` |
@@ -93,9 +95,14 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 - [ ] **P1 · — · (JC)** Réserver l'IP de l'EPSON ET-8550 en DHCP (actuellement .75, instable .65→.71→.75) pour stabiliser la file d'impression réseau
 - [x] **P1 · Graph + transfert arteon.be CLOS · (JC + Dobby)** ✅ Connexion Graph lecture seule validée ; doublons supprimés (Roman Dillen) ; transfert arteon.be → Gmail actif (copie conservée côté arteon.be), testé le 24/11
 - [x] **P2 · Yahoo → Gmail CLOS · (JC + Dobby)** ✅ `jc_havaux@yahoo.com` ajouté à Gmail (OAuth ShuttleCloud), import en tâche de fond (~3 600 mails, jusqu'à 2 j) ; fréquence auto (pas de réglage manuel OAuth) ; 2FA + mot de passe renouvelés ; email jchytech.be retiré (forwarde vers arteon.be).
+- [ ] **P2 · — · (Dobby)** Repropose les 2 insights Honcho `stored` (id 16 délégation technique, 17 rapport état physique) quand ils auront mûri
+- [ ] **P2 · — · (Dobby)** Veille M4 : suivre la publication des poids + un index tierce AA/Vals croisant M4 vs DeepSeek V4 Pro avant toute réévaluation d'adoption
 
 ## TTD — Done
 
+- [x] 2026-12-06 · Purge Honcho : 9 doublons → rejected, 21 insights validés (+1 rejeté id 23), 18 lignes appliquées à USER.md
+- [x] 2026-12-06 · 3 fiches de veille écrites dans TEAM_Inbox/ (MiniMax M4, efficacité coût/puissance, cartographie leviers + statut boursier)
+- [x] 2026-12-06 · Automation hebdo `veille-champs-libres-ia` créée (silicium ternaire + budget raisonnement)
 - [x] 2026-12-04 · bin/pka-print : force A4 (papersize=a4 + force_a4 Ghostscript sur PDF entrants) — tout PDF ré-encodé A4 avant impression
 - [x] 2026-12-04 · Défaut papier EPSON ET-8550 passé en A4 (lpoptions media=A4 sur 3 files) ; vérif IPP : media-default = iso_a4_210x297mm
 - [x] 2026-12-02 · Pipeline email simplifié : archivage `gmail_imap_fetch`/`gmail_imap_processor` + `email_imports` + `email_routing.json` ; `gmail_common.py` extrait ; gateway réparé (import, OUTPUT_ROOT→email_triage, +unsubscribe, mark_read_archive)
@@ -116,6 +123,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-12-06 | Veille IA large spectre : MiniMax M4 → 6 leviers coût/puissance → cartographie sociétés + statut boursier (CBRS/0100.HK/2513.HK) + automation veille ; purge Honcho (21 validés, 9 purgés, USER.md +18 lignes) | `TEAM_Inbox/2026-12-06_dobby_veille-minimax-m4.md`, `TEAM_Inbox/2026-12-06_dobby_veille-efficacite-cout-puissance.md`, `TEAM_Inbox/2026-12-06_dobby_cartographie-leviers-efficacite.md` |
 | 2026-12-05 | Transcript ChatGPT Dots analysé → pas d'application (sécurité : mémoire opaque, prompt injection, verrou fournisseur) ; patterns garde-fous à étudier | `TEAM_Inbox/2026-12-05_dobby_analyse-transcript-chatgpt-dots.md` |
 | 2026-12-04 | Impression A4 : pka-print (papersize + Ghostscript) + défaut EPSON A4 | `bin/pka-print` |
 | 2026-12-02 | Benchmark Nod (n8n) sur M5 : canal WhatsApp + DeepSeek V4 Pro, 5 tests OK (recherche exacte, rappel programmé, mémoire), verdict « complément pas remplacement » ; découverte HAOS 18.5 (CVE-2026-98432) → TTD IOT | `TEAM_Inbox/2026-12-02_dobby_benchmark-nod-vs-cherry-studio.md` |

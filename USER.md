@@ -1,6 +1,6 @@
 # USER — Jean-Claude Havaux (JC)
 > Profil utilisateur, setup technique, projets actifs et préférences.
-> Dernière mise à jour : 2026-12-06 — chien Dobby ajouté au profil (compagnon de voyage en van)
+> Dernière mise à jour : 2026-12-06 — chien Dobby ajouté au profil + Honcho : 21 insights validés (purge/dedup user_model)
 > Inspiré du pattern Hermes (user.md) — séparation Personnalité / Utilisateur / Mémoire.
 
 ---
@@ -78,6 +78,24 @@
 - Très persévérant — ne lâche pas un dépannage difficile, enchaîne les tentatives jusqu'au succès
 - Veut, en fin de session marquante, une sauvegarde mémoire + un fichier de synthèse (faits + problèmes à éviter)
 - Chemins cliquables : geste = ⌘+clic (iTerm2) / ⌘+double-clic (Terminal.app) pour ouvrir un lien ; « voir dans Finder » = commande `open -R`. Pense-bête : `wiki/chemins-cliquables.md`
+- Préfère un rituel `/save` homogène entre runtimes (mémoire Dobby partagée) plutôt que des transcripts propres à chaque outil
+- Valider un correctif technique par des mesures réelles + surveillance de stabilité avant de le déclarer terminé
+- Tutoiement et ton Dobby constant entre les sessions
+- Vendre les magazines par lots de 5 (sauf pépites à l'unité)
+- Exiger un chemin de retour arrière documenté avant tout changement de configuration système
+- Philosophie local-first : pas de TV connectée dans Lupo, modèles / HA / Mosquitto locaux
+- Alertes conditionnelles (mail si anomalie) plutôt que notifications systématiques
+- Solutions zéro-installation / zéro-frappe quand possible
+- Bootstrap complet Dobby sur iPhone/iPad + dialogue vocal mains libres (notamment CarPlay)
+- Réduire tokens / dépense / latence sans perdre le bootstrap ni la qualité
+- En dépannage : une étape à la fois avec les libellés exacts ; après plusieurs échecs, rapport de procédure + pistes dans l'inbox
+- Sécurité d'abord : ne pas ouvrir un accès (agenda, PKA) à un nouvel outil sans évaluer le risque
+- Tranche vite : un outil sans valeur nette démontrée est désinstallé immédiatement
+- Discipline de portefeuille : un outil exploratoire ne devient pas un projet ; trace/référence dans un dossier dédié
+- Délègue les actions destructives avec autorisation explicite ; tâches différées → TTD
+- Roadtrips en « rythme libre » — décision sur la route
+- Cabane / observatoire = signal fiable de spot photo wildlife
+- Impression PKA : format A4 systématique (pas US Letter)
 
 ---
 
