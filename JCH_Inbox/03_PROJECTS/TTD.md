@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-06 13:26 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-06 16:34 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -72,7 +72,6 @@ Source : `06_PHOTO_NATURE/thread-photo-nature.md`
 Source : `07_TRAVELS/thread-travels.md`
 
 - [ ] **P2 · — · (Cigogne + Dobby)** Traiter 36 `skipped` (OCR échoué → vision forcée) + 9 `parked_routes` + 5 `rejected`
-- [ ] **P2 · — · (JC + Dobby)** Produire le **proto caisson A** (plan de découpe v11 prêt : `meuble-banquette-v11-plan-decoupe-caisson-A.md`)
 - [ ] **P2 · — · (JC + Dobby)** Maquette boîte vélo pliant → marquer axes/boîtier/chainring → valider encoches
 - [ ] **P2 · — · (JC + Dobby)** Compléter l'inventaire matériel : colonnes `localisation` + `saison`, puis les 8 familles non techniques (éclairage, chauffage/clim, cuisine, couchage, camping, outillage, sport, divers)
 

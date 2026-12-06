@@ -1,7 +1,7 @@
 # Thread — AI_IT_TOOLS
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-12-06 — harnais engineering 2.0 : veille + revue P1/P2/P3 + audit MCP (scoping) + 3 règles SOUL + pin YOLO
+> **Dernière mise à jour** : 2026-12-06 — QC unifié `bin/pka-qc` + remédiation sécurité (purge historique Tavily + gh-pages fermée) + transcript Harnais (18 skills enrichis)
 > **Statut** : 🟢 actif
 
 ---
@@ -40,6 +40,9 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-12-06 | **Purge historique + remédiation sécurité** — clé Tavily exposée (`mcp_registry.json` suivi git) + gh-pages publiait tout le dépôt → rotation, détachement secrets (`.gitignore`), `pages.yml`→`site`, purge `git filter-repo` (vérifié : 0 secret remote, 404 public) | Veille web 4 sous-agents ; plan `TEAM_Inbox/2026-12-05_dobby_alerte-securite-exposition-secrets.md` |
+| 2026-12-06 | **`bin/pka-qc`** — contrôle qualité unifié (vault/system/mcp/ttd → score 0-100 + journal JSONL de benchmarking) ; corrections QC → score 70→100 | Demande JC « unifier QC pour efficacité + traçabilité » |
+| 2026-12-06 | **Règle description d'outil = contrat de décision** (prompt, pas doc) + 18 descriptions de skills enrichies (« quand ne pas s'en servir / quoi préférer ») | Transcript « Le Harnais » (Projets IA) ; règle `SOUL.md` |
 | 2026-12-06 | **Scoping MCP validé** — 11 serveurs → 5 noyau + 6 à la demande, clés supprimer/pousser/fusionner masquées (`~/.deepseek/mcp.json`) | JC valide ; cf. `TEAM_Inbox/2026-12-06_dobby_audit-mcp-scoping.md` |
 | 2026-12-06 | **Critère de mort des veilles** — « un radar, pas un abonnement » : compteur semaines sans action, arrêt à 3 | JC valide ; règle `SOUL.md` |
 | 2026-12-06 | **Pin YOLO persistant** (`mode = "yolo"` dans config.toml) — fin des décrochages en Plan | Diagnostic config ; JC « yolo ok » |
@@ -132,6 +135,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-12-06 | QC unifié (bin/pka-qc) + remédiation sécurité (rotation Tavily, détachement secrets, purge historique, gh-pages fermée) + transcript Harnais (règle description=contrat + 18 skills) | `bin/pka-qc`, `scripts/purge_secret_history.sh`, `TEAM_Inbox/2026-12-05_dobby_alerte-securite-exposition-secrets.md`, `TEAM_Inbox/2026-12-06_dobby_analyse-transcript-harnais-agent.md` |
 | 2026-12-06 | Harnais engineering 2.0 : analyse transcript → revue P1/P2/P3 → veille harnais (MCP stateless, compaction proactive) → audit MCP + scoping (5 noyau) → 3 règles SOUL + pin YOLO | `TEAM_Inbox/2026-12-06_dobby_analyse-transcript-harnais-engineering-2.0.md`, `TEAM_Inbox/2026-12-06_dobby_revue-harnais-engineering-2.0.md`, `TEAM_Inbox/2026-12-06_dobby_veille-harnais-engineering.md`, `TEAM_Inbox/2026-12-06_dobby_audit-mcp-scoping.md` |
 | 2026-12-06 | Veille IA large spectre : MiniMax M4 → 6 leviers coût/puissance → cartographie sociétés + statut boursier (CBRS/0100.HK/2513.HK) + automation veille ; purge Honcho (21 validés, 9 purgés, USER.md +18 lignes) | `TEAM_Inbox/2026-12-06_dobby_veille-minimax-m4.md`, `TEAM_Inbox/2026-12-06_dobby_veille-efficacite-cout-puissance.md`, `TEAM_Inbox/2026-12-06_dobby_cartographie-leviers-efficacite.md` |
 | 2026-12-05 | Transcript ChatGPT Dots analysé → pas d'application (sécurité : mémoire opaque, prompt injection, verrou fournisseur) ; patterns garde-fous à étudier | `TEAM_Inbox/2026-12-05_dobby_analyse-transcript-chatgpt-dots.md` |

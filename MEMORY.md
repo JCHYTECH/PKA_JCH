@@ -1,6 +1,8 @@
 # MEMORY — PKA_JCH
 > Connaissances accumulées, décisions, chronologie des événements.
-> Dernière mise à jour : 2026-12-05 — Alerte sécurité : clé Tavily exposée + gh-pages publie le dépôt
+> Dernière mise à jour : 2026-12-06 — Purge d'historique FAITE (secrets retirés du remote) + gh-pages fermée
+
+- [2026-12-06] [Sécurité — purge historique FAITE] : purge `git filter-repo` exécutée (clone miroir → `--replace-text` → `push --mirror --force` → resync local). **Vérifié** : remote `main` = 0 secret (tvly-, sk-, `Dobby2026!`, `30d34d25594d3617`) ; publication publique fermée — `jchytech.github.io/PKA_JCH/mcp_registry.json` et `/MEMORY.md` → **HTTP 404**. Historique réécrit (nouveaux SHAs → les autres clones devront re-cloner). Reste à JC : rotation **AP van `30d34d25594d3617`** (toujours valide) et **M1 `5443`** (conservé par décision). Outil : `scripts/purge_secret_history.sh` + `_local/purge-secrets.txt` (gitignoré).
 
 - [2026-12-05] [Sécurité — exposition secrets + gh-pages] : la veille web (4 sous-agents) a révélé 2 failles critiques **vérifiées** — (1) clé Tavily en clair dans `JCH_Inbox/99_SYSTEM/mcp_registry.json` (fichier suivi git → dans l'historique, commit 05dd365) ; (2) `pages.yml` publie le dépôt **entier** sur `jchytech.github.io/PKA_JCH` (`publish_dir: '.'`), exposant MEMORY.md, `_local/network-hosts.json`, `_local/state/gateway_state.json` et la clé. `JCH_PRIVATE/` et `TEAM/team.db` non exposés (✅). Clé Tavily considérée **compromise** → rotation par JC requise, puis purge historique (git filter-repo + force-push) et durcissement `.gitignore`/`pages.yml` sur validation. Plan : `TEAM_Inbox/2026-12-05_dobby_alerte-securite-exposition-secrets.md`. Par ailleurs : corrections QC appliquées (permissions auto-heal, backup, pointers, todo) → `bin/pka-qc` 70 → 100.
 
