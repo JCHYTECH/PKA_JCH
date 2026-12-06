@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updated": "2026-11-24",
+  "updated": "2026-12-01",
   "source_doc": "docs/system/models-reference.md",
   "note": "SOURCE UNIQUE du routage modèles PKA (consolidée : absorbe l'ex-scripts/model_config.json). Le modèle est interchangeable ; ce fichier déclare quel modèle faire tourner pour quel type de tâche, avec fallback, ET la config de connexion de chaque provider. Les clés API ne sont PAS stockées ici — seulement key_env/key_file (les valeurs sont dans ~/.config/pka-jch/).",
   "providers": {
@@ -11,9 +11,9 @@
     "openrouter": { "kind": "cloud", "base_url": "https://openrouter.ai/api/v1", "key_file": "~/.config/pka-jch/openrouter_key.txt", "desc": "OpenRouter — Qwen/Kimi/backup" },
     "nvidia": { "kind": "cloud", "base_url": "https://integrate.api.nvidia.com/v1", "key_env": "NVIDIA_API_KEY", "key_file": "~/.config/pka-jch/nvidia_key.txt", "desc": "NVIDIA NIM" },
     "kimi": { "kind": "cloud", "base_url": "https://api.moonshot.ai/v1", "key_file": "~/.config/pka-jch/kimi_key.txt", "desc": "Moonshot Kimi" },
-    "ollama": { "kind": "local", "host": "127.0.0.1:11434", "base_url": "http://localhost:11434/v1", "api_key": "ollama", "desc": "Ollama local M5 (automations)" },
+    "ollama": { "kind": "local", "host": "127.0.0.1:11434", "base_url": "http://localhost:11434/v1", "api_key": "ollama", "desc": "Ollama local M5 — embeddings (nomic-embed-text)" },
     "ollama-m1": { "kind": "local", "host": "100.73.212.110:11434", "desc": "Ollama M1 headless (Tailscale)" },
-    "ollama-m5": { "kind": "local", "host": "127.0.0.1:11434", "desc": "Ollama M5 (this machine)" }
+    "ollama-m5": { "kind": "local", "host": "127.0.0.1:11434", "desc": "Ollama M5 — embeddings uniquement" }
   },
   "models": [
     { "id": "deepseek-v4-flash", "provider": "deepseek", "role": "quotidien", "ctx": "1M", "tags": ["rapide", "general", "code-js-ts", "backup"], "usage": "Quotidien principal — tout usage général" },
@@ -32,8 +32,7 @@
     { "id": "mistral-nemo:latest", "provider": "ollama-m1", "role": "francais-natif", "ctx": "32K", "tags": ["francais", "juridique", "reglementaire", "local"], "usage": "Contrats Vetalyx, rédaction FR, réglementaire" },
     { "id": "phi4:latest", "provider": "ollama-m1", "role": "scientifique", "ctx": "32K", "tags": ["scientifique", "medical", "bio", "local"], "usage": "Diagnostics, bio, analyses IVDR" },
     { "id": "mxbai-embed-large", "provider": "ollama-m1", "role": "embedding", "ctx": "n/a", "tags": ["embedding", "rag", "local"], "usage": "Embeddings — RAG local, recherche sémantique docs" },
-    { "id": "qwen3.6:latest", "provider": "ollama-m5", "role": "general-local-m5", "ctx": "32K", "tags": ["general", "local", "m5"], "usage": "Usage M5 sans réseau" },
-    { "id": "gemma4:latest", "provider": "ollama-m5", "role": "leger-local-m5", "ctx": "8K", "tags": ["leger", "local", "m5"], "usage": "Alternative locale rapide" },
+    { "id": "nomic-embed-text", "provider": "ollama", "role": "embedding-local", "ctx": "n/a", "tags": ["embedding", "rag", "local", "m5"], "usage": "Embeddings RAG local M5 (recherche sémantique mémoire)" },
     { "id": "gpt-6.1-sol", "provider": "openai", "role": "general-cloud", "ctx": "128K", "tags": ["general", "cloud", "raisonnement"], "usage": "GPT-6.1 Sol — généraliste cloud (launcher OpenAI)" },
     { "id": "kimi-k3", "provider": "kimi", "role": "general-cloud", "ctx": "128K", "tags": ["general", "cloud", "chinois", "traduction"], "usage": "Kimi K3.1 Pro — Moonshot (launcher Kimi)" }
   ],
@@ -56,13 +55,13 @@
   ],
   "routing_default": { "primary": "deepseek-v4-flash", "fallback": ["deepseek-v4-pro"] },
   "automations": {
-    "journal": { "provider": "ollama", "model": "gemma3:27b" },
-    "retro": { "provider": "ollama", "model": "gemma3:27b" },
+    "journal": { "provider": "anthropic", "model": "claude-sonnet-5-5" },
+    "retro": { "provider": "anthropic", "model": "claude-sonnet-5-5" },
     "weekly_report": { "provider": "anthropic", "model": "claude-sonnet-5-5" },
     "email_digest": { "provider": "anthropic", "model": "claude-haiku-5-5" },
     "telegram_bot": { "provider": "anthropic", "model": "claude-sonnet-5-5" },
-    "skill_write": { "provider": "ollama", "model": "gemma3:27b" },
-    "skill_search": { "provider": "ollama", "model": "gemma3:27b" },
+    "skill_write": { "provider": "anthropic", "model": "claude-sonnet-5-5" },
+    "skill_search": { "provider": "anthropic", "model": "claude-sonnet-5-5" },
     "nvidia": { "provider": "nvidia", "model": "deepseek-v4-pro" }
   },
   "automation_default": { "provider": "anthropic", "model": "claude-sonnet-5-5" }

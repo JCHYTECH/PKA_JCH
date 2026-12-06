@@ -1,6 +1,6 @@
 ---
 name: decouvertes-to-planner
-description: Convertir les fiches DÉCOUVERTES (spots_van/, validated_places/) en JSON importable par Lupo Planner. Déclencher sur "mets les découvertes dans le planner", "export planner", "sync découvertes planner".
+description: Convertir les fiches DÉCOUVERTES (spots_van/, validated_places/) en JSON importable par Lupo Planner. Déclencher sur "mets les découvertes dans le planner", "export planner", "sync découvertes planner". — Ne pas utiliser pour extraire des lieux depuis des screenshots ou Telegram (création des fiches) ; préférer pka-decouvertes.
 ---
 
 # Skill — decouvertes-to-planner

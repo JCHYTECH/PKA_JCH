@@ -1,6 +1,6 @@
 ---
 name: pka-decouvertes
-description: Pipeline PKA DÉCOUVERTES — identifier des lieux depuis des screenshots (inbox SITES/) ou des messages Telegram, et générer des fiches mémoire Obsidian. Deux modes : "decouvertes inbox" (screenshots dans 00_INBOX/SITES/) et "decouvertes telegram" (groupe DÉCOUVERTES). Déclencher sur "decouvertes inbox", "traite les screenshots SITES", "decouvertes telegram", "identifie les lieux", "analyse les decouvertes".
+description: Pipeline PKA DÉCOUVERTES — identifier des lieux depuis des screenshots (inbox SITES/) ou des messages Telegram, et générer des fiches mémoire Obsidian. Deux modes : "decouvertes inbox" (screenshots dans 00_INBOX/SITES/) et "decouvertes telegram" (groupe DÉCOUVERTES). Déclencher sur "decouvertes inbox", "traite les screenshots SITES", "decouvertes telegram", "identifie les lieux", "analyse les decouvertes". — Ne pas utiliser pour exporter des fiches déjà validées vers le planner ; préférer decouvertes-to-planner.
 ---
 
 # pka-decouvertes — Identifier des lieux et les mettre en mémoire

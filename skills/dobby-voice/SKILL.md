@@ -1,6 +1,6 @@
 ---
 name: dobby-voice
-description: Interface vocale de Dobby — dictée (Whisper) et conversation native (Gemini Live, voix Ursa). Déclencher sur "dictée", "transcris", "voix", "parle à Dobby", "conversation vocale".
+description: Interface vocale de Dobby — dictée (Whisper) et conversation native (Gemini Live, voix Ursa). Déclencher sur "dictée", "transcris", "voix", "parle à Dobby", "conversation vocale". — Ne pas utiliser pour analyser une transcription déjà écrite ou décortiquer un long audio ; préférer analyse-transcript.
 ---
 
 # Skill — dobby-voice

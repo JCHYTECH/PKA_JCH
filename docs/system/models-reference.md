@@ -1,6 +1,6 @@
 # Models Reference — PKA_JCH
 
-> Derniere mise a jour : 2026-11-24 (pointer vers le routage machine-readable)
+> Derniere mise a jour : 2026-12-01 (pointer vers le routage machine-readable)
 > Reference complete des modeles LLM disponibles, classes par type, avec forces et cas d'usage.
 >
 > ⚠️ **Source machine-readable** : `docs/system/models-routing.json` (routage actif,
@@ -24,12 +24,15 @@
 | `phi4:latest` | 9.1 GB | Scientifique/medical | Diagnostics, bio, analyses IVDR | Vetalyx |
 | `mxbai-embed-large` | 669 MB | Embeddings | RAG local, recherche semantique docs projets | Tous |
 
-### M5 Ollama (Mac M5)
+### M5 Ollama (Mac M5) — embeddings uniquement
+
+> Décision 2026-12-01 : les modèles LLM locaux M5 (`qwen3.6`, `gemma4`) sont retirés.
+> Sur 16 Go de RAM, raisonnement/vision/extraction partent au cloud. Ollama M5 ne sert
+> plus qu'aux **embeddings** pour le RAG local.
 
 | Modele | Taille | Force | Usage | Projets |
 |---|---|---|---|---|
-| `qwen3.6:latest` | 23 GB | Generaliste local | Usage M5 sans reseau | Tous |
-| `gemma4:latest` | 9.6 GB | Google leger | Alternative locale rapide | Tous |
+| `nomic-embed-text` | 0.27 Go | Embeddings légers | RAG local, recherche sémantique mémoire | Tous |
 
 ---
 

@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAC_FILE = ROOT / "_local" / "m1-mac"
-TS_IP = "100.73.212.110"
+TS_IP = "MacBook-Pro-de-M1.local"
 M1_USER = "m1"
 PORT_SSH = 22
 
@@ -115,7 +115,7 @@ def tcp_open(ip: str, port: int = PORT_SSH, timeout: float = 0.35) -> bool:
         return s.connect_ex((ip, port)) == 0
 
 
-def mdns_ip(name: str = "m1-llm.local") -> str | None:
+def mdns_ip(name: str = "MacBook-Pro-de-M1.local") -> str | None:
     """Résout le nom Bonjour de M1 (fonctionne en link-local, sans routeur)."""
     out = run(["ping", "-c", "1", "-W", "2000", name], timeout=6)
     m = re.search(r"\((\d+\.\d+\.\d+\.\d+)\)", out)
@@ -173,11 +173,11 @@ def main() -> int:
     if bonjour:
         print(f"✓ M1 visible en Bonjour : {bonjour}")
         if tcp_open(bonjour) or ssh_ok(bonjour):
-            print(f"  → ssh {M1_USER}@{bonjour}   (ou ssh {M1_USER}@m1-llm.local)")
+            print(f"  → ssh {M1_USER}@{bonjour}   (ou ssh {M1_USER}@MacBook-Pro-de-M1.local)")
             print("  → enchaîne : bin/m1-rearm")
             return 0
     else:
-        print("· pas de réponse Bonjour (m1-llm.local)")
+        print("· pas de réponse Bonjour (MacBook-Pro-de-M1.local)")
 
     if not args.scan_only:
         mac = resolve_mac(args.mac)

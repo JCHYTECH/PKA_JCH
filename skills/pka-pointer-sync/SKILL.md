@@ -1,6 +1,6 @@
 ---
 name: pka-pointer-sync
-description: Resynchroniser les fichiers pointers PKA ([[Claude]].md, AGENTS.md, GEMINI.md, DEEPSEEK.md) après un changement d'équipe ou de structure. Déclencher sur "mets à jour les pointers", "l'équipe a changé", "synchronise les fichiers système".
+description: Resynchroniser les fichiers pointers PKA ([[Claude]].md, AGENTS.md, GEMINI.md, DEEPSEEK.md) après un changement d'équipe ou de structure. Déclencher sur "mets à jour les pointers", "l'équipe a changé", "synchronise les fichiers système". — Ne pas utiliser pour documenter une décision d'architecture ; préférer wildnexus-adr.
 ---
 
 # Skill — pka-pointer-sync

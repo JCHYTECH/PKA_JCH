@@ -1,6 +1,6 @@
 ---
 name: instagram-reel-ocr
-description: Capturer le contenu d'un reel Instagram public (caption + texte incrusté à l'écran) SANS login, via yt-dlp + ffmpeg + tesseract. Déclencher sur "capture ce reel", "récupère le texte de ce reel", "OCR d'un reel", "qu'est-ce qu'il dit dans ce reel", "regarde cette publication instagram", "reel instagram".
+description: Capturer le contenu d'un reel Instagram public (caption + texte incrusté à l'écran) SANS login, via yt-dlp + ffmpeg + tesseract. Déclencher sur "capture ce reel", "récupère le texte de ce reel", "OCR d'un reel", "qu'est-ce qu'il dit dans ce reel", "regarde cette publication instagram", "reel instagram". — Ne pas utiliser pour une vidéo YouTube ou une chaîne à filtrer ; préférer youtube-wildlife-filter.
 ---
 
 # /instagram-reel-ocr — Capturer un reel Instagram sans login

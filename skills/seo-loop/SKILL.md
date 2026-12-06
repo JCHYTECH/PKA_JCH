@@ -1,6 +1,6 @@
 ---
 name: seo-loop
-description: Boucle autonome d'optimisation SEO — Trace modifie page/contenu → seo-audit score → si < seuil → optimise → re-audit. Déclencher sur "seo loop", "optimise le SEO", "auto-optimize SEO", "boucle SEO". Inspiré de forge-loop, Grep Loop et AutoResearch.
+description: Boucle autonome d'optimisation SEO — Trace modifie page/contenu → seo-audit score → si < seuil → optimise → re-audit. Déclencher sur "seo loop", "optimise le SEO", "auto-optimize SEO", "boucle SEO". Inspiré de forge-loop, Grep Loop et AutoResearch. — Ne pas utiliser pour un audit SEO ponctuel sans itération ; préférer seo-audit.
 ---
 
 # Skill — seo-loop

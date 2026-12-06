@@ -33,9 +33,10 @@ Règles d'écriture :
 
 - **Format** : 9:16 · 1080×1920 · 30 fps · ~15 s (15–22 s accepté).
 - **Police** : Space Grotesk — **Bold partout**.
-- **Couleurs** : ivoire `#F8F5F0` (texte) · rouge-orange `#EB5A28` (CTA seul) · ombre noire portée.
+- **Couleurs** : gris foncé `#262421` (texte **et** CTA, plus d'orange) · halo clair ivoire derrière le texte (v2, retours 03/12).
+- **Bandeaux (fond flouté)** : assombris ×0,5 (`ImageEnhance.Brightness`) — v2, retours 03/12.
 - **Tailles** : Hook 46 · DÉV 30 · Payoff 42 · CTA 42.
-- **Positions (centre Y)** : Hook 400 · DÉV a 1250 · DÉV b 1300 · Payoff 1280 · CTA 1280.
+- **Positions (centre Y)** : Hook juste au-dessus du bord photo (~525 pour 1440×1018) · DÉV a 1250 · DÉV b 1300 · Payoff 1280 · CTA 1280.
 - **Zones sûres** : rien sous y=1500 (420 px bas masqués par Instagram) · rien au-dessus de y=250.
 - **Largeur max** d'une ligne : 1060 px (sinon réduire la taille ou couper).
 

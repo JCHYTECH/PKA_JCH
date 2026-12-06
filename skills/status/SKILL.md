@@ -1,6 +1,6 @@
 ---
 name: status
-description: Tableau de bord des livrables en attente par membre PKA — vue d'ensemble de l'équipe. Version PKA améliorée (shadow du skill fondation) avec détection des tâches bloquées.
+description: Tableau de bord des livrables en attente par membre PKA — vue d'ensemble de l'équipe. Version PKA améliorée (shadow du skill fondation) avec détection des tâches bloquées. — Ne pas utiliser pour arbitrer ou router une décision ; préférer decision-gate.
 ---
 
 # /status — Tableau de bord équipe

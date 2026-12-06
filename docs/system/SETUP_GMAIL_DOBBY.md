@@ -66,6 +66,50 @@ Pour les capter automatiquement :
 Aucun filtre Gmail nécessaire : la redirection arrive sur l'alias `+dobby`, qui
 est le déclencheur de la recherche.
 
+## Gateway — capture déterministe + clôture (2026-12-01)
+
+Depuis le 2026-12-01, le canal d'entrée est géré par `scripts/gmail_inbox_gateway.py`
+(remplace le tri par mots-clés `gmail_imap_processor.py`, trop fragile — 73 % des
+mails tombaient en « Autres »).
+
+**Routage déterministe par suffixe d'alias** (aucun devinage) :
+
+| Alias d'envoi | Projet |
+|---------------|--------|
+| `jc.havaux+dobby@gmail.com` | Autres |
+| `jc.havaux+dobby+vetalyx@gmail.com` | VETALYX |
+| `jc.havaux+dobby+arteon@gmail.com` | ARTEON |
+| `jc.havaux+dobby+admin@gmail.com` | ADMIN |
+| `jc.havaux+dobby+iot@gmail.com` | IOT |
+| `jc.havaux+dobby+invest@gmail.com` | FUTURE_INVEST |
+| `jc.havaux+dobby+travels@gmail.com` | TRAVELS |
+| `jc.havaux+dobby+photo@gmail.com` | PHOTO_NATURE |
+| `jc.havaux+dobby+wildnexus@gmail.com` | WILDNEXUS |
+
+**Clôture (write, autorisé par JC le 2026-12-01).** Le gateway marque lu +
+archive chaque mail `+dobby*` traité. Le write ne s'applique **qu'aux mails
++dobby** ; le reste de la boîte n'est jamais touché (observé uniquement par le
+digest quotidien `gmail_imap_digest.py`).
+
+- Script : `scripts/gmail_inbox_gateway.py`
+- État : `_local/gmail_inbox_gateway_state.json`
+- Sortie : `JCH_Inbox/00_INBOX/email_imports/<projet>/`
+- Job launchd : `com.dobby.gmail-inbox-gateway` (toutes les 10 min)
+- Notification : ntfy (8h–22h)
+
+```bash
+python3 scripts/gmail_inbox_gateway.py --dry-run   # simulation
+python3 scripts/gmail_inbox_gateway.py             # run réel
+```
+
+> La map suffixe→projet est dans `PROJECT_BY_SUFFIX` en tête de script.
+
+**Décision JC (2026-12-01) — pas d'unsubscribe automatique.** Le déclenchement
+automatique des liens `List-Unsubscribe` (module `scripts/unsubscribe.py`) est
+**à éviter** : risque de désabonner à tort. Désabonnement / filtre = action
+manuelle de JC, ou guidée par Dobby. Document secrétariat :
+`docs/system/liste-adresses-mail-dobby.md`.
+
 ## Notes / limites connues
 
 - Les pièces jointes sont extraites et sauvegardées (`*_PJ_*.docx`, etc.).
@@ -94,7 +138,9 @@ est le déclencheur de la recherche.
 
 **Délai.** Les changements de politique peuvent prendre ~30 min à quelques heures pour se propager.
 
-## Suite possible (non fait)
+## Historique
 
-- Job launchd pour exécuter `--fetch` en boucle (scan auto).
-- Généraliser la recherche à d'autres alias (`+vetalyx`, etc.).
+- 2026-10-20 : mise en place IMAP lecture seule (`gmail_imap_fetch.py`).
+- 2026-12-01 : gateway `gmail_inbox_gateway.py` — routage déterministe par alias
+  + clôture write (marquer lu + archiver), job launchd toutes les 10 min.
+  Remplace le tri par mots-clés `gmail_imap_processor.py`.

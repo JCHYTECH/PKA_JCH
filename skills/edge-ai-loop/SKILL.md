@@ -1,6 +1,6 @@
 ---
 name: edge-ai-loop
-description: Boucle autonome d'optimisation de modèles TinyML — Musaraigne modifie dataset/modèle → Edge Impulse benchmark → accuracy/latence → si meilleur = commit. Déclencher sur "edge ai loop", "optimise le modèle", "TinyML loop", "FOMO loop". Inspiré de wildnexus-benchmark-loop et AutoResearch.
+description: Boucle autonome d'optimisation de modèles TinyML — Musaraigne modifie dataset/modèle → Edge Impulse benchmark → accuracy/latence → si meilleur = commit. Déclencher sur "edge ai loop", "optimise le modèle", "TinyML loop", "FOMO loop". Inspiré de wildnexus-benchmark-loop et AutoResearch. — Ne pas utiliser pour un simple run de benchmark sans boucle d'optimisation ; préférer bench-loop.
 ---
 
 # Skill — edge-ai-loop

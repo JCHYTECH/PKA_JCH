@@ -3,7 +3,7 @@
 > **Statut : DESIGN FINAL v11** ✅ — succède au v10, profondeur recalculée.
 > **Changement clé v11 :** profondeur des caissons **550 → 575 mm** (+25 mm) — profilés long (rails profondeur + cornières U) recalculés.
 > **Empreinte :** 91 × **57,5 cm** · **Hauteur hors tout : 25,7 cm** (contrainte mesurée : 26 cm → marge 3 mm).
-> **Matériau :** identique v10 — ossature **profilé 2020 (20×20, rainure 6 mm)** + **cornière U (jour 11, branche 2,5)** + panneaux **Alupanel 3 mm** + assise **HPL compact 10 mm**.
+> **Matériau :** identique v10 — ossature **profilé 2020 (20×20, rainure 6 mm)** + **cornière U (20×15×20×1,5 — hauteur 15, jour 12)** + panneaux **Alupanel 3 mm** + assise **HPL compact 10 mm**.
 > **Charge :** assise **80 kg** ponctuel (portée par le cadre) · assise sortie **~20 kg** (portée par les cornières).
 
 > ✅ **Confirmé (JC 05/12) :** le passage 550→575 s'applique aux **3 caissons** (12 rails profondeur + 6 cornières U).
@@ -116,7 +116,7 @@
 | # | Élément | Qté | Spécification |
 |---|---------|-----|---------------|
 | 1 | Équerres 3 voies (JiGiU) | 24 | 8 coins × 3 caissons, M5 |
-| 2 | Cornière U alu | 6 × **575 mm** | jour 11, branches 2,5 |
+| 2 | Cornière U alu | 6 × **580 mm** brut (→ 575) | **20×15×20×1,5** · hauteur 15 · jour 12 |
 | 3 | VHB 3M 4941 (1,1 mm) | 1 rouleau | continu **3,45 m** |
 | 4 | Promoteur AP115 | 1 flacon | primaire alu |
 | 5 | T-nuts M5 | ~48 | rainure 6 mm |

@@ -1,5 +1,7 @@
 # Annexe — lecture critique de 27 captures Instagram
 
+> **Suite (48 captures, 2026-12-01) :** voir `analyse-captures-inbox-suite.md` — les captures restées en `00_INBOX/` après ce premier lot.
+
 ## Objet et méthode
 
 Cette annexe décrit le contenu réellement lisible de 27 captures : `IMG_1040.jpeg` à `IMG_1049.jpeg` dans `JCH_Inbox/00_INBOX/`, puis `IMG_5595.jpeg` à `IMG_5611.jpeg` dans `JCH_Inbox/00_INBOX/NOTES/`. Elle en tire des pistes éditoriales pour [[WildLens]], sans constituer une stratégie globale de création vidéo ni une validation technique des outils cités.

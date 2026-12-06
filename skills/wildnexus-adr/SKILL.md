@@ -1,6 +1,6 @@
 ---
 name: wildnexus-adr
-description: Créer, mettre à jour ou valider un ADR WildNexus (Architecture Decision Record). Déclencher sur "crée un ADR", "passe l'ADR en accepté", "documente la décision", "mets à jour l'ADR".
+description: Créer, mettre à jour ou valider un ADR WildNexus (Architecture Decision Record). Déclencher sur "crée un ADR", "passe l'ADR en accepté", "documente la décision", "mets à jour l'ADR". — Ne pas utiliser pour statuer sur le périmètre ou la conformité d'un choix technique ; préférer wildnexus-governance.
 ---
 
 # Skill — wildnexus-adr

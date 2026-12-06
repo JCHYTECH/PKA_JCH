@@ -1,6 +1,8 @@
 # MEMORY — PKA_JCH
 > Connaissances accumulées, décisions, chronologie des événements.
-> Dernière mise à jour : 2026-12-05 — Décision DxO PureRaw : pas d'achat, attente V7
+> Dernière mise à jour : 2026-12-05 — Alerte sécurité : clé Tavily exposée + gh-pages publie le dépôt
+
+- [2026-12-05] [Sécurité — exposition secrets + gh-pages] : la veille web (4 sous-agents) a révélé 2 failles critiques **vérifiées** — (1) clé Tavily en clair dans `JCH_Inbox/99_SYSTEM/mcp_registry.json` (fichier suivi git → dans l'historique, commit 05dd365) ; (2) `pages.yml` publie le dépôt **entier** sur `jchytech.github.io/PKA_JCH` (`publish_dir: '.'`), exposant MEMORY.md, `_local/network-hosts.json`, `_local/state/gateway_state.json` et la clé. `JCH_PRIVATE/` et `TEAM/team.db` non exposés (✅). Clé Tavily considérée **compromise** → rotation par JC requise, puis purge historique (git filter-repo + force-push) et durcissement `.gitignore`/`pages.yml` sur validation. Plan : `TEAM_Inbox/2026-12-05_dobby_alerte-securite-exposition-secrets.md`. Par ailleurs : corrections QC appliquées (permissions auto-heal, backup, pointers, todo) → `bin/pka-qc` 70 → 100.
 
 - [2026-12-05] [Photo — DxO PureRaw : pas d'achat, attente V7] : suite analyse du transcript Simon d'Entremont (dénoisage d'archives, sponsorisé DxO), JC décide de **ne pas acheter PureRaw 6** et d'**attendre la V7**. Redondance confirmée : DxO PhotoLab (DeepPRIME) + Topaz déjà au workflow. À retenir (indépendant du sponsor) : workflow « denoise-first » (débruiter avant contraste/clarté/déhaze), débruitage « juste assez », vérif à 100 %, DNG compressé pour l'archivage. Livrable : `TEAM_Inbox/2026-12-05_dobby_analyse-transcript-simon-dentremont-denoising.md`.
 

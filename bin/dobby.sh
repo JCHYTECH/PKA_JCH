@@ -150,7 +150,7 @@ case "$MODEL" in
 
   local|ollama|m1)
     # Ollama tourne sur le M1 (32 Go). Tunnel SSH + ollama_chat.py local.
-    M1_HOST="m1@100.73.212.110"
+    M1_HOST="m1@MacBook-Pro-de-M1.local"
     OLLAMA_REMOTE_PORT=11434
     OLLAMA_TUNNEL_PORT=11435
     LOCAL_MODEL="${OLLAMA_MODEL:-gemma3:27b}"

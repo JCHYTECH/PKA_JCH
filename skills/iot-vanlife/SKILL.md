@@ -1,6 +1,6 @@
 ---
 name: iot-vanlife
-description: Orchestrer l'installation, la configuration et le dépannage de la domotique du van Lupo (Home Assistant, Zigbee2MQTT, Mosquitto, RPi 5, OBD/CAN). Déclencher sur "iot van", "home assistant", "HA lupo", "zigbee", "domotique van", "rpi lupo", "flash haos".
+description: Orchestrer l'installation, la configuration et le dépannage de la domotique du van Lupo (Home Assistant, Zigbee2MQTT, Mosquitto, RPi 5, OBD/CAN). Déclencher sur "iot van", "home assistant", "HA lupo", "zigbee", "domotique van", "rpi lupo", "flash haos". — Ne pas utiliser pour valider la tenue mécanique d'un support ou d'un caisson ; préférer conception-mecanique.
 ---
 
 # Skill — iot-vanlife

@@ -10,7 +10,7 @@
 |----------|------|-----|----|-------|-------|
 | Proximus B-box (Sagemcom Broadband) | Routeur / DHCP | `68:AB:A9:DD:DE:E0` (OCR, à confirmer) | 192.168.128.1 | `LK26029DP904075` (OCR, à confirmer) | 12V/2A · label : `proximus-box-sagemcom-label.jpeg` · admin via app MyProximus (web local fermé) |
 | TP-Link RE450 | Répéteur Wi-Fi | `9e:da:c4:71:b6:79` | 192.168.129.5 | — | — |
-| EPSON ET-8550 | Imprimante réseau | `D4:80:8B:A6:F1:C4` | 192.168.129.71 | — | mDNS `epsona6f1c4` · Wi-Fi canal 48 (5 GHz) · réservation DHCP à poser (IP .71) |
+| EPSON ET-8550 | Imprimante réseau (ethernet) | `D4:80:8B:A6:F1:C4` | 192.168.128.143 | — | Ethernet (queue CUPS `EPSON_ET_8550_Series_3`, défaut système) · ex Wi-Fi .71 abandonné · réservation DHCP à poser |
 | TP-Link TL-SG605E | Switch Gigabit 5 ports (Easy Smart) | (à relever sur label) | (à relever) | — | Installé 25/11 derrière le RE450. **M1** `.78` (en8 1000baseT) + **RPi Home** `.57` (HA sur :80) + **RPi Lupo** `.27` (HA sur :8123) câblés |
 | RPi 5 Lupo (HAOS `lupo`) | Serveur HA van · test au bureau | (à relever) | 192.168.129.27 | (série) | HA `:8123` · Tailscale `100.106.152.118` · SSH `:22` fermé |
 | Box TV / Google Cast (`tvbox`) | Décodeur TV | `5C:22:DA:A3:28:1B` | 192.168.128.3 | — | Segment direct B-box · derrière le **CPL existant salon** |

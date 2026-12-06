@@ -6,11 +6,11 @@
       {
         "id": "87440e0d99a70317",
         "type": "tabs",
+        "dimension": 51.49863760217984,
         "children": [
           {
             "id": "909a68137b990afb",
             "type": "leaf",
-            "pinned": true,
             "state": {
               "type": "terminal:terminal",
               "state": {
@@ -47,21 +47,90 @@
                   "userTitle": ""
                 }
               },
-              "pinned": true,
               "icon": "terminal:tab-bezel",
               "title": "zsh"
+            }
+          },
+          {
+            "id": "0e16d488059e738c",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://www.supermagnete.be/eng/pot-magnets-with-threaded-stud/pot-magnet-with-threaded-stud-25mm_GTN-25",
+                "title": "Pot magnet with threaded stud 25 mm - supermagnete.be",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "Pot magnet with threaded stud 25 mm - supermagnete.be"
+            }
+          },
+          {
+            "id": "09bf78e68f922134",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://aluneed.fr/produit/profile-aluminium/accessoires-profile-aluminium-type-b/composants-pour-carterisation-portes-et-vitres-type-b/loquets-et-verrou-pour-profile-type-b/loquet-magnetique-profile-aluminium/",
+                "title": "Loquet magnétique profilé aluminium - Aluneed",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "Loquet magnétique profilé aluminium - Aluneed"
+            }
+          },
+          {
+            "id": "a5d55db53293d2e2",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://document.technique-achat.com/FATH/doc_TALOQ_AIM1.pdf",
+                "title": "Technic-Achat",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "Technic-Achat"
+            }
+          },
+          {
+            "id": "d7fd55cff70bcbd6",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://document.technique-achat.com/FATH/TALOQ_AIM1_schema.webp",
+                "title": "TALOQ_AIM1_schema.webp (450×113)",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "TALOQ_AIM1_schema.webp (450×113)"
+            }
+          },
+          {
+            "id": "1ab086c35be2951d",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://www.metalxact.com/fr/checkout/finish?orderId=01a24bfff2827277984c84360cc7208b",
+                "title": "Commande terminée | METALXACT",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "Commande terminée | METALXACT"
             }
           }
         ]
       },
       {
-        "id": "7e4e07517d00fb6f",
+        "id": "b9ae44f7e892571c",
         "type": "tabs",
+        "dimension": 48.50136239782017,
         "children": [
           {
-            "id": "eeb511246846f2f1",
+            "id": "ddc1e970b8e5aa4a",
             "type": "leaf",
-            "pinned": true,
             "state": {
               "type": "terminal:terminal",
               "state": {
@@ -74,7 +143,7 @@
                     ],
                     "environment": [],
                     "executable": "/bin/zsh",
-                    "followTheme": false,
+                    "followTheme": true,
                     "name": "",
                     "platforms": {
                       "darwin": true
@@ -88,32 +157,7 @@
                       "SIGTERM"
                     ],
                     "terminalOptions": {
-                      "documentOverride": null,
-                      "theme": {
-                        "background": "#CFE8CF",
-                        "black": "#1B2A1B",
-                        "blue": "#1565C0",
-                        "brightBlack": "#6B806B",
-                        "brightBlue": "#1E88E5",
-                        "brightCyan": "#00ACC1",
-                        "brightGreen": "#43A047",
-                        "brightMagenta": "#AB47BC",
-                        "brightRed": "#E53935",
-                        "brightWhite": "#FFFFFF",
-                        "brightYellow": "#C9A100",
-                        "cursor": "#1B2A1B",
-                        "cursorAccent": "#CFE8CF",
-                        "cyan": "#00838F",
-                        "foreground": "#1B2A1B",
-                        "green": "#2E7D32",
-                        "magenta": "#8E24AA",
-                        "red": "#C62828",
-                        "selectionBackground": "#A8D5A8",
-                        "selectionForeground": "#1B2A1B",
-                        "selectionInactiveBackground": "#BFE0BF",
-                        "white": "#455A45",
-                        "yellow": "#A07400"
-                      }
+                      "documentOverride": null
                     },
                     "type": "integrated",
                     "win32Backend": "conpty"
@@ -123,23 +167,36 @@
                   "userTitle": ""
                 }
               },
-              "pinned": true,
               "icon": "terminal:tab-bezel",
               "title": "zsh"
             }
           },
           {
-            "id": "c6c85ca953acb212",
+            "id": "3014ae0fedd9fd2f",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "webviewer",
               "state": {
-                "file": "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES/2026-11-28_Burg-Satzvey.md",
-                "mode": "source",
-                "source": false
+                "url": "https://app.tavily.com/home",
+                "title": "Tavily API Platform",
+                "mode": "webview"
               },
-              "icon": "lucide-file",
-              "title": "2026-11-28_Burg-Satzvey"
+              "icon": "globe-2",
+              "title": "Tavily API Platform"
+            }
+          },
+          {
+            "id": "52e5381e29b924db",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://accounts.google.com/v3/signin/challenge/pwd?TL=AAxq8nujtvAvEy2jz7rvixT-dBzMVkxsO6YBP7EpMgsZbvGg251sLALjHJqd34Ak&app_domain=https://auth.tavily.com&cid=2&client_id=424489547385-365js6428uvagemjaqaacbp6b5gmmmi2.apps.googleusercontent.com&continue=https://accounts.google.com/signin/oauth/legacy/consent?authuser%3Dunknown%26part%3DAJi8hAPcDClGpo1-Bm3MyQlY7IfWE973ziwV-7pBzx0Px-IUeRMh5BeWNbTf6ORkMV0fWvdFdEak2Y4Ss1g8dhApJaNBKByI6-rMmsSNjy4_FvQBdpnf45LizxTnkXiQRP-ocyu5z1GddLaXvl5hQx5ca0oL22ZIIZqvnWKBtEiOS9eSc1m5UVKTdYedb3tgx4r9JGYYI8uHHJXAdzf78mgNGQjh7Bv1Ue4uoEejbhsAfp912ZDSCbb4DAaBxRrI8-pGWBz0zZHJW8oSSlyJKLQMr6dEKB_MmgTEV6F-Xlrg499Qtvye5dQ9NlJEWYgnj3YayOPMJoeqmkyBPwX1DMzF9by1Pr5ETF9qqh7kdgo97OTH_iB4U61tfN8zhTPmW1TcAuLOfHVmcfgqOCplANzy4xODizEYWydmM91GZQkZ6j7FquURb7zzwUnMcIhri0fGEAI9zkrBcs0NtA_vQpOO_BPP_tPNkA%26flowName%3DGeneralOAuthFlow%26as%3DS-804427652%253A1796478185528624%26client_id%3D424489547385-365js6428uvagemjaqaacbp6b5gmmmi2.apps.googleusercontent.com%23&dsh=S-804427652:1796478185528624&flowName=GeneralOAuthLite&o2v=1&opparams=%253Flibrary_name%253DAuth0&rart=ANgoxcdj9k2jZc6u16g-V2q1XJ6XUgnZTheUH5Gh-oVJggvPrTwlJnFzOlK3gE010q1S3pHbOcCORGIdyl2DCf-EPcwuHflKfgEJ6AaC54h_tbLyXzGnXFc&redirect_uri=https://auth.tavily.com/login/callback&response_type=code&scope=email+profile&service=lso&state=g8Vy3CzVlg_DZpMk9rs0GUl-6shqYo3F",
+                "title": "Sign in - Google Accounts",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "Sign in - Google Accounts"
             }
           }
         ]
@@ -191,7 +248,8 @@
                 "selection": [
                   "JCH_Inbox",
                   "JCH_Inbox/03_PROJECTS",
-                  "JCH_Inbox/03_PROJECTS/03_WILDNEXUS"
+                  "JCH_Inbox/03_PROJECTS/07_TRAVELS",
+                  "JCH_Inbox/03_PROJECTS/07_TRAVELS/LUPO"
                 ],
                 "intermediateColumnsCollapsed": true
               },
@@ -204,7 +262,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 222.0546875
+    "width": 341.76953125,
+    "collapsed": true
   },
   "right": {
     "id": "ebc00b11171db500",
@@ -323,54 +382,54 @@
       "column-explorer:Column Explorer": false
     }
   },
-  "active": "909a68137b990afb",
+  "active": "ddc1e970b8e5aa4a",
   "lastOpenFiles": [
-    "wiki/Daily/2026/11/2026-11-30-dobby-mobile-pocket-voix-lanceur-régénération-presets-photo.md",
-    "wiki/Daily/2026/11/2026-11-30-dobby-mobile-vocal-et-optimisation-du-contexte.md",
-    "JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_pocket-launcher-apports-installation.md",
-    "graphify-out/cache/527dc3b97d93e70ea81bc189f5b1419cb54521413ee4525d1d7200085e7d8128.json",
-    "JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_mobile_optimisation-tokens-et-installation.md",
-    "_local/persist/skill-proposal-20261130_091516.json",
-    "_local/persist/skill-proposal-20261130_091516.md",
-    "_local/persist/memory-review-20261130_091514.json",
-    "_local/persist/memory-review-20261130_091514.md",
-    "scripts/pka_pocket_build.py",
-    "TEAM_Inbox/2026-11-30_dobby_filtre-youtube-wildlife.md",
-    "JCH_Inbox/99_SYSTEM/dobby-pocket-prompt.md",
-    "tmp/ytwildlife/2026-11-24_transcript-this-dehaze-trick-gives-your-pohotos-more-detail.md",
-    "tmp/ytwildlife/2026-11-28_transcript-you-can-use-luts-now-in-camera-raw-but-whats-the.md",
-    "JCH_Inbox/00_INBOX/email_triage/Autres/2026-11-30_090508_info.md",
-    "JCH_Inbox/00_INBOX/email_triage/Autres/2026-11-30_090508_info.eml",
-    "JCH_Inbox/00_INBOX/email_triage/Autres/2026-11-30_090508_announce.md",
-    "JCH_Inbox/00_INBOX/email_triage/Autres/2026-11-30_090508_announce.eml",
-    "JCH_Inbox/00_INBOX/email_triage/FUTURE_INVEST/2026-11-30_090508_support.md",
-    "JCH_Inbox/00_INBOX/email_triage/FUTURE_INVEST/2026-11-30_090508_support.eml",
-    "JCH_Inbox/00_INBOX/email_triage/FUTURE_INVEST",
-    "tmp/pka-transcript/run-76926/audio.webm",
-    "tmp/pka-transcript/run-76929/audio.webm",
-    "JCH_Inbox/99_SYSTEM/dobby-mobile-prompt.md",
-    "TEAM_Inbox/2026-11-30_dobby_veille-ia-identification-especes.md",
-    "TEAM_Inbox/2026-11-30_forge_watch-inbox-alert.md",
-    "JCH_Inbox/00_INBOX/email_digest/2026-11-30.md",
-    "JCH_Inbox/03_PROJECTS/10_FUTURE_INVEST/logs/watch/2026-11-30.md",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/etat-pilote.md",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/controle-visuel/vertical-001.0s.png",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/controle-visuel/master-005.5s.png",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/controle-visuel/planche-vertical-depuis-mp4.jpg",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/controle-visuel/vertical-0034.0s.png",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/controle-visuel/vertical-0024.0s.png",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/controle-visuel/vertical-0016.0s.png",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/controle-visuel/vertical-0001.0s.png",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/controle-visuel/planche-master-depuis-mp4.jpg",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/controle-visuel/master-0190.0s.png",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/controle-visuel/master-0170.0s.png",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/transcript-FR.md",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/sources-web.md",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/strategie-creation-video.md",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/analyse-captures-inbox.md",
-    "JCH_Inbox/03_PROJECTS/02_ARTEON/presets-naturaliste/README-wildlens-presets.md",
-    "JCH_Inbox/03_PROJECTS/06_PHOTO_NATURE/99_REFERENCES/dumbleton-vignette_2026-03-29/2026-03-29_transcript-stop-using-the-vignette-tool-in-lightroom-what-i.md",
-    "JCH_Inbox/03_PROJECTS/06_PHOTO_NATURE/99_REFERENCES/dumbleton-dramatic-wildlife_2026-09-13/2026-09-13_transcript-copy-this-editing-style-for-dramatic-wildlife-ph.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/LUPO/TECHNIQUES/MEUBLE-BANQUETTE/meuble-banquette-v11-plan-decoupe-caisson-BC.md",
+    "wiki/Daily/2026/12/2026-12-06-harnais-engineering-2-0-veille-revue-audit-mcp-scoping.md",
+    "TEAM_Inbox/2026-12-06_dobby_audit-mcp-scoping.md",
+    "TEAM_Inbox/2026-12-06_dobby_veille-harnais-engineering.md",
+    "TEAM_Inbox/2026-12-06_dobby_revue-harnais-engineering-2.0.md",
+    "JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/99_REFERENCES/harness-engineering-2.0_2026-11-29/2026-11-29_transcript-building-a-better-ai-agent-harness-engineering-2.md",
+    "JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/99_REFERENCES/harness-engineering-2.0_2026-11-29",
+    "TEAM_Inbox/2026-12-06_dobby_analyse-transcript-harnais-engineering-2.0.md",
+    "JCH_Inbox/00_INBOX/2026-11-29_transcript-building-a-better-ai-agent-harness-engineering-2.md",
+    "tmp/pka-transcript/run-96098/subs.fr-orig.vtt",
+    "tmp/pka-transcript/run-96098/subs.fr-orig.vtt.part",
+    "tmp/pka-transcript/run-96098/subs.fr.vtt",
+    "tmp/pka-transcript/run-96098/subs.fr.vtt.part",
+    "tmp/pka-transcript/run-96098",
+    "TEAM/team.db-shm",
+    "TEAM/team.db-wal",
+    "wiki/Daily/2026/12/2026-12-06-veille-ia-cout-puissance-purge-honcho-cartographie-marche.md",
+    "JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/99_REFERENCES/2026-11-16_transcript-le-harnais-ce-qui-transforme-un-modele-en-agent.md",
+    "TEAM_Inbox/2026-12-06_dobby_analyse-transcript-harnais-agent.md",
+    "JCH_Inbox/00_INBOX/2026-11-16_transcript-le-harnais-ce-qui-transforme-un-modele-en-agent.md",
+    "tmp/pka-transcript/run-88587/subs.fr-orig.vtt",
+    "tmp/pka-transcript/run-88587/subs.fr-orig.vtt.part",
+    "TEAM_Inbox/2026-12-06_dobby_cartographie-leviers-efficacite.md",
+    "TEAM_Inbox/2026-12-06_dobby_veille-efficacite-cout-puissance.md",
+    "TEAM_Inbox/2026-12-06_dobby_veille-minimax-m4.md",
+    "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/reports/WildLens-weekly-2026-12-06.md",
+    "_local/persist/skill-proposal-20261206_091507.md",
+    "_local/persist/memory-review-20261206_091506.md",
+    "TEAM_Inbox/2026-12-06_forge_watch-inbox-alert.md",
+    "JCH_Inbox/00_INBOX/email_digest/2026-12-06.md",
+    "JCH_Inbox/03_PROJECTS/10_FUTURE_INVEST/logs/watch/2026-12-06.md",
+    "wiki/Daily/2026/12/2026-12-05-banquette-v11-roadtrip-moselle-v2-circuit-en-boucle.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/VANLIFE/DESTINATIONS/Moselle/Moselle_v2/Moselle_v2_carte.jpg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/VANLIFE/DESTINATIONS/Moselle/Moselle_v2/moselle_v2.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/VANLIFE/DESTINATIONS/Moselle/Moselle_apercu_carte.jpg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/VANLIFE/DESTINATIONS/Moselle/moselle_koblenz_a_la_source.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/VANLIFE/DESTINATIONS/Moselle/Moselle_Koblenz_source_carte.jpg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/VANLIFE/DESTINATIONS/Moselle_Koblenz_source_carte.jpg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/VANLIFE/DESTINATIONS/Moselle_Koblenz_source_carte.png",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/VANLIFE/DESTINATIONS/moselle_cigogne_comparaison.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/LUPO/TECHNIQUES/MEUBLE-BANQUETTE/meuble-banquette-v11-commande-panneaux.md",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/LUPO/TECHNIQUES/MEUBLE-BANQUETTE/_TRASH-anterieur-v9/meuble-banquette-profiles-alu-v7-plan.svg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/LUPO/TECHNIQUES/MEUBLE-BANQUETTE/_TRASH-anterieur-v9/meuble-banquette-plan-decoupe_v3-doors_20260927-142500.svg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/LUPO/TECHNIQUES/MEUBLE-BANQUETTE/_TRASH-anterieur-v9/v5_rendu-tiroir-banquette.jpg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/LUPO/TECHNIQUES/MEUBLE-BANQUETTE/_TRASH-anterieur-v9/v5_meuble-banquette-chevilles-loquet.svg",
+    "JCH_Inbox/03_PROJECTS/07_TRAVELS/LUPO/TECHNIQUES/MEUBLE-BANQUETTE/_TRASH-anterieur-v9/meuble-banquette-plan-2d_backup_20260927-110212.svg",
     "Untitled.canvas"
   ]
 }

@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""pka-qc — Contrôle qualité unifié PKA (point d'entrée unique + traçabilité + benchmarking).
+
+Exécute la batterie complète des checks existants et agrège le tout en un score
+global 0-100, avec journal horodaté (JSONL) pour suivre l'évolution du système
+dans le temps (benchmarking).
+
+Principes :
+  - Ne réinvente AUCUN check : chaque dimension appelle le script dédié existant.
+  - Un point d'entrée unique + un score global comparable dans le temps.
+  - Traçabilité : chaque run est appendé à `_local/state/qc-history.jsonl`.
+
+Usage :
+  pka-qc                    # batterie complète + score + append historique
+  pka-qc --fast             # saute le banc recherche (plus rapide, ~quelques s)
+  pka-qc --json             # sortie machine (JSON)
+  pka-qc --history 20       # N dernières mesures (évolution)
+  pka-qc --bench            # stats synthétiques (min/max/avg/delta)
+  pka-qc --write-report     # écrit aussi un rapport markdown dans TEAM_Inbox
+  pka-qc --no-save          # n'écrit pas dans l'historique
+
+Dimensions (chacune = un check existant) :
+  vault   scripts/pka_vault_health.py --json   (forme + fond + recherche) — 0-100
+  system  scripts/pka_system_check.py --json   (sécurité + amélioration + pointers
+                                                + promotion + structure) — green/orange/red
+  mcp     scripts/pka_mcp_guard.py audit       (gouvernance MCP) — clean / problèmes
+  ttd     scripts/pka_ttd_build.py --check     (drift TTD vs thread files) — à jour / drift
+
+Pondération : vault 0.5 · system 0.3 · mcp 0.1 · ttd 0.1
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+HISTORY = ROOT / "_local" / "state" / "qc-history.jsonl"
+REPORT_DIR = ROOT / "TEAM_Inbox"
+
+WEIGHTS = {"vault": 0.5, "system": 0.3, "mcp": 0.1, "ttd": 0.1}
+STATUS_SCORE = {"green": 100.0, "orange": 60.0, "red": 0.0}
+
+
+def run(cmd: list[str], timeout: int) -> tuple[int, str, str]:
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return r.returncode, r.stdout.strip(), r.stderr.strip()
+    except subprocess.TimeoutExpired:
+        return -1, "", f"timeout {timeout}s"
+    except OSError as exc:
+        return -1, "", str(exc)
+
+
+def extract_json(s: str):
+    """Extrait le premier objet JSON d'une sortie qui peut contenir du bruit
+    (ex. lignes 'DRIFT ...' émises avant le JSON par generate_tool_pointers)."""
+    s = (s or "").strip()
+    if not s:
+        return None
+    idx = s.find("{")
+    if idx == -1:
+        return None
+    try:
+        return json.JSONDecoder().raw_decode(s[idx:])[0]
+    except json.JSONDecodeError:
+        return None
+
+
+def check_vault(fast: bool, search_timeout: int) -> dict:
+    cmd = [sys.executable, str(SCRIPTS / "pka_vault_health.py"), "--json"]
+    if fast:
+        cmd.append("--skip-search")
+    else:
+        cmd += ["--search-timeout", str(search_timeout)]
+    rc, out, err = run(cmd, timeout=search_timeout + 30)
+    if rc != 0:
+        return {"score": None, "error": err or out or "échec"}
+    data = extract_json(out)
+    if data is None:
+        return {"score": None, "error": f"JSON invalide: {out[:120]}"}
+    return {
+        "score": data.get("global"),
+        "forme": data.get("forme", {}).get("score"),
+        "fond": data.get("fond", {}).get("score"),
+        "recherche": (data.get("recherche") or {}).get("score"),
+    }
+
+
+def check_system() -> dict:
+    rc, out, err = run([sys.executable, str(SCRIPTS / "pka_system_check.py"), "--json"],
+                       timeout=180)
+    if rc != 0:
+        return {"score": None, "error": err or out or "échec"}
+    data = extract_json(out)
+    if data is None:
+        return {"score": None, "error": f"JSON invalide: {out[:120]}"}
+    status = data.get("status", "red")
+    return {"score": STATUS_SCORE.get(status, 0.0), "status": status,
+            "components": {k: v.get("status") for k, v in data.items()
+                           if isinstance(v, dict) and "status" in v}}
+
+
+def check_mcp() -> dict:
+    rc, out, err = run([sys.executable, str(SCRIPTS / "pka_mcp_guard.py"), "audit"],
+                       timeout=60)
+    if rc == 0:
+        return {"score": 100.0, "status": "clean"}
+    if rc == 1:
+        return {"score": 0.0, "status": "problèmes", "detail": (out or err)[:300]}
+    return {"score": None, "error": err or out or "échec"}
+
+
+def check_ttd() -> dict:
+    rc, out, err = run([sys.executable, str(SCRIPTS / "pka_ttd_build.py"), "--check"],
+                       timeout=60)
+    if rc == 0:
+        return {"score": 100.0, "status": "à jour"}
+    if rc == 1:
+        return {"score": 0.0, "status": "drift", "detail": (out or err)[:300]}
+    return {"score": None, "error": err or out or "échec"}
+
+
+def compute_global(dims: dict[str, dict]) -> float | None:
+    num = 0.0
+    den = 0.0
+    for name, d in dims.items():
+        s = d.get("score")
+        if s is None:
+            continue
+        w = WEIGHTS.get(name, 0.0)
+        num += s * w
+        den += w
+    if den == 0:
+        return None
+    return round(num / den, 1)
+
+
+def run_all(args) -> dict:
+    t0 = time.time()
+    dims = {
+        "vault": check_vault(args.fast, args.search_timeout),
+        "system": check_system(),
+        "mcp": check_mcp(),
+        "ttd": check_ttd(),
+    }
+    global_score = compute_global(dims)
+    return {
+        "ts": datetime.now().isoformat(timespec="seconds"),
+        "global": global_score,
+        "mode": "fast" if args.fast else "full",
+        "duration_s": round(time.time() - t0, 1),
+        "dims": dims,
+    }
+
+
+def load_history() -> list[dict]:
+    if not HISTORY.exists():
+        return []
+    out = []
+    for line in HISTORY.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            out.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return out
+
+
+def save_history(entry: dict) -> None:
+    HISTORY.parent.mkdir(parents=True, exist_ok=True)
+    with HISTORY.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def fmt(v) -> str:
+    if v is None:
+        return "   —"
+    if isinstance(v, float):
+        return f"{v:5.1f}"
+    return str(v)
+
+
+def human_report(entry: dict) -> str:
+    d = entry["dims"]
+    lines = [f"PKA Quality Control — {entry['ts']}  ({entry['mode']})"]
+    lines.append("─" * 58)
+    lines.append(f"VAULT   : {fmt(d['vault']['score'])}   "
+                 f"(forme {fmt(d['vault'].get('forme'))}, "
+                 f"fond {fmt(d['vault'].get('fond'))}, "
+                 f"recherche {fmt(d['vault'].get('recherche'))})")
+    sys_status = d["system"].get("status") or d["system"].get("error")
+    lines.append(f"SYSTEM  : {fmt(d['system']['score'])}   ({sys_status})")
+    mcp_status = d["mcp"].get("status") or d["mcp"].get("error")
+    lines.append(f"MCP     : {fmt(d['mcp']['score'])}   ({mcp_status})")
+    ttd_status = d["ttd"].get("status") or d["ttd"].get("error")
+    lines.append(f"TTD     : {fmt(d['ttd']['score'])}   ({ttd_status})")
+    lines.append("─" * 58)
+    lines.append(f"GLOBAL  : {fmt(entry['global'])} / 100   ({entry['duration_s']}s)")
+    return "\n".join(lines)
+
+
+def markdown_report(entry: dict) -> str:
+    d = entry["dims"]
+    lines = [
+        "# PKA Quality Control",
+        "",
+        f"_Generated: {entry['ts']}_ · _Mode: {entry['mode']}_",
+        "",
+        "| Dimension | Score | Statut |",
+        "|-----------|-------|--------|",
+        f"| Vault (forme/fond/recherche) | {fmt(d['vault']['score'])} | {d['vault'].get('error') or 'ok'} |",
+        f"| System (sécurité/amélioration/structure) | {fmt(d['system']['score'])} | {d['system'].get('status') or d['system'].get('error')} |",
+        f"| MCP (gouvernance) | {fmt(d['mcp']['score'])} | {d['mcp'].get('status') or d['mcp'].get('error')} |",
+        f"| TTD (drift) | {fmt(d['ttd']['score'])} | {d['ttd'].get('status') or d['ttd'].get('error')} |",
+        "",
+        f"**Global : {fmt(entry['global'])} / 100**",
+        "",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def cmd_history(n: int) -> int:
+    hist = load_history()
+    if not hist:
+        print("Aucun historique (lance `pka-qc` d'abord).")
+        return 0
+    rows = hist[-n:]
+    print("Date/heure             GLOBAL   vault  system  mcp  ttd   mode")
+    print("─" * 66)
+    for e in rows:
+        d = e["dims"]
+        print(f"{e['ts']:<22} {fmt(e['global']):>7} "
+              f"{fmt(d['vault']['score']):>6} {fmt(d['system']['score']):>7} "
+              f"{fmt(d['mcp']['score']):>5} {fmt(d['ttd']['score']):>5}   {e.get('mode','?')}")
+    return 0
+
+
+def cmd_bench() -> int:
+    hist = load_history()
+    if not hist:
+        print("Aucun historique.")
+        return 0
+    globals_ = [e["global"] for e in hist if e.get("global") is not None]
+    if not globals_:
+        print("Aucun score global exploitable.")
+        return 0
+    first, last = hist[0], hist[-1]
+    delta = round(last["global"] - first["global"], 1) if first.get("global") is not None else None
+    print(f"Runs            : {len(hist)}")
+    print(f"Période         : {first['ts']} → {last['ts']}")
+    print(f"Global min/max  : {min(globals_)} / {max(globals_)}")
+    print(f"Global moyen    : {round(statistics.mean(globals_), 1)}")
+    print(f"Global dernier  : {last['global']}")
+    print(f"Delta (1er→der) : {delta if delta is not None else '—'}")
+    print("")
+    d = last["dims"]
+    print(f"Dernier détail  : vault {fmt(d['vault']['score'])} · "
+          f"system {fmt(d['system']['score'])} · mcp {fmt(d['mcp']['score'])} · "
+          f"ttd {fmt(d['ttd']['score'])}")
+    return 0
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--fast", action="store_true", help="Saute le banc recherche")
+    p.add_argument("--json", action="store_true", help="Sortie JSON")
+    p.add_argument("--history", type=int, metavar="N", help="N dernières mesures")
+    p.add_argument("--bench", action="store_true", help="Stats synthétiques de benchmarking")
+    p.add_argument("--write-report", action="store_true", help="Écrit un rapport markdown dans TEAM_Inbox")
+    p.add_argument("--no-save", action="store_true", help="N'écrit pas dans l'historique")
+    p.add_argument("--search-timeout", type=int, default=300)
+    args = p.parse_args()
+
+    if args.history is not None:
+        return cmd_history(args.history)
+    if args.bench:
+        return cmd_bench()
+
+    entry = run_all(args)
+
+    if not args.no_save:
+        save_history(entry)
+
+    if args.write_report:
+        REPORT_DIR.mkdir(parents=True, exist_ok=True)
+        path = REPORT_DIR / f"{datetime.now().strftime('%Y-%m-%d')}_dobby_qc.md"
+        path.write_text(markdown_report(entry), encoding="utf-8")
+        print(f"Rapport écrit : {path}")
+
+    if args.json:
+        print(json.dumps(entry, ensure_ascii=False, indent=2))
+    else:
+        print(human_report(entry))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

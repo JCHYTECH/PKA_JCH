@@ -1,6 +1,6 @@
 ---
 name: conception-mecanique
-description: Checklist de vérification mécanique avant de figer un design (meuble, support, caisson, structure avec pièces mobiles). Déclencher sur « conception mécanique », « vérifie si ça tient », « interférence », « design structure », « ça tient la route », « mécaniquement ça tient ? ».
+description: Checklist de vérification mécanique avant de figer un design (meuble, support, caisson, structure avec pièces mobiles). Déclencher sur « conception mécanique », « vérifie si ça tient », « interférence », « design structure », « ça tient la route », « mécaniquement ça tient ? ». — Ne pas utiliser pour l'électronique, le câblage ou la domotique du van ; préférer iot-vanlife.
 ---
 
 # Skill — conception-mecanique

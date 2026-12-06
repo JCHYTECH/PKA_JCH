@@ -35,6 +35,7 @@
 - scripts/pka_save.py — Backend Python de pka-save
 - .agents/skills/save — Rituel `/save` pour Kimi : sauvegarde PKA et mémoire partagée (`--dry-run` disponible)
 - scripts/pka_system_check.py — Health-check auto du système PKA
+- bin/pka-qc — **Nouveau (2026-12-05)** — Contrôle qualité unifié : fédère `pka_vault_health` (forme/fond/recherche) + `pka_system_check` (sécurité/amélioration/structure) + `pka_mcp_guard` (audit) + `pka_ttd_build --check` en un **score global 0-100**, avec journal horodaté `_local/state/qc-history.jsonl` pour le **benchmarking**. Usage : `pka-qc [--fast] [--json] [--history N] [--bench] [--write-report] [--no-save]`
 - scripts/pka_memory_log.py — Log mémoire automatique dans SYBIL_JOURNAL
 - scripts/pka_context_profile.py — Génère un profil de contexte pour LLM
 - scripts/pka_vigilance.py — Détection de dérive entre DB et fichiers

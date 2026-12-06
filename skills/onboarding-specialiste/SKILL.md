@@ -1,6 +1,6 @@
 ---
 name: onboarding-specialiste
-description: Pipeline complet de recrutement d'un nouveau spécialiste PKA. Déclencher sur "recrute", "on a besoin de quelqu'un pour X", "gap de compétence", "nouvel agent", "embauche".
+description: Pipeline complet de recrutement d'un nouveau spécialiste PKA. Déclencher sur "recrute", "on a besoin de quelqu'un pour X", "gap de compétence", "nouvel agent", "embauche". — Ne pas utiliser pour trouver une capacité déjà couverte par un skill existant ; préférer find-skills.
 ---
 
 # Skill — onboarding-specialiste

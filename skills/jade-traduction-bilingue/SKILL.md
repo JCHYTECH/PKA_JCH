@@ -1,6 +1,6 @@
 ---
 name: jade-traduction-bilingue
-description: Traduction bilingue FR/EN ↔ ZH pour VETALYX/DIAHO — format, terminologie figée, Tone Note. Déclencher sur "traduis", "traduction", "DIAHO", "Jade", "bilingue", "courrier Dr Wu", "contrat chinois".
+description: Traduction bilingue FR/EN ↔ ZH pour VETALYX/DIAHO — format, terminologie figée, Tone Note. Déclencher sur "traduis", "traduction", "DIAHO", "Jade", "bilingue", "courrier Dr Wu", "contrat chinois". — Ne pas utiliser pour rédiger ou optimiser du contenu SEO ; préférer seo-content-writer.
 ---
 
 # Skill — jade-traduction-bilingue

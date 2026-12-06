@@ -30,3 +30,5 @@ Tout est documenté avant d'être codé. La documentation est la source de véri
 ## 6. Indépendance fournisseur
 
 PKA ne dépend d'aucun modèle, outil ou fournisseur unique. DeepSeek, Claude, Gemini, Qwen, outils locaux — chacun a son rôle, aucun n'est irremplaçable. Les données et la logique appartiennent à PKA, pas à un SaaS.
+
+**Vigilance (2026-12)** : les fournisseurs intègrent désormais l'orchestration *dans* le modèle (sous-agents internes, mode swarm) pour verrouiller l'utilisateur et rendre les modèles interchangeables. PKA maintient l'orchestration au niveau du harnais Dobby, jamais dans un modèle propriétaire — cf. `TEAM/dobby.md` § « Orchestration model ».

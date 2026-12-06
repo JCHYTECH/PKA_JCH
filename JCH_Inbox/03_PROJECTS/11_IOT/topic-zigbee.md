@@ -1,7 +1,7 @@
 # Topic — Zigbee (IOT / Domotique)
 
 > Living document maintenu par Dobby 🦉 — **mémoire détaillée du sous-thème Zigbee**.
-> **Dernière mise à jour** : 2026-11-06
+> **Dernière mise à jour** : 2026-12-03 — ajout prise S60ZBTPF bureau ; coordinateur maison confirmé sur RPi Home (le M5 était temporaire)
 > **Projet** : IOT — vue d'ensemble dans `thread-iot.md`
 > **Statut** : 🟡 actif (coordinateurs opérationnels, 2 capteurs à ré-appairer)
 

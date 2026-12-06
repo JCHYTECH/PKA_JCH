@@ -69,7 +69,7 @@ OLLAMA_BASE = os.getenv("OLLAMA_BASE", "http://localhost:11435")
 
 # ── Ordre cascade par défaut ────────────────────────────────────────────────────
 
-CASCADE_ORDER = ["ollama:qwen3.5", "haiku", "sonnet", "opus"]
+CASCADE_ORDER = ["ollama:llama3.2:3b", "haiku", "sonnet", "opus"]
 CASCADE_THRESHOLD = 0.7
 
 # ── Cache déduplication ────────────────────────────────────────────────────
@@ -953,6 +953,11 @@ def process_item(
                     print(f"  ⚠️ OCR vide")
             else:
                 print(f"  ⚠️ pytesseract non installé")
+
+            # Persistance OCR → dataset de fine-tune (input identique au run)
+            if ocr_text:
+                meta["ocr_text"] = ocr_text
+                meta["ocr_places"] = ocr_places
 
             # 2. Si pas de lieu trouvé → skip
             if not ocr_places:

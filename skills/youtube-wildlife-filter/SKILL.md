@@ -1,6 +1,6 @@
 ---
 name: youtube-wildlife-filter
-description: Filtre YouTube hebdomadaire sur « editing wildlife photography » — deux étages (mécanique puis sémantique) pour extraire les vidéos utiles à la création de presets et aux astuces d'édition, puis rapport poussé par mail à JC. Déclencher sur "filtre youtube", "youtube wildlife", "veille youtube photo", "filtre editing wildlife photography".
+description: Filtre YouTube hebdomadaire sur « editing wildlife photography » — deux étages (mécanique puis sémantique) pour extraire les vidéos utiles à la création de presets et aux astuces d'édition, puis rapport poussé par mail à JC. Déclencher sur "filtre youtube", "youtube wildlife", "veille youtube photo", "filtre editing wildlife photography". — Ne pas utiliser pour un reel Instagram ; préférer instagram-reel-ocr.
 ---
 
 # /youtube-wildlife-filter — Veille YouTube editing wildlife
