@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-06 16:34 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-06 20:11 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 

@@ -2,7 +2,7 @@
 
 > **Statut : DESIGN FINAL v11** ✅ — succède au v10, profondeur recalculée.
 > **Changement clé v11 :** profondeur des caissons **550 → 575 mm** (+25 mm) — profilés long (rails profondeur + cornières U) recalculés.
-> **Empreinte :** 91 × **57,5 cm** · **Hauteur hors tout : 25,7 cm** (contrainte mesurée : 26 cm → marge 3 mm).
+> **Empreinte :** 91 × **57,5 cm** · **Hauteur hors tout : 25,6 cm** (contrainte mesurée : 26 cm → marge ~4 mm).
 > **Matériau :** identique v10 — ossature **profilé 2020 (20×20, rainure 6 mm)** + **cornière U (20×15×20×1,5 — hauteur 15, jour 12)** + panneaux **Alupanel 3 mm** + assise **HPL compact 10 mm**.
 > **Charge :** assise **80 kg** ponctuel (portée par le cadre) · assise sortie **~20 kg** (portée par les cornières).
 
@@ -42,7 +42,7 @@
 - **Montants** : 200 mm, entre les cadres bas et haut.
 - **Assise** : HPL 10 mm, glisse dans **2 cornières U collées** sur le dessus des 2 rails profondeur hauts. Elle **coulisse AU-DESSUS des rails largeur**.
 - **Panneaux fixes** : fond + 2 côtés (Alupanel 3) insérés en rainure.
-- **Volets avant/arrière** : Alupanel 3, 2 charnières 4 cm sur l'arête basse, loquet en haut.
+- **Volets avant/arrière** : Alupanel 3, 2 charnières 4 cm sur l'arête basse, **aimant en haut** (contre-plaque acier sur le volet).
 
 ---
 
@@ -61,7 +61,7 @@
 |---------|----------|---------------|
 | Rail profondeur (haut/bas, passant) | **575 mm** | 4 |
 | Rail largeur (haut/bas, buté) | 300 (A) / 245 (B/C) | 4 |
-| Montant vertical | **200 mm** (257 − 20 − 20 − 1,1 − 16) | 4 |
+| Montant vertical | **200 mm** (inchangé · total 20+200+20+1,1+15 = 256,1 mm) | 4 |
 
 ### Assise — HPL compact 10 mm
 
@@ -107,7 +107,7 @@
 
 > Panneaux **fixes** (fond + côtés) : cotes **intérieures + 12 mm** (2 × 6 mm de rainure engagée) — **option B**.
 > Volets (charnières) et assise (coulisse) : cotes **inchangées** (pas d'insertion en rainure).
-> ⚠️ Rainure 6 mm vs Alupanel 3 mm → **jeu de 3 mm** dans l'épaisseur : joint/garniture (ou vis ponctuelles) contre le cliquetis. Vérifier au proto la non-interférence panneau/équerres aux coins.
+> ⚠️ Rainure 6 mm vs Alupanel 3 mm → **jeu de 3 mm** dans l'épaisseur : **corde ronde EPDM pleine 70 Shore Ø3,5 mm** glissée dans le jeu (calage anti-cliquetis). Vérifier au proto la non-interférence panneau/équerres aux coins.
 
 ---
 
@@ -117,14 +117,17 @@
 |---|---------|-----|---------------|
 | 1 | Équerres 3 voies (JiGiU) | 24 | 8 coins × 3 caissons, M5 |
 | 2 | Cornière U alu | 6 × **580 mm** brut (→ 575) | **20×15×20×1,5** · hauteur 15 · jour 12 |
-| 3 | VHB 3M 4941 (1,1 mm) | 1 rouleau | continu **3,45 m** |
-| 4 | Promoteur AP115 | 1 flacon | primaire alu |
+| 3 | VHB 3M **GPH-110GF** (1,1 mm) | 1 rouleau | 19 mm × 11 m · continu ~3,45 m |
+| 4 | Alcool isopropylique (IPA) | ~100 ml | nettoyage avant collage — **pas de primaire** (alu thermolaqué + GPH-110GF suffisent) |
 | 5 | T-nuts M5 | ~48 | rainure 6 mm |
 | 6 | Vis M5 | ~60 | équerres + vis latérales secours |
 | 7 | Glisseurs UHMW / nylon | 12 bandes | anti-grippage |
 | 8 | Charnière 4 cm | 12 | 2 par volet |
-| 9 | Loquet à bascule | 6 | 1 par volet |
-| 10 | Chevilles Ø8 + loquets | 4 + 2 | solidarisation caissons |
+| 9 | Aimant à pot Ø20 mm (Supermagnete GTN-20, tige M4) | 6 | 1 par volet · remplace le loquet à bascule |
+| 10 | Écrou T M4 (rainure 6 mm) | 6 | fixation des aimants |
+| 11 | Contre-plaque acier autocollante Ø20 mm | 6 | collée sur le volet (Alupanel non magnétique) |
+| 12 | Corde ronde EPDM pleine 70 Shore Ø3,5 mm | ~10 m | calage panneaux 3 mm dans rainure 6 mm |
+| 13 | Chevilles Ø8 + loquets | 4 + 2 | solidarisation caissons |
 
 **Total estimatif : ~200-340 €** — la longueur de profilé + cornière augmente de ~300 mm / ~150 mm, impact < 10 €.
 
@@ -136,9 +139,9 @@ Voir `meuble-banquette-v10-procedure.md` (5 phases — procédure inchangée, se
 1. **Couper** 36 profilés (**575** / 300 / 245 / 200).
 2. **Assembler** les 2 cadres (bas + haut) + 4 montants → équerres 3 voies, équerrage avant serrage.
 3. **Insérer** fond + côtés en rainure.
-4. **Coller** les 2 cornières (IPA → AP115 → VHB continu → pression ≥15 psi → **72 h avant charge**) + vis de secours latérales.
+4. **Coller** les 2 cornières (IPA → VHB continu → pression ≥15 psi → **72 h avant charge**) + vis de secours latérales.
 5. **Glisser** l'assise + glisseurs UHMW. Sortie 300 mm double sens.
-6. **Volets** : 2 charnières 4 cm + loquet.
+6. **Volets** : 2 charnières 4 cm + aimant à pot (contre-plaque acier collée sur le volet).
 7. **Solidariser** A + B + C.
 
 ---
@@ -147,8 +150,8 @@ Voir `meuble-banquette-v10-procedure.md` (5 phases — procédure inchangée, se
 
 - **Coulisse double sens** : 300 mm vers l'allée OU l'extérieur, au-dessus des rails largeur.
 - **Charge** : assise fermée → 80 kg portés par le cadre ; assise sortie → cornières portent ~20 kg.
-- **Fixation sans vis** : VHB 4941 + AP115, aucune tête dans le jour ; 2-3 vis latérales de secours (anti-pelage).
-- **Dilatation** : HPL ~0,6-1 mm sur **575 mm** → jeu intégré dans le jour (11 mm pour planche 10 mm).
+- **Fixation sans vis** : VHB GPH-110GF (nettoyage IPA, pas de primaire), aucune tête dans le jour ; 2-3 vis latérales de secours (anti-pelage).
+- **Dilatation** : HPL ~0,6-1 mm sur **575 mm** → jeu intégré dans le jour (12 mm pour planche 10 mm).
 - **Humidité** : alu + Alupanel + HPL = insensible (condensation van).
 
 ---
@@ -156,7 +159,7 @@ Voir `meuble-banquette-v10-procedure.md` (5 phases — procédure inchangée, se
 ## 9. Points résolus / en attente
 
 1. **Coulisse bloquée par les rails largeur** → cornières montées AU-DESSUS du cadre. ✅
-2. **Tête de vis dans le jour** → VHB + AP115 (aucune vis). ✅
+2. **Tête de vis dans le jour** → VHB + AP111 (aucune vis). ✅
 3. **Épaisseur du VHB dans la pile** → montant ramené à 200 mm. ✅
 4. **Équerres** → 3 voies insérées en rainure (largeur intérieure 300/245). ✅
 5. **Profondeur 550 → 575** → rails profondeur + cornières + assise + fond/côtés recalculés (v11). ✅

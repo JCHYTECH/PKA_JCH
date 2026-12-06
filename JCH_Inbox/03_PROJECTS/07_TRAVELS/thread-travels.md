@@ -1,7 +1,7 @@
 # Thread — TRAVELS
 
 > Living document — mis à jour par Dobby 🦉 en fin de session.
-> **Dernière mise à jour** : 2026-12-06 — Proto caisson A validé · plan de découpe **B+C** créé + imprimé
+> **Dernière mise à jour** : 2026-12-06 — BOM v11 finalisée : cornière 20×15×20×1,5 · VHB GPH-110GF · AP111 · aimants GTN-20 · corde EPDM Ø3,5
 > **Statut** : 🟢 actif — pipeline DÉCOUVERTES en fonctionnement continu
 
 ---
@@ -40,6 +40,10 @@ workspace PKA.
 | Date | Décision | Contexte |
 |------|----------|----------|
 | 2026-12-06 | Cornière U **commandée** : `20×15×20×1,5` (6060 T6), 6× **580 mm brut** — hauteur 15, jour 12 | alupourtous.com · remplace « jour 11 / branche 2,5 / hauteur 16 » — caisson total 256,1 mm |
+| 2026-12-06 | VHB **commandé** : 3M **GPH-110GF** (19 mm × 11 m) — remplace 4941 (variante haute température) | Amazon.com.be · BOM item #3 |
+| 2026-12-06 | Primaire : AP115 corrigé → **AP111**, puis **abandonné** — nettoyage **IPA seul** (alu thermolaqué propre + GPH-110GF suffisent) | BOM item #4 remplacé par IPA |
+| 2026-12-06 | Fermeture volets : **aimants à pot GTN-20 (Ø20 mm, M4)** + écrou T M4 + contre-plaque acier — remplace les loquets à bascule | Supermagnete · BOM items #9-11 |
+| 2026-12-06 | Calage panneaux : **corde EPDM pleine 70 Shore Ø3,5 mm** (jeu 3 mm rainure 6 mm) | BOM item #12 |
 | 2026-12-04 | Meuble banquette **v10 DESIGN FINAL** : 3 caissons 340+285+285 ×550×257 mm, cornières U (jour 11) + VHB 4941/AP115, assise HPL compact 10 mm, panneaux Alupanel 3 mm | Dossier complet (brief CAD, BOM, STEP/STL, plan découpe, 3 vues PNG) — v9 archivé |
 | 2026-12-05 | Plan de découpe caisson A : kerf 3 mm **pris dans la chute**, cotes nominales exactes (550/300/245/200 mm) — ne pas raccourcir à 298,5 mm | `meuble-banquette-v10-plan-decoupe-caisson-A.md` (10 barres 60 cm) |
 | 2026-12-05 | Profondeur caisson **550 → 575 mm** (+25 mm) sur **les 3 caissons** : rails profondeur + cornières U + assise + fond/côtés recalculés → **v11** | `meuble-banquette-v11.md` + `meuble-banquette-v11-plan-decoupe-caisson-A.md` |
@@ -66,6 +70,7 @@ workspace PKA.
 
 - [x] 2026-12-06 · **Proto caisson A validé par JC** (fini + OK) — passage aux caissons B/C
 - [x] 2026-12-06 · Plan de découpe **caissons B+C** créé (`meuble-banquette-v11-plan-decoupe-caisson-BC.md`) — 20 barres 60 cm, cotes 575/245/200 — + imprimé (EPSON, recto)
+- [x] 2026-12-06 · **BOM v11 finalisée** : cornière 20×15×20×1,5 · VHB GPH-110GF · aimants GTN-20 · corde EPDM Ø3,5 mm · AP111 abandonné (IPA seul)
 
 ## TTD — Done (session 2026-12-02)
 

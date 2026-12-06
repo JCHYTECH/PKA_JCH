@@ -17,11 +17,11 @@
 | Rail largeur A | 300 mm | 4 |
 | Montant vertical | 200 mm | 4 |
 
-### Cornière U (jour 11, branches 2,5) — 2 pièces
+### Cornière U — commandée prête (20×15×20×1,5 · 580 mm brut → 575)
 
 | Pièce | Cote | Qté |
 |-------|------|-----|
-| Cornière U | **575 mm** | 2 |
+| Cornière U (fournie, plus à couper) | **580 mm** brut | 2 |
 
 ---
 
@@ -40,12 +40,9 @@ Barre 7 : 300 + 200    → rail largeur + montant  (chute 97 mm)
 Barre 8 : 300 + 200    → rail largeur + montant  (chute 97 mm)
 ```
 
-### Cornière U (2 barres)
+### Cornière U — plus à couper (commandée prête)
 
-```
-Barre 9  : 575         → cornière                (chute 25 mm)
-Barre 10 : 575         → cornière                (chute 25 mm)
-```
+> La cornière U est commandée **prête à 580 mm brut** (20×15×20×1,5). Elle ne se coupe plus depuis des barres de 60 cm : le plan compte donc **8 barres profilé 2020** (plus de barres cornière).
 
 ---
 
@@ -68,7 +65,7 @@ Barre 10 : 575         → cornière                (chute 25 mm)
 | Volet | 300 × 202 | Alupanel 3 | 2 |
 | Assise | 340 × **575** | HPL compact 10 | 1 |
 
-> ⚠️ Fond + côté = cotes **intérieures + 12 mm** (2 × 6 mm de rainure engagée, **option B**). Volets/assise inchangés. Rainure 6 mm vs Alupanel 3 mm → jeu 3 mm : joint/garniture conseillé.
+> ⚠️ Fond + côté = cotes **intérieures + 12 mm** (2 × 6 mm de rainure engagée, **option B**). Volets/assise inchangés. Rainure 6 mm vs Alupanel 3 mm → jeu 3 mm : corde EPDM Ø3,5 mm (calage).
 
 ---
 
@@ -79,11 +76,11 @@ Barre 10 : 575         → cornière                (chute 25 mm)
 | 1 | Équerres 3 voies (JiGiU) | 8 |
 | 2 | T-nuts M5 | ~16 |
 | 3 | Vis M5 | ~20 |
-| 4 | VHB 3M 4941 | ~**1,15 m** (2 × 575) |
-| 5 | Promoteur AP115 | primaire |
+| 4 | VHB 3M GPH-110GF | ~**1,15 m** (2 × 575) |
+| 5 | — | pas de primaire (IPA seul) |
 | 6 | Glisseurs UHMW | 4 bandes |
 | 7 | Charnière 4 cm | 4 |
-| 8 | Loquet à bascule | 2 |
+| 8 | Aimant à pot Ø20 mm (GTN-20, M4) + contre-plaque acier | 1 + 1 |
 
 ---
 
