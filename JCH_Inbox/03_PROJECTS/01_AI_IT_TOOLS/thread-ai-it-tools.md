@@ -1,7 +1,7 @@
 # Thread — AI_IT_TOOLS
 
 > Living document — maintenu par Dobby 🦉 en fin de session sur `/save`.
-> **Dernière mise à jour** : 2026-12-06 — veille IA coût/puissance + purge Honcho (21 insights validés) + cartographie leviers + automation veille
+> **Dernière mise à jour** : 2026-12-06 — harnais engineering 2.0 : veille + revue P1/P2/P3 + audit MCP (scoping) + 3 règles SOUL + pin YOLO
 > **Statut** : 🟢 actif
 
 ---
@@ -40,6 +40,9 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-12-06 | **Scoping MCP validé** — 11 serveurs → 5 noyau + 6 à la demande, clés supprimer/pousser/fusionner masquées (`~/.deepseek/mcp.json`) | JC valide ; cf. `TEAM_Inbox/2026-12-06_dobby_audit-mcp-scoping.md` |
+| 2026-12-06 | **Critère de mort des veilles** — « un radar, pas un abonnement » : compteur semaines sans action, arrêt à 3 | JC valide ; règle `SOUL.md` |
+| 2026-12-06 | **Pin YOLO persistant** (`mode = "yolo"` dans config.toml) — fin des décrochages en Plan | Diagnostic config ; JC « yolo ok » |
 | 2026-12-06 | **Veille élargie aux leviers coût/puissance + 2 champs libres + automation** — 6 leviers (serving, ternaire/MatMul-free, silicium, distillation, quantisation, test-time), 3 fiches dans TEAM_Inbox, automation hebdo `veille-champs-libres-ia` | Demandé par JC ; cf. `TEAM_Inbox/2026-12-06_dobby_veille-efficacite-cout-puissance.md` |
 | 2026-12-06 | **Purge Honcho + USER.md** — 9 doublons → rejected, 21 insights validés (JC rejette id 23), 18 lignes appliquées à USER.md | Protocole Honcho ; « purge d'abord » puis « 23 à rejeter » |
 | 2026-12-05 | **Pas d'application ChatGPT Dots (risque sécurité)** — agents autonomes OpenAI écartés : mémoire opaque non supprimable, prompt injection, verrou fournisseur. On retient 2 patterns (garde-fous par permission, kill switch + auto-review) pour le harnais Dobby | Analyse transcript (`TEAM_Inbox/2026-12-05_dobby_analyse-transcript-chatgpt-dots.md`) ; cohérent avec la leçon Nod du 02/12 |
@@ -97,9 +100,15 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 - [x] **P2 · Yahoo → Gmail CLOS · (JC + Dobby)** ✅ `jc_havaux@yahoo.com` ajouté à Gmail (OAuth ShuttleCloud), import en tâche de fond (~3 600 mails, jusqu'à 2 j) ; fréquence auto (pas de réglage manuel OAuth) ; 2FA + mot de passe renouvelés ; email jchytech.be retiré (forwarde vers arteon.be).
 - [ ] **P2 · — · (Dobby)** Repropose les 2 insights Honcho `stored` (id 16 délégation technique, 17 rapport état physique) quand ils auront mûri
 - [ ] **P2 · — · (Dobby)** Veille M4 : suivre la publication des poids + un index tierce AA/Vals croisant M4 vs DeepSeek V4 Pro avant toute réévaluation d'adoption
+- [ ] **P2 · — · (Dobby)** Régénérer `bootstrap-context.md` au prochain lancement (périmé au 29-11 : règles SOUL + USER.md d'aujourd'hui absentes)
 
 ## TTD — Done
 
+- [x] 2026-12-06 · Analyse transcript Harness Engineering 2.0 (RLM + fact-check) → fiche + routing 99_REFERENCES
+- [x] 2026-12-06 · 2 automations hebdo créées (veille-harnais-engineering + veille-champs-libres-ia)
+- [x] 2026-12-06 · Revue harnais P1/P2/P3 + veille harnais + audit MCP (scoping 11→5 noyau)
+- [x] 2026-12-06 · 3 règles SOUL ajoutées (après-compaction write-back, critère de mort veilles, parallélisation)
+- [x] 2026-12-06 · Pin mode=yolo dans config.toml
 - [x] 2026-12-06 · Purge Honcho : 9 doublons → rejected, 21 insights validés (+1 rejeté id 23), 18 lignes appliquées à USER.md
 - [x] 2026-12-06 · 3 fiches de veille écrites dans TEAM_Inbox/ (MiniMax M4, efficacité coût/puissance, cartographie leviers + statut boursier)
 - [x] 2026-12-06 · Automation hebdo `veille-champs-libres-ia` créée (silicium ternaire + budget raisonnement)
@@ -123,6 +132,7 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-12-06 | Harnais engineering 2.0 : analyse transcript → revue P1/P2/P3 → veille harnais (MCP stateless, compaction proactive) → audit MCP + scoping (5 noyau) → 3 règles SOUL + pin YOLO | `TEAM_Inbox/2026-12-06_dobby_analyse-transcript-harnais-engineering-2.0.md`, `TEAM_Inbox/2026-12-06_dobby_revue-harnais-engineering-2.0.md`, `TEAM_Inbox/2026-12-06_dobby_veille-harnais-engineering.md`, `TEAM_Inbox/2026-12-06_dobby_audit-mcp-scoping.md` |
 | 2026-12-06 | Veille IA large spectre : MiniMax M4 → 6 leviers coût/puissance → cartographie sociétés + statut boursier (CBRS/0100.HK/2513.HK) + automation veille ; purge Honcho (21 validés, 9 purgés, USER.md +18 lignes) | `TEAM_Inbox/2026-12-06_dobby_veille-minimax-m4.md`, `TEAM_Inbox/2026-12-06_dobby_veille-efficacite-cout-puissance.md`, `TEAM_Inbox/2026-12-06_dobby_cartographie-leviers-efficacite.md` |
 | 2026-12-05 | Transcript ChatGPT Dots analysé → pas d'application (sécurité : mémoire opaque, prompt injection, verrou fournisseur) ; patterns garde-fous à étudier | `TEAM_Inbox/2026-12-05_dobby_analyse-transcript-chatgpt-dots.md` |
 | 2026-12-04 | Impression A4 : pka-print (papersize + Ghostscript) + défaut EPSON A4 | `bin/pka-print` |

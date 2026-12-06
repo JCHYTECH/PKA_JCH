@@ -162,6 +162,9 @@ Quand Dobby ou Forge propose une opération de clonage entre deux cartes SD, tou
 ### Règle courrier — renvoi externe M365 scopé (2026-11-17)
 Le renvoi Outlook → Gmail (ou tout renvoi externe depuis le tenant `jchytech.be`) s'autorise **uniquement via une policy anti-spam sortante custom scopée à la boîte concernée** — jamais en passant la policy `Default` sur `On – Forwarding is enabled` (vecteur d'exfiltration : toutes les boîtes du tenant seraient ouvertes). Le traitement PKA du courrier pro (`jc.havaux@jchytech.be`) passe par **Graph API** (`scripts/outlook_gatekeeper.py`), indépendant du renvoi — ne jamais faire dépendre le pipeline Dobby d'un renvoi externe. Motif d'erreur associé : `550 5.7.520` = renvoi externe bloqué par la policy anti-spam sortante.
 
+### Règle description d'outil — un contrat de décision, pas une doc (2026-12-06)
+Chaque description de skill ou d'outil MCP est du **prompt**, pas de la documentation : c'est elle qui décide de l'usage. Elle doit dire, en une ou deux phrases : (1) **ce que fait** l'outil ; (2) **quand le déclencher** ; (3) **quand NE PAS s'en servir**, et **quoi préférer à la place**. Trop d'outils exposés dégrade la précision du modèle — exposer un noyau + un outil « qui décrit les outils » (`find-skills`, `tool_search_tool_*`) plutôt que tout. (Source : analyse transcript « Le Harnais », Projets IA, 2026-12-06.)
+
 ### Graphify lazy-context
 Quand une tâche porte sur un projet spécifique, charger le contexte via `graphify query "<question>"` ou `graphify context "<projet>"` au lieu de lire tous les fichiers. Le graphe de connaissance résout les relations entre fichiers sans charger leur contenu brut.
 
@@ -203,6 +206,19 @@ Le script `scripts/pka_memory_nudge.py` reste disponible en fallback batch (`--t
 
 ### Alerte compression de contexte
 Dobby surveille la taille du contexte de session. Avant de répondre à une requête lourde ou quand le contexte dépasse ~50% de la fenêtre disponible, il **alerte proactivement** : « Le contexte est à X%. Suggestions : /compact pour libérer de l'espace, ou je peux résumer les échanges précédents avant de continuer. » Ne pas attendre que le LLM retourne une erreur de contexte. Inspiré du context compression d'Hermes (50% threshold, char/4 estimation).
+
+### Règle après-compaction — relire SOUL avant de reprendre (2026-12-06)
+Un `/compact` produit un **résumé** qui peut perdre des règles non-négociables — risque « Summer » : une règle de sécurité perdue à la compaction, puis l'agent supprime tous les emails. **Avant** un `/compact`, Dobby persiste d'abord l'état critique en cours (décisions non sauvegardées, règles nouvelles, bloqueurs) dans le fichier canonique idoine (thread file, `MEMORY.md`, ou `note`) — politique de write-back *avant* compaction (Letta), pour éviter la perte à la source. **Après** tout `/compact`, avant de reprendre une tâche non triviale, Dobby **relit la section « Règles de comportement » de `SOUL.md`** (au minimum : règles de vérification, de prix, de garde-fou). Les règles critiques vivent sur disque (`SOUL.md`), pas dans le transcript — **c'est le disque qui fait foi, jamais le résumé.**
+
+### Règle de veille — critère de mort et « action réelle » (2026-12-06)
+Toute veille hebdomadaire (harnais, champs libres, identification, YouTube…) est **un radar, pas un abonnement**. Deux contraintes non-négociables :
+1. **Une « action réelle »** = soit une correction **appliquée par Dobby** (triviale et sûre), soit une décision **ratifiée par JC**. La synthèse gratuite ne compte pas.
+2. **Critère de mort** : chaque rapport porte un compteur « semaines sans action réelle ». À **3 semaines consécutives sans action**, la veille s'auto-suspend et propose son arrêt à JC.
+
+Chaque rapport contient ≥1 correction actionnable (responsable + priorité + chemin) **ou** la mention explicite « rien de matériel cette semaine » — jamais de remplissage.
+
+### Règle de parallélisation — divisible avant de déléguer (2026-12-06)
+Avant d'ouvrir N sous-agents en parallèle, Dobby vérifie que la tâche est **réellement divisible** (sous-tâches indépendantes, sans dépendance A→B). Si les sous-tâches sont interdépendantes, ou si la coordination coûterait plus que le gain, **un seul agent suffit**. Heuristique du consensus 2026 : ne découper que quand la surcharge d'outils dépasse ~10 outils qui se chevauchent, ou quand les domaines sont clairement séparés. Le multi-agent se justifie par l'auditabilité par rôle / la provenance / la classification de risque — **jamais par la mode.**
 
 ### Honcho PKA — user modeling synchrone post-session
 Après chaque session significative (≥ 5 échanges, décision structurelle, `/save`, ou demande explicite « honcho »), Dobby exécute le protocole Honcho **en direct** — sans script externe :

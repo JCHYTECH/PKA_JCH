@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-06 11:01 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-06 13:26 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -27,6 +27,7 @@ Source : `01_AI_IT_TOOLS/thread-ai-it-tools.md`
 - [x] **P2 · Yahoo → Gmail CLOS · (JC + Dobby)** ✅ `jc_havaux@yahoo.com` ajouté à Gmail (OAuth ShuttleCloud), import en tâche de fond (~3 600 mails, jusqu'à 2 j) ; fréquence auto (pas de réglage manuel OAuth) ; 2FA + mot de passe renouvelés ; email jchytech.be retiré (forwarde vers arteon.be).
 - [ ] **P2 · — · (Dobby)** Repropose les 2 insights Honcho `stored` (id 16 délégation technique, 17 rapport état physique) quand ils auront mûri
 - [ ] **P2 · — · (Dobby)** Veille M4 : suivre la publication des poids + un index tierce AA/Vals croisant M4 vs DeepSeek V4 Pro avant toute réévaluation d'adoption
+- [ ] **P2 · — · (Dobby)** Régénérer `bootstrap-context.md` au prochain lancement (périmé au 29-11 : règles SOUL + USER.md d'aujourd'hui absentes)
 
 ## 02_ARTEON
 
