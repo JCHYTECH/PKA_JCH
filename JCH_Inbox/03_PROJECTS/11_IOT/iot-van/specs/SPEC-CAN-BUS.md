@@ -44,7 +44,7 @@ Les capteurs Zigbee de portes restent nécessaires pour les scénarios en campin
 ## 2. Architecture cible
 
 ```text
-[Port OBD-II / Exosfer]
+[Port OBD-II — WiCAN Pro direct (Exosfer reporté)]
           │
           ▼
       [WiCAN Pro]
@@ -151,7 +151,7 @@ Une veille de 1 mA représente environ 0,024 Ah/jour **pour le module seul**, ho
 
 ### 4.3 Exosfer et garantie
 
-L'Exosfer OBD Protect est reçu, mais son montage avec le WiCAN n'est pas documenté comme compatible. Vérifier d'abord le passage des signaux, l'alimentation, le verrouillage et les recommandations des fabricants.
+**Exosfer reporté (décision JC 07/12/2026) :** l'Exosfer OBD Protect n'est pas utilisé pendant plusieurs mois. Le WiCAN Pro se branche donc directement sur la prise OBD, sans adaptateur. La compatibilité Exosfer/WiCAN n'est plus une contrainte pour l'échéance 15/12 ; elle sera réévaluée si l'antivol est remonté ultérieurement.
 
 « Lecture seule » ne suffit pas à affirmer un risque de garantie nul : le polling, les réveils du bus, le montage mécanique et la consommation permanente doivent aussi être considérés. Aucun flash ou écriture ECU n'est nécessaire pour le premier diagnostic.
 
@@ -199,7 +199,7 @@ La checklist détaillée et les accès sont dans [`OPERATIONS-CAN-OBD.md`](../OP
 2. Tester contact mis, moteur arrêté, puis moteur tournant à l'arrêt.
 3. Importer seulement des PIDs candidats compris et réversibles ; consigner les réponses et non-réponses.
 4. Comparer les mesures au tableau de bord ; tester les portes et pneus seulement si le BCM répond.
-5. Vérifier l'Exosfer à chaque étape et ne jamais contourner sa protection.
+5. Exosfer reporté (décision JC 07/12) : non requis pour cette phase — WiCAN Pro branché directement sur l'OBD.
 6. Tester la reconnexion après redémarrage des équipements.
 
 ### Phase 3 — Veille et automatisation

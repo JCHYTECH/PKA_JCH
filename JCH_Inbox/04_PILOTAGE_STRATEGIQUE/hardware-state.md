@@ -90,11 +90,15 @@
 
 | Composant | Qté | Statut | Notes |
 |-----------|-----|--------|-------|
-| Bluetti Elite 100 V2 (power station) | 1 | ⏳ INTENTION / À COMMANDER | 1 024 Wh LiFePO4, onduleur 1 800 W sinus pur (surtension 2 700 W), entrée solaire 1 000 W, USB-C 140 W/100 W, 11,3 kg. Couvre le pic 230 V (Nespresso 1 310 W + MBP + iPad + iPhone + JBL ≈ 1 555 W) sans solliciter la batterie cellule. |
+| Bluetti Elite 100 V2 (power station) | 1 | ✅ REÇU (07/12/2026) | 1 024 Wh LiFePO4, onduleur 1 800 W sinus pur (surtension 2 700 W), entrée solaire 1 000 W, USB-C 140 W/100 W, 11,3 kg. Couvre le pic 230 V (Nespresso 1 310 W + MBP + iPad + iPhone + JBL ≈ 1 555 W) sans solliciter la batterie cellule. |
 | Bluetti PV200 (panneau 200 W) | 1 | ⏳ INTENTION / À COMMANDER | Plié 59×63 cm, 7,3 kg, IP67, béquille, MC4. Déployé au sol sous l'auvent (à l'arrêt). Voc 26,1 V → compatible entrée 12–60 V. |
 | Rallonge MC4 (5–10 m) | 1 | ⏳ INTENTION / À COMMANDER | Relie le PV200 (auvent) au Bluetti (cellule). |
 
 *Recharge en roulant : Charger 1 (560 W, alternateur) en option — Charger 2 non retenu (pas de solaire + alternateur simultané).*
+
+*Décision 07/12/2026 : le **RPi 5 HAOS est alimenté par la Bluetti** via **230 V + alim officielle RPi 5** ; pas d'UPS — **alarme HA sur batterie Bluetti** pour éviter le crash RPi. Chaîne X1200/DC-DC abandonnée. Bluetti installée dans le placard, sortie vers l'étagère au-dessus de la banquette arrière.*
+
+*Le **RUT240 est également alimenté par la Bluetti** (sortie 12 V DC → entrée 9–30 V du routeur).*
 
 ## IT / Divers
 

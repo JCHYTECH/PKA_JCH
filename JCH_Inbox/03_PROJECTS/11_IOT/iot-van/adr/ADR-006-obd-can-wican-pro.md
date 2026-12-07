@@ -14,7 +14,7 @@ Le van est un Westfalia Kelsey 2026 sur porteur Ford Transit Custom 170 CV 4x4 (
 
 Les bus, adresses ECU, PIDs et données effectivement accessibles doivent être vérifiés sur ce véhicule. La présence d'un dépôt communautaire Ford Transit ne prouve pas la compatibilité avec le Transit Custom 2026 ou l'aménagement Westfalia.
 
-Un Exosfer OBD Protect est également reçu. Sa compatibilité mécanique et électrique avec le WiCAN Pro n'est pas validée ; il ne doit pas être contourné.
+Un Exosfer OBD Protect est également reçu. **Décision JC 07/12/2026 : Exosfer reporté** — non utilisé pendant plusieurs mois, donc le WiCAN Pro est branché directement sur la prise OBD, sans adaptateur. La compatibilité Exosfer/WiCAN n'est plus un prérequis pour l'échéance 15/12.
 
 ## Décision
 
@@ -33,7 +33,7 @@ Principes :
 - **MQTT local** avec entités réellement découvertes, sans noms ou valeurs fictifs ;
 - **veille et réveil configurables**, avec mesure de consommation et de l'effet sur les ECU ;
 - **capteurs Zigbee conservés** pour les portes et scénarios de camping tant que le CAN n'est pas éprouvé ;
-- **aucune écriture ECU**, aucun contournement Exosfer et aucun flash systématique.
+- **aucune écriture ECU** et aucun flash systématique ; Exosfer reporté (non monté pendant plusieurs mois).
 
 ## État au 2026-11-05
 
@@ -66,7 +66,7 @@ Principes :
 Réévaluer l'approche si :
 
 - les PIDs essentiels ne sont pas accessibles ou sont incohérents après diagnostic adapté ;
-- l'Exosfer ne peut pas fonctionner avec le montage sans compromis de sécurité ;
+- ~~l'Exosfer ne peut pas fonctionner avec le montage~~ (reporté — décision JC 07/12) ;
 - la consommation ou les réveils du bus dépassent le budget électrique accepté par JC ;
 - la reconnexion locale n'est pas fiable après redémarrage ou perte réseau.
 

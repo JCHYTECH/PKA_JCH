@@ -39,7 +39,7 @@
    * **Niveaux d'eaux :** Eau propre (`sensor.fresh_water_level`), Eaux grises (`sensor.grey_water_level`).
 4. **Capteurs Auxiliaires & Énergie (Phases ultérieures) :**
    * Victron SmartShunt 500A + MPPT 100/20 (Liaison VE.Direct → USB).
-   * Assiette déléguée à l'iPhone (MPU6050 écarté de la cible actuelle), station BME280, Mopeka Pro Check BLE en P3, GPS u-blox 7 USB et ESP32-CAM en phases ultérieures.
+   * ~~Assiette déléguée à l'iPhone~~ — abandonnée (VB FullAir auto-nivelant) ; station BME280, Mopeka Pro Check BLE en P3, GPS u-blox 7 USB et ESP32-CAM en phases ultérieures.
 
 ### 1.3 Architecture Réseau Distribuée
 

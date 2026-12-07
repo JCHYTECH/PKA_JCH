@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-07 17:35 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-07 18:09 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -109,16 +109,18 @@ Source : `11_IOT/thread-iot.md`
 - [ ] **P1 · si doute sur un capteur · (JC + Dobby)** Contrôler une mesure fraîche ; aucune entité LQI/linkquality/last_seen n'est exposée, donc ne pas conclure à une panne sur les seules valeurs retenues.
 - [ ] **P1 · si nouvelle coupure USB · (JC + Dobby)** Tester une courte rallonge USB2 saine, puis l'alimentation officielle directe du RPi, une variable à la fois. Ne pas mettre à jour le firmware pour masquer une coupure USB.
 - [ ] **P0 · M5 · (JC + Dobby)** Décider si le second dongle doit équiper le M5 ; ensuite corriger le pont série ou arrêter le service Zigbee2MQTT inutilisé. Ne pas laisser la boucle de redémarrage sans traitement.
-- [ ] **P0 · avant achat · (Dobby + Forge)** Identifier physiquement le X1205 et ses accus, vérifier boîtier X1201-C1/X1200 et sélectionner le DC-DC USB-C PD 5 A ; obtenir les prix réels.
+- [ ] **P0 · avant achat · (Dobby + Forge)** RPi alimenté par la Bluetti via **230 V + alim officielle** (décision 07/12) → X1200/DC-DC abandonnés, UPS non nécessaire. Reste : câbler la sortie Bluetti → étagère banquette arrière.
 - [ ] **P0 · 15/12 · (JC + Dobby)** Revalider les 10 articles P1 (~121 € historiques), les silentblocs et le coating ; aucun total final tant que les prix manquent.
-- [ ] **P0 · accès local van · (Dobby + Forge)** Brancher/configurer le RUT240, établir le réseau van puis valider WiCAN → MQTT → HA, les entités réelles et Exosfer. Aucun flash requis pour ce premier diagnostic.
+- [ ] **P0 · jeudi 10/12 · (JC + Dobby + Forge)** Intervention locale : brancher/configurer le RUT240, établir le réseau van, valider WiCAN → MQTT → HA et les entités réelles (Exosfer reporté). Aucun flash requis.
+- [ ] **P1 · avant itinérance · (JC)** Procurer une carte SIM + forfait pour le **RUT240** (le 4G distant Tailscale en dépend ; sans SIM, l'accès distant ne marche qu'en Wi-Fi).
 - [ ] **P0 · avant flash · (Dobby + Forge)** Corriger le GPIO8 du DS300 Tap et valider la chaîne d'alimentation.
 - [ ] **P0 · 15/12 · (Dobby + JC)** Installer et tester l'ensemble dans Lupo.
-- [ ] **À réception · (JC + Dobby)** Confirmer le second ZBDongle-E puis documenter son installation ; ne pas rouvrir pour autant le gel serre/maison.
-- [ ] **P2 · quand JC voudra · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz (compatibilité WiFi, flash, interface web) → `cozmo-reborn/README.md` (fichier de travail) + `karotz-reborn/resurrection-karotz-2026-11-09.md`.
+- [x] **Reçu 07/12 · (JC + Dobby)** Second ZBDongle-E reçu et affecté au **RPi Lupo** ; documenter son installation (serre/maison reste gelé).
+- [ ] 🔁 **REPORTÉ (07/12) — P2 · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz → `cozmo-reborn/README.md` + `karotz-reborn/resurrection-karotz-2026-11-09.md`.
 - [ ] **P1 · reçues 02/12 · (JC + Dobby)** Appairer les 2 prises **Sonoff S60ZBTPF** reçues le 02/12 : bureau → RPi Home (`192.168.128.132`, canal 11) pour l'automatisation enceintes ; van → RPi Lupo (canal 15) pour la coupure 230 V. Ne pas confondre les deux coordinateurs.
-- [ ] **P2 · après appairage van · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisation : couper la prise **S60ZBTPF** (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Plancher batterie et charge à couper à définir.
-- [ ] **P2 · si intégration voulue · (Dobby + Forge)** VB FullAir (suspension complète + auto-nivelant, facture 8 545 € HT) : paramètres hauteur/pression/compresseur/ASCU hors OBD — étudier l'interface de l'unité ASCU (propriétaire) avant tout engagement ; ne pas l'ajouter au périmètre WiCAN Pro.
+- [ ] **P2 · après appairage van · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 (**reçu 07/12**) au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisations : (1) **alarme sur batterie Bluetti basse** pour éviter le crash RPi (le Bluetti alimente le RPi), (2) couper la prise **S60ZBTPF** (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Plancher batterie et charge à couper à définir.
+- [ ] 🔁 **REPORTÉ (07/12) — P2 · (Dobby + Forge)** VB FullAir : paramètres hauteur/pression/compresseur/ASCU hors OBD — étudier l'interface ASCU plus tard ; hors périmètre 15/12.
+- [ ] 🔁 **REPORTÉ (07/12) — P2 · (JC + Dobby)** Objectif : voir HA sur l'écran du van via CarPlay (app Companion, dashboard simplifié). Séquence HA iPhone → iPad → écran van. Réf. `iot-van/carplay/CARPLAY.md`.
 
 ## 12_VENTE_OCCASION
 

@@ -92,7 +92,7 @@ ESP32-C3 + ADS1115 → lecture tensions batteries, niveaux cuves et états relai
 
 ### 3.4 Autres modules
 
-- **Assiette van** : inclinomètre délégué à l'iPhone (MPU6050 supprimé 23/07) — specs `assiette-van-*`.
+- **Assiette van** : ~~inclinomètre délégué à l'iPhone~~ **abandonné 07/12** — le nivellement est couvert par la suspension **VB FullAir auto-nivelant** ; specs `assiette-van-*` conservées pour l'historique.
 - **CarPlay** : `iot-van/carplay/`.
 - **Dashboard** : `iot-van/dashboard/ui-lovelace.yaml`, à réconcilier avec les entités réelles avant usage.
 - **Enclosure** : boîtier météo `iot-van/enclosure/lupo-meteo-enclosure.scad`.

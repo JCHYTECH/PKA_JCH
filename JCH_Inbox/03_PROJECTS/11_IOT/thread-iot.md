@@ -1,7 +1,7 @@
 # Thread — IOT / Domotique
 
 > Living document maintenu par Dobby 🦉.
-> **Dernière mise à jour** : 2026-12-07 — SPEC-CAN-BUS **v1.2** (ajout temp huile/catalyseur + PIDs Ford-spécifiques AdBlue/huile/alternateur/confort/FAP) ; VB FullAir identifié (suspension complète + auto-nivelant), paramètres hors OBD (unité ASCU séparée).
+> **Dernière mise à jour** : 2026-12-07 — SPEC-CAN-BUS **v1.2** ; VB FullAir (hors OBD) ; Exosfer reporté ; assiette retirée ; Bluetti reçu + alimente RPi/RUT240 ; **second dongle reçu (RPi Lupo)** ; **intervention van jeudi 10/12** ; **3 P2 reportés**.
 > **Statut** : 🔴 P0 van Lupo — échéance **15 décembre 2026**, inchangée. GRILLPLATS bureau : 🟡 pivot Matter/Apple Home (prochaine session) ; serre/maison : pilote actif, développement gelé.
 
 ---
@@ -25,11 +25,11 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 | RPi Home — bureau | 🟡 | HAOS **18.5**, Core/Supervisor **2026.11.0**, HTTP 200 sur `http://192.168.128.132/`. Matter Server officiel **9.3.0** démarré ; intégrations Matter/Thread présentes ; réseau Thread Apple `Myhome718172319` préféré. Aucun nœud Matter au 30/11 |
 | GRILLPLATS — enceintes bureau | 🟡 | Prise IKEA `306.200.51`. **Mode Zigbee « caché » confirmé non fonctionnel** (4 essais, reset OK mais zéro join reçu par Z2M — firmware probablement sans ce mode). Pivot vers **Matter/Apple Home** : prochaine étape = appairer dans Apple Home (scan QR) puis partage multi-admin vers HA |
 | Van — NVMe | ⚫ | Fanxiang 256 Go retiré physiquement ; décision SD seule |
-| Van — alimentation | 🟡 | Remplacement **X1205 → X1200** envisagé, non commandé. X1200 validé sur datasheet en 5,1 V/5 A avec jauge I²C ; compatibilité du boîtier X1201-C1 et format réel des accus à vérifier. DC-DC USB-C PD 5 A à spécifier |
-| Van — réseau | 🔴 | **RUT240 en stock**, mais aucune liaison Ethernet sur le RPi et aucun réseau van configuré. Le RPi utilise `192.168.129.16` sur le Wi-Fi maison |
+| Van — alimentation | 🟡 | **RPi alimenté par la Bluetti Elite 100 V2** (décision 07/12) : mode **230 V + alim officielle RPi 5** ; pas d'UPS — **alarme HA sur l'état batterie Bluetti** pour éviter le crash RPi. Chaîne X1200/DC-DC abandonnée. Bluetti dans le placard, sortie vers l'étagère au-dessus de la banquette arrière |
+| Van — réseau | 🔴 | **RUT240 en stock** (alimenté par la Bluetti, 12 V DC), mais aucune liaison Ethernet sur le RPi, aucun réseau van configuré et **pas encore de SIM 4G**. Le RPi utilise `192.168.129.16` sur le Wi-Fi maison |
 | Van — boîtier | 🟡 | X1201-C1 monté ; silentblocs et coating restants ; compatibilité avec le X1200 non présumée |
 | Van — capteurs | 🟡 | WiCAN Pro documenté comme physiquement installé ; **AirGuard Lupo SNZB-02UL** appairé. Dernière trame réelle retrouvée à 13:01 : 20,9 °C, 51,8 %, batterie 100 %, LQI 56/255 ; mesure fraîche à revalider. Lot P1 de **10 articles, ~121 € estimés**, température frigo incluse |
-| Van — CAN/OBD | 🔴 | Aucun appareil WiCAN ni entité CAN dans le registre HA consulté ; aucune remontée réelle validée. Spec **v1.2** (~33 candidats) ; les 17+ entités et la compatibilité Exosfer restent à tester |
+| Van — CAN/OBD | 🔴 | Aucun appareil WiCAN ni entité CAN dans le registre HA consulté ; aucune remontée réelle validée. Spec **v1.2** (~33 candidats). **Exosfer reporté** (07/12) → WiCAN Pro branché directement sur l'OBD, sans adaptateur |
 | Esneux — pilote HA | 🟡 | HA accessible via Tailscale ; deux appareils **AirGuard Lupo/Serre** enregistrés. Signal Lupo précédemment satisfaisant à 12 m à travers murs |
 | Esneux — Zigbee | 🟢 | ZBDongle-E déplacé du port noyau `1-2` vers `3-2`, puis une relance Z2M contrôlée. Test initial de 10 min puis contrôle à 23:50, près de 3 h après le changement : service actif, USB présent, MQTT connecté, aucune nouvelle coupure ni sous-tension. AirGuard Serre à 23:46 : **22,5 °C, 55,7 %, batterie 95 %, LQI 255/255**. Second dongle toujours commandé, réception non confirmée |
 | Serre / maison | ⚪ | Développement fonctionnel et automatisations gelés ; AirGuard Serre = SNZB-02DR2 |
@@ -42,6 +42,13 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-12-07 | **Exosfer reporté** : non utilisé pendant plusieurs mois → WiCAN Pro branché directement sur la prise OBD, sans adaptateur ni contrainte de compatibilité | Décision JC 07/12 ; lève le blocage « compatibilité Exosfer » pour l'intégration CAN de l'échéance 15/12 ; l'Exosfer reste disponible pour plus tard |
+| 2026-12-07 | **Assiette/niveau retiré** : le nivellement automatique VB FullAir couvre le besoin → plus d'applicatif « niveau Lupo » sur iPhone (SPEC-ASSIETTE obsolète) | Décision JC 07/12 ; le van se met de niveau tout seul ; l'inclinomètre iPhone/MPU6050 est abandonné |
+| 2026-12-07 | **RPi alimenté par la Bluetti** (230 V + alim officielle RPi 5) ; pas d'UPS — **alarme HA sur batterie Bluetti** pour éviter le crash RPi | Décision JC 07/12 ; chaîne X1200/DC-DC abandonnée ; Bluetti installée dans le placard, sortie vers l'étagère au-dessus de la banquette arrière |
+| 2026-12-07 | **RUT240 alimenté par la Bluetti** (sortie 12 V DC → entrée 9–30 V du routeur) | Décision JC 07/12 ; évite la double conversion 230 V, libère une prise ; conso ~3–5 W négligeable |
+| 2026-12-07 | **Intervention van : jeudi 10/12** — session locale (RUT240, WiCAN, Ethernet, câblage Bluetti → étagère) | Périmètre 15/12 = Zigbee + alimentation Bluetti + chaîne CAN + DS300 ; Cozmo, VB FullAir ASCU et HA écran van reportés |
+| 2026-12-07 | **Second ZBDongle-E reçu, affecté au RPi Lupo** | L'arbitrage M5 vs van est tranché : le dongle est sur Lupo ; le M5 reste sans hub Zigbee opérationnel |
+| 2026-12-07 | **Recharge Bluetti : à l'arrêt** (230 V camping / lieux visités type restaurant) ; WiCAN confirmé dans le véhicule ; **pas encore de SIM RUT240** | PV200 et chargeur alternateur non retenus pour l'instant ; le 4G distant attend une carte SIM |
 | 2026-12-07 | **SPEC-CAN-BUS v1.2** : ajout `engine_oil_temp` (0x5C), `catalyst_temp` (0x3C/0x3D) + §3.3 Ford-spécifique (AdBlue, huile moteur, alternateur, confort, FAP) — à valider via FORScan/MS-CAN | Liste candidats étendue ~27 → ~33 paramètres ; lecture seule, aucune écriture ECU |
 | 2026-12-07 | **VB FullAir hors OBD** : les paramètres suspension (hauteurs, pression, compresseur, ASCU) ne passent pas par le WiCAN Pro — unité ASCU propriétaire séparée | Chemin séparé à étudier si intégration voulue ; hors scope SPEC-CAN-BUS |
 | 2026-11-30 | **Abandon du mode Zigbee GRILLPLATS** (indisponible sur l'exemplaire) → bascule sur Matter/Apple Home officiel | 4 essais de la séquence 10s/4×/8× sans aucun join reçu par Z2M malgré Permit Join ouvert ; la fiche Z2M avertit que le mode caché peut être retiré par firmware |
@@ -73,16 +80,18 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 - [ ] **P1 · si doute sur un capteur · (JC + Dobby)** Contrôler une mesure fraîche ; aucune entité LQI/linkquality/last_seen n'est exposée, donc ne pas conclure à une panne sur les seules valeurs retenues.
 - [ ] **P1 · si nouvelle coupure USB · (JC + Dobby)** Tester une courte rallonge USB2 saine, puis l'alimentation officielle directe du RPi, une variable à la fois. Ne pas mettre à jour le firmware pour masquer une coupure USB.
 - [ ] **P0 · M5 · (JC + Dobby)** Décider si le second dongle doit équiper le M5 ; ensuite corriger le pont série ou arrêter le service Zigbee2MQTT inutilisé. Ne pas laisser la boucle de redémarrage sans traitement.
-- [ ] **P0 · avant achat · (Dobby + Forge)** Identifier physiquement le X1205 et ses accus, vérifier boîtier X1201-C1/X1200 et sélectionner le DC-DC USB-C PD 5 A ; obtenir les prix réels.
+- [ ] **P0 · avant achat · (Dobby + Forge)** RPi alimenté par la Bluetti via **230 V + alim officielle** (décision 07/12) → X1200/DC-DC abandonnés, UPS non nécessaire. Reste : câbler la sortie Bluetti → étagère banquette arrière.
 - [ ] **P0 · 15/12 · (JC + Dobby)** Revalider les 10 articles P1 (~121 € historiques), les silentblocs et le coating ; aucun total final tant que les prix manquent.
-- [ ] **P0 · accès local van · (Dobby + Forge)** Brancher/configurer le RUT240, établir le réseau van puis valider WiCAN → MQTT → HA, les entités réelles et Exosfer. Aucun flash requis pour ce premier diagnostic.
+- [ ] **P0 · jeudi 10/12 · (JC + Dobby + Forge)** Intervention locale : brancher/configurer le RUT240, établir le réseau van, valider WiCAN → MQTT → HA et les entités réelles (Exosfer reporté). Aucun flash requis.
+- [ ] **P1 · avant itinérance · (JC)** Procurer une carte SIM + forfait pour le **RUT240** (le 4G distant Tailscale en dépend ; sans SIM, l'accès distant ne marche qu'en Wi-Fi).
 - [ ] **P0 · avant flash · (Dobby + Forge)** Corriger le GPIO8 du DS300 Tap et valider la chaîne d'alimentation.
 - [ ] **P0 · 15/12 · (Dobby + JC)** Installer et tester l'ensemble dans Lupo.
-- [ ] **À réception · (JC + Dobby)** Confirmer le second ZBDongle-E puis documenter son installation ; ne pas rouvrir pour autant le gel serre/maison.
-- [ ] **P2 · quand JC voudra · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz (compatibilité WiFi, flash, interface web) → `cozmo-reborn/README.md` (fichier de travail) + `karotz-reborn/resurrection-karotz-2026-11-09.md`.
+- [x] **Reçu 07/12 · (JC + Dobby)** Second ZBDongle-E reçu et affecté au **RPi Lupo** ; documenter son installation (serre/maison reste gelé).
+- [ ] 🔁 **REPORTÉ (07/12) — P2 · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz → `cozmo-reborn/README.md` + `karotz-reborn/resurrection-karotz-2026-11-09.md`.
 - [ ] **P1 · reçues 02/12 · (JC + Dobby)** Appairer les 2 prises **Sonoff S60ZBTPF** reçues le 02/12 : bureau → RPi Home (`192.168.128.132`, canal 11) pour l'automatisation enceintes ; van → RPi Lupo (canal 15) pour la coupure 230 V. Ne pas confondre les deux coordinateurs.
-- [ ] **P2 · après appairage van · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisation : couper la prise **S60ZBTPF** (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Plancher batterie et charge à couper à définir.
-- [ ] **P2 · si intégration voulue · (Dobby + Forge)** VB FullAir (suspension complète + auto-nivelant, facture 8 545 € HT) : paramètres hauteur/pression/compresseur/ASCU hors OBD — étudier l'interface de l'unité ASCU (propriétaire) avant tout engagement ; ne pas l'ajouter au périmètre WiCAN Pro.
+- [ ] **P2 · après appairage van · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 (**reçu 07/12**) au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisations : (1) **alarme sur batterie Bluetti basse** pour éviter le crash RPi (le Bluetti alimente le RPi), (2) couper la prise **S60ZBTPF** (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Plancher batterie et charge à couper à définir.
+- [ ] 🔁 **REPORTÉ (07/12) — P2 · (Dobby + Forge)** VB FullAir : paramètres hauteur/pression/compresseur/ASCU hors OBD — étudier l'interface ASCU plus tard ; hors périmètre 15/12.
+- [ ] 🔁 **REPORTÉ (07/12) — P2 · (JC + Dobby)** Objectif : voir HA sur l'écran du van via CarPlay (app Companion, dashboard simplifié). Séquence HA iPhone → iPad → écran van. Réf. `iot-van/carplay/CARPLAY.md`.
 
 ## TTD — Done
 
