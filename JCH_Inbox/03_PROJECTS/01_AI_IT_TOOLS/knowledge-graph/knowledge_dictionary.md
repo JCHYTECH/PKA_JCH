@@ -313,7 +313,7 @@ validated: 2026-05-29
 - aliases:
   - 02_ARTEON
 - category: project
-- folder: `JCH_Inbox/03_PROJECTS/02_ARTEON`
+- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/edition`
 - ambiguity: none recorded
 
 ## 03_WILDNEXUS
@@ -331,7 +331,7 @@ validated: 2026-05-29
 - aliases:
   - 05_PHOTO_AI_JURY
 - category: project
-- folder: `JCH_Inbox/03_PROJECTS/05_PHOTO_AI_JURY`
+- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/jury`
 - ambiguity: none recorded
 
 ## 06_PHOTO_NATURE
@@ -340,7 +340,7 @@ validated: 2026-05-29
 - aliases:
   - 06_PHOTO_NATURE
 - category: project
-- folder: `JCH_Inbox/03_PROJECTS/06_PHOTO_NATURE`
+- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/capture`
 - ambiguity: none recorded
 
 ## 07_TRAVELS
@@ -431,7 +431,7 @@ validated: 2026-05-29
 - aliases:
   - ChatGPT
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/06_PHOTO_NATURE/tech/printing`
+- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/capture/tech/printing`
 - ambiguity: excluded — terme trop générique, validé JCH 2026-05-29
 - wikilink: false
 
@@ -496,7 +496,7 @@ validated: 2026-05-29
 - aliases:
   - Git
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/06_PHOTO_NATURE/FAUNE_AUTOUR/docs/graphify-notes`
+- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/capture/FAUNE_AUTOUR/docs/graphify-notes`
 - ambiguity: none recorded
 
 ## Graphify
@@ -505,7 +505,7 @@ validated: 2026-05-29
 - aliases:
   - Graphify
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/06_PHOTO_NATURE/FAUNE_AUTOUR/docs/graphify-notes`
+- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/capture/FAUNE_AUTOUR/docs/graphify-notes`
 - ambiguity: none recorded
 
 ## LoRa

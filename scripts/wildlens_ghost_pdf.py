@@ -23,7 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WL = ROOT / "JCH_Inbox" / "03_PROJECTS" / "02_ARTEON" / "wildlens"
+WL = ROOT / "JCH_Inbox" / "03_PROJECTS" / "02_PHOTO/edition" / "wildlens"
 FR_DIR = WL / "editions" / "fr"
 THEME = WL / "theme" / "wildlens-arteon"
 CSS = (THEME / "assets" / "css" / "style.css").read_text(encoding="utf-8")

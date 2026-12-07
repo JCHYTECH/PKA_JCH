@@ -22,8 +22,8 @@ PROJECTS_DIR = ROOT / "JCH_Inbox" / "03_PROJECTS"
 TTD_PATH = PROJECTS_DIR / "TTD.md"
 
 PROJECT_ORDER = [
-    "01_AI_IT_TOOLS", "02_ARTEON", "03_WILDNEXUS", "05_PHOTO_AI_JURY",
-    "06_PHOTO_NATURE", "07_TRAVELS", "08_VETALYX", "10_FUTURE_INVEST",
+    "01_AI_IT_TOOLS", "02_PHOTO", "03_WILDNEXUS",
+    "07_TRAVELS", "08_VETALYX", "10_FUTURE_INVEST",
     "11_IOT", "12_VENTE_OCCASION",
 ]
 
@@ -32,11 +32,10 @@ HEADER_TMPL = """# TTD — Vue consolidée (tous projets)
 > `last_updated: {stamp}` — régénéré automatiquement"""
 
 
-def find_thread_file(project_dir: Path) -> Path | None:
+def find_thread_files(project_dir: Path) -> list[Path]:
     if not project_dir.exists():
-        return None
-    threads = sorted(project_dir.glob("thread-*.md"))
-    return threads[0] if threads else None
+        return []
+    return sorted(project_dir.glob("thread-*.md"))
 
 
 def extract_pending(thread_file: Path) -> list[str]:
@@ -61,10 +60,13 @@ def build() -> dict[str, list[str]]:
     """{projet: [lignes pending]}"""
     out: dict[str, list[str]] = {}
     for proj in PROJECT_ORDER:
-        tf = find_thread_file(PROJECTS_DIR / proj)
-        if tf is None:
+        tfs = find_thread_files(PROJECTS_DIR / proj)
+        if not tfs:
             continue
-        out[proj] = extract_pending(tf)
+        items: list[str] = []
+        for tf in tfs:
+            items.extend(extract_pending(tf))
+        out[proj] = items
     return out
 
 
@@ -74,9 +76,10 @@ def render(projects: dict[str, list[str]]) -> str:
     for proj in PROJECT_ORDER:
         if proj not in projects:
             continue
-        tf = find_thread_file(PROJECTS_DIR / proj)
+        tfs = find_thread_files(PROJECTS_DIR / proj)
         parts.append(f"\n## {proj}\n")
-        parts.append(f"Source : `{proj}/{tf.name}`\n")
+        for tf in tfs:
+            parts.append(f"Source : `{proj}/{tf.name}`\n")
         parts.extend(projects[proj])
     return "\n".join(parts).rstrip() + "\n"
 

@@ -44,7 +44,7 @@ from datetime import datetime
 from pathlib import Path
 
 PKA_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_REPORT_DIR = PKA_ROOT / "JCH_Inbox" / "03_PROJECTS" / "05_PHOTO_AI_JURY" / "ai-checks"
+DEFAULT_REPORT_DIR = PKA_ROOT / "JCH_Inbox" / "03_PROJECTS" / "02_PHOTO/jury" / "ai-checks"
 
 MODEL_NAME = "capcheck/ai-image-detection"
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".bmp"}

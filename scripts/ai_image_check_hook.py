@@ -33,7 +33,7 @@ REMINDER = (
     "    → Il faut creuser la piste : ENTRAÎNER UN DÉTECTEUR SUR LES PHOTOS DE JCH.\n"
     "    C'est la seule voie pour détecter une image PARTIELLEMENT générée\n"
     "    (les classifieurs publics sont mesurés inutilisables : 12/12 faux positifs).\n"
-    "    Réf. : 05_PHOTO_AI_JURY/ai-image-detection.md § Pistes\n"
+    "    Réf. : 02_PHOTO/jury/ai-image-detection.md § Pistes\n"
     + "─" * 68 + "\n"
 )
 

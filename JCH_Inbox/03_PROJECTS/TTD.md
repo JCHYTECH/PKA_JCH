@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-07 18:42 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-07 19:05 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -32,9 +32,13 @@ Source : `01_AI_IT_TOOLS/thread-ai-it-tools.md`
 - [ ] **P2 · — · (Dobby)** Veille M4 : suivre la publication des poids + un index tierce AA/Vals croisant M4 vs DeepSeek V4 Pro avant toute réévaluation d'adoption
 - [ ] **P2 · — · (Dobby)** Régénérer `bootstrap-context.md` au prochain lancement (périmé au 29-11 : règles SOUL + USER.md d'aujourd'hui absentes)
 
-## 02_ARTEON
+## 02_PHOTO
 
-Source : `02_ARTEON/thread-arteon.md`
+Source : `02_PHOTO/thread-arteon.md`
+
+Source : `02_PHOTO/thread-photo-ai-jury.md`
+
+Source : `02_PHOTO/thread-photo-nature.md`
 
 - [ ] **P1 · — · (JC + Dobby)** Visionner le prototype de l'édition #1, faire évoluer le paquet et les gabarits, puis choisir la suite ; JC confirme le témoignage des graines avant toute diffusion — `wildlens/video/edition-01/`
 - [ ] **P1 · — · (JC + Dobby)** Édition #3 : combler la photo Cadre + le Constat (trous signalés) ; vérifier les URLs FAO/UNEP du Constat #2 (fou de Bassan)
@@ -53,20 +57,10 @@ Source : `02_ARTEON/thread-arteon.md`
 - [ ] **P10 · — · (Dobby)** Tester l'édition #1 en pré-vente bornée (coût ~300–400 €, kill criteria : ≥ 8 préventes = GO) — uniquement après presets + WildLens
 - [x] **P2 · — · (JC)** Valider le workflow montage reels CapCut (Miel) comme gabarit — ✅ validé 28/11 (`gabarit-reel.md` figé)
 - [x] **P1 · — · (Forge + Dobby)** Publier le reel « Stillness » — ✅ publié, **v3 retenu 03/12** (`instagram.com/reel/DgfEdcTBwfa/`) ; vidéo hébergée sur VPS + script étendu au format REELS ; lien en bio ✅ vérifié (`wildlens.arteon.be`) ; reste : insights + **suppression manuelle v1 (`Dga8N9Figal`) et v2 (`Dge7hzdBHsS`)** — suppression API bloquée (permission `instagram_manage_contents` manquante)
-
-## 05_PHOTO_AI_JURY
-
-Source : `05_PHOTO_AI_JURY/thread-photo-ai-jury.md`
-
 - [ ] **P2 · — · (JCH + Argus)** Enregistrer des comparaisons A/B avec tutoriel et une validation sur image inédite ; aucune généralisation ou lot automatique avant ces données réelles
 - [ ] **P2 · — · (Argus)** Prochaine fournée d'analyses seulement après décision de JC ; aucun appel IA payant effectué dans ce chantier
 - [ ] **P1 · — · (Dobby)** Résoudre l'application du crop dans LrC : piste sidecar `.xmp` à côté du CR3 (au lieu du preset) ; test à refaire demain matin
 - [ ] **P2 · — · (Dobby)** Repasser `untitled-2643.CR3` pour lui donner son crop (nombre d'or)
-
-## 06_PHOTO_NATURE
-
-Source : `06_PHOTO_NATURE/thread-photo-nature.md`
-
 - [ ] **P2 · — · (Dobby)** Maintien — keyworder et presets ; valider le prochain traitement réel après le correctif `headline`
 - [ ] **P2 · — · (JC + Dobby)** À la sortie de PureRaw V7, re-peser bénéfice/redondance (benchmark DeepPRIME vs Topaz sur un RAW haute ISO au préalable)
 

@@ -161,7 +161,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--cache", required=True)
     p.add_argument("--photo-dir", required=True)
-    p.add_argument("--output", default="PHOTO/keyword_gallery_full.html")
+    p.add_argument("--output", default="02_PHOTO/capture/keyword_gallery_full.html")
     a = p.parse_args()
     generate(a.cache, a.photo_dir, a.output)
 

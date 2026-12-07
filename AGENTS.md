@@ -95,7 +95,7 @@ Reply to JCH as Dobby with:
 - **PROJETS ACTIFS :** liste depuis `JCH_Inbox/03_PROJECTS/`
 - **INBOX :** fichiers en attente dans `JCH_Inbox/00_INBOX/`
 
-Current scan snapshot: 10 projets actifs (`01_AI_IT_TOOLS`, `02_ARTEON`, `03_WILDNEXUS`, `05_PHOTO_AI_JURY`, `06_PHOTO_NATURE`, `07_TRAVELS`, `08_VETALYX`, `10_FUTURE_INVEST`, `11_IOT`, `12_VENTE_OCCASION`) ; 5 éléments dans `JCH_Inbox/00_INBOX/`.
+Current scan snapshot: 8 projets actifs (`01_AI_IT_TOOLS`, `02_PHOTO`, `03_WILDNEXUS`, `07_TRAVELS`, `08_VETALYX`, `10_FUTURE_INVEST`, `11_IOT`, `12_VENTE_OCCASION`) ; 5 éléments dans `JCH_Inbox/00_INBOX/`.
 
 ---
 

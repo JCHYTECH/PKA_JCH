@@ -18,7 +18,7 @@ sys.path.append(MODULES)
 
 import DaVinciResolveScript as dvr  # noqa: E402
 
-VIDEO = Path("/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video")
+VIDEO = Path("/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_PHOTO/edition/wildlens/video")
 VO = sorted((VIDEO / "vo").glob("scene-*.mp3"))          # 9
 CLIPS = sorted((VIDEO / "clips").glob("*.mp4"))          # 3
 ASSETS = sorted((VIDEO / "assets").glob("*"))            # 10 images

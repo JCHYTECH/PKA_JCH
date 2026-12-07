@@ -36,10 +36,10 @@ DEFAULT_M1_URL     = os.environ.get("OLLAMA_BASE", "http://127.0.0.1:11435") + "
 SUPPORTED_EXTS     = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".dng", ".webp"}
 SCRIPT_DIR         = Path(__file__).resolve().parent
 REPO_ROOT          = SCRIPT_DIR.parent
-PROMPT_FILE        = REPO_ROOT / "JCH_Inbox/03_PROJECTS/06_PHOTO_NATURE/keyword_prompt.md"
-TAXONOMY_FILE      = REPO_ROOT / "JCH_Inbox/03_PROJECTS/06_PHOTO_NATURE/keyword_taxonomy.json"
-CACHE_FILE         = REPO_ROOT / "JCH_Inbox/03_PROJECTS/06_PHOTO_NATURE/keyword_cache.json"
-TEMPLATES_FILE     = REPO_ROOT / "JCH_Inbox/03_PROJECTS/06_PHOTO_NATURE/prompt_templates.json"
+PROMPT_FILE        = REPO_ROOT / "JCH_Inbox/03_PROJECTS/02_PHOTO/capture/keyword_prompt.md"
+TAXONOMY_FILE      = REPO_ROOT / "JCH_Inbox/03_PROJECTS/02_PHOTO/capture/keyword_taxonomy.json"
+CACHE_FILE         = REPO_ROOT / "JCH_Inbox/03_PROJECTS/02_PHOTO/capture/keyword_cache.json"
+TEMPLATES_FILE     = REPO_ROOT / "JCH_Inbox/03_PROJECTS/02_PHOTO/capture/prompt_templates.json"
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 def load_prompt() -> str:

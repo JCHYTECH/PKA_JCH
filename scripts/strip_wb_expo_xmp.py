@@ -11,7 +11,7 @@ import os
 import glob
 import sys
 
-DIR = "JCH_Inbox/03_PROJECTS/02_ARTEON/presets-naturaliste"
+DIR = "JCH_Inbox/03_PROJECTS/02_PHOTO/edition/presets-naturaliste"
 KEYS = ("crs:WhiteBalance=", "crs:ColorTemperature=", "crs:Tint=", "crs:Exposure2012=")
 
 

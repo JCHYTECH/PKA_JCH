@@ -1,0 +1,10 @@
+{
+  "text_sha256": "65c4b1b20238ae1ece230fc858029a70124d28dd73848035811061279340dfd6",
+  "provider": "ElevenLabs",
+  "voice": "Brian",
+  "model": "eleven_multilingual_v2",
+  "speed": 0.9,
+  "generated_at": "2026-11-29T21:46:38.590254+00:00",
+  "cache_key_sha256": "be091fd852177dd4dedcade478cea57e96cecf39e975fe2dce70c124c5bc6997",
+  "voice_id": "nPczCjzI2devNBz1zQrb"
+}

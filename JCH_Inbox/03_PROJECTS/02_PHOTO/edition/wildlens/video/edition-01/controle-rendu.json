@@ -1,0 +1,839 @@
+{
+  "generated_at": "2026-11-29T21:54:41.831831+00:00",
+  "source_sha256": "594551965d6d6cb0c17201e823bdf23c710c25ed99930f4d5f77be95a81d5638",
+  "renderer_sha256": "b68d55e699bc71fcc5c16176762d9991ceda122f6f461fdc76bea1238894e9e0",
+  "source_hash_matches": true,
+  "all_scene_asset_ids_resolve": true,
+  "all_music_asset_ids_resolve": true,
+  "all_asset_paths_exist": true,
+  "asset_checksums_sha256": {
+    "photo-rouge-gorge": "4f4079b84b4ca925f554a6894cc4c34fd62870ea30052dcb597e4dc90110c54e",
+    "ambience-originale": "c2adce3d16723ab720a3b90c18609a5c68aaa07284a799f1e183f4a3901defa2",
+    "ambience-originale-vertical": "ce32a6f98ea3ff17be2256bcfc8dd0fdb1939a4c85b7ffd18d8a8f5d5ddbe1de",
+    "font-space-grotesk": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+    "font-lora": "822a6621ccbe8d97d20ac88c1c41f5615c9c2c202eaa75f272cd452aac6475a7",
+    "font-ibm-plex-mono": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+  },
+  "all_assets_have_rights_records": true,
+  "font_files_present": true,
+  "variants": [
+    {
+      "variant_id": "master-youtube-fr",
+      "output_path": "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/renders/WildLens-edition-01-regarde-le-en-face-roughcut-FR.mp4",
+      "output_sha256": "d0070f61f76d83703df67608463310990039be155a5679f0de1677a9bf5b6984",
+      "duration_seconds": 197.52,
+      "width": 1920,
+      "height": 1080,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate_hz": 48000,
+      "audio_channels": 2,
+      "subtitle_path": "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/sous-titres-master-FR.srt",
+      "subtitle_cue_count": 55,
+      "subtitle_minimum_duration_seconds": 1.073,
+      "subtitle_short_cue_alert_threshold_seconds": 1.0,
+      "subtitle_short_cue_indices": [],
+      "subtitle_timing_method": "script_text_weighted_by_words_per_scene_not_human_proofread",
+      "subtitle_narration_sha256": "54da95f5a709af9f05d2f01b279dd1a2d5f80812e1a3d3414843e816ee2c7ff1",
+      "subtitle_caption_boxes": [
+        {
+          "cue": 1,
+          "bounds": [
+            691,
+            937,
+            1228,
+            1016
+          ]
+        },
+        {
+          "cue": 2,
+          "bounds": [
+            641,
+            937,
+            1279,
+            1016
+          ]
+        },
+        {
+          "cue": 3,
+          "bounds": [
+            749,
+            937,
+            1171,
+            1016
+          ]
+        },
+        {
+          "cue": 4,
+          "bounds": [
+            593,
+            890,
+            1327,
+            1016
+          ]
+        },
+        {
+          "cue": 5,
+          "bounds": [
+            580,
+            890,
+            1340,
+            1016
+          ]
+        },
+        {
+          "cue": 6,
+          "bounds": [
+            599,
+            937,
+            1320,
+            1016
+          ]
+        },
+        {
+          "cue": 7,
+          "bounds": [
+            588,
+            890,
+            1332,
+            1016
+          ]
+        },
+        {
+          "cue": 8,
+          "bounds": [
+            639,
+            890,
+            1280,
+            1016
+          ]
+        },
+        {
+          "cue": 9,
+          "bounds": [
+            629,
+            890,
+            1291,
+            1016
+          ]
+        },
+        {
+          "cue": 10,
+          "bounds": [
+            578,
+            890,
+            1342,
+            1016
+          ]
+        },
+        {
+          "cue": 11,
+          "bounds": [
+            607,
+            937,
+            1312,
+            1016
+          ]
+        },
+        {
+          "cue": 12,
+          "bounds": [
+            621,
+            890,
+            1299,
+            1016
+          ]
+        },
+        {
+          "cue": 13,
+          "bounds": [
+            617,
+            890,
+            1302,
+            1016
+          ]
+        },
+        {
+          "cue": 14,
+          "bounds": [
+            689,
+            937,
+            1230,
+            1016
+          ]
+        },
+        {
+          "cue": 15,
+          "bounds": [
+            581,
+            937,
+            1339,
+            1016
+          ]
+        },
+        {
+          "cue": 16,
+          "bounds": [
+            626,
+            890,
+            1293,
+            1016
+          ]
+        },
+        {
+          "cue": 17,
+          "bounds": [
+            616,
+            890,
+            1303,
+            1016
+          ]
+        },
+        {
+          "cue": 18,
+          "bounds": [
+            659,
+            890,
+            1260,
+            1016
+          ]
+        },
+        {
+          "cue": 19,
+          "bounds": [
+            626,
+            890,
+            1294,
+            1016
+          ]
+        },
+        {
+          "cue": 20,
+          "bounds": [
+            606,
+            937,
+            1314,
+            1016
+          ]
+        },
+        {
+          "cue": 21,
+          "bounds": [
+            571,
+            890,
+            1348,
+            1016
+          ]
+        },
+        {
+          "cue": 22,
+          "bounds": [
+            585,
+            890,
+            1335,
+            1016
+          ]
+        },
+        {
+          "cue": 23,
+          "bounds": [
+            597,
+            890,
+            1322,
+            1016
+          ]
+        },
+        {
+          "cue": 24,
+          "bounds": [
+            737,
+            937,
+            1182,
+            1016
+          ]
+        },
+        {
+          "cue": 25,
+          "bounds": [
+            573,
+            937,
+            1347,
+            1016
+          ]
+        },
+        {
+          "cue": 26,
+          "bounds": [
+            628,
+            890,
+            1291,
+            1016
+          ]
+        },
+        {
+          "cue": 27,
+          "bounds": [
+            576,
+            890,
+            1344,
+            1016
+          ]
+        },
+        {
+          "cue": 28,
+          "bounds": [
+            583,
+            890,
+            1336,
+            1016
+          ]
+        },
+        {
+          "cue": 29,
+          "bounds": [
+            601,
+            890,
+            1319,
+            1016
+          ]
+        },
+        {
+          "cue": 30,
+          "bounds": [
+            626,
+            890,
+            1293,
+            1016
+          ]
+        },
+        {
+          "cue": 31,
+          "bounds": [
+            658,
+            890,
+            1262,
+            1016
+          ]
+        },
+        {
+          "cue": 32,
+          "bounds": [
+            598,
+            890,
+            1322,
+            1016
+          ]
+        },
+        {
+          "cue": 33,
+          "bounds": [
+            600,
+            937,
+            1319,
+            1016
+          ]
+        },
+        {
+          "cue": 34,
+          "bounds": [
+            632,
+            937,
+            1287,
+            1016
+          ]
+        },
+        {
+          "cue": 35,
+          "bounds": [
+            606,
+            890,
+            1314,
+            1016
+          ]
+        },
+        {
+          "cue": 36,
+          "bounds": [
+            622,
+            937,
+            1298,
+            1016
+          ]
+        },
+        {
+          "cue": 37,
+          "bounds": [
+            582,
+            890,
+            1337,
+            1016
+          ]
+        },
+        {
+          "cue": 38,
+          "bounds": [
+            566,
+            890,
+            1354,
+            1016
+          ]
+        },
+        {
+          "cue": 39,
+          "bounds": [
+            634,
+            890,
+            1285,
+            1016
+          ]
+        },
+        {
+          "cue": 40,
+          "bounds": [
+            617,
+            890,
+            1303,
+            1016
+          ]
+        },
+        {
+          "cue": 41,
+          "bounds": [
+            643,
+            890,
+            1277,
+            1016
+          ]
+        },
+        {
+          "cue": 42,
+          "bounds": [
+            585,
+            890,
+            1334,
+            1016
+          ]
+        },
+        {
+          "cue": 43,
+          "bounds": [
+            575,
+            890,
+            1345,
+            1016
+          ]
+        },
+        {
+          "cue": 44,
+          "bounds": [
+            585,
+            890,
+            1335,
+            1016
+          ]
+        },
+        {
+          "cue": 45,
+          "bounds": [
+            626,
+            890,
+            1294,
+            1016
+          ]
+        },
+        {
+          "cue": 46,
+          "bounds": [
+            567,
+            890,
+            1353,
+            1016
+          ]
+        },
+        {
+          "cue": 47,
+          "bounds": [
+            601,
+            937,
+            1319,
+            1016
+          ]
+        },
+        {
+          "cue": 48,
+          "bounds": [
+            652,
+            890,
+            1268,
+            1016
+          ]
+        },
+        {
+          "cue": 49,
+          "bounds": [
+            717,
+            937,
+            1202,
+            1016
+          ]
+        },
+        {
+          "cue": 50,
+          "bounds": [
+            754,
+            937,
+            1166,
+            1016
+          ]
+        },
+        {
+          "cue": 51,
+          "bounds": [
+            818,
+            937,
+            1101,
+            1016
+          ]
+        },
+        {
+          "cue": 52,
+          "bounds": [
+            571,
+            890,
+            1348,
+            1016
+          ]
+        },
+        {
+          "cue": 53,
+          "bounds": [
+            627,
+            890,
+            1292,
+            1016
+          ]
+        },
+        {
+          "cue": 54,
+          "bounds": [
+            596,
+            890,
+            1323,
+            1016
+          ]
+        },
+        {
+          "cue": 55,
+          "bounds": [
+            624,
+            937,
+            1296,
+            1016
+          ]
+        }
+      ],
+      "caption_pixel_visibility": {
+        "method": "mean_absolute_rgb_difference_final_vs_assembled_at_caption_box_first_middle_last_cue_not_ocr",
+        "minimum_mean_difference_threshold": 2.0,
+        "samples": [
+          {
+            "cue": 1,
+            "midpoint_seconds": 1.336,
+            "mean_absolute_pixel_difference": 147.61
+          },
+          {
+            "cue": 28,
+            "midpoint_seconds": 97.959,
+            "mean_absolute_pixel_difference": 162.305
+          },
+          {
+            "cue": 55,
+            "midpoint_seconds": 193.983,
+            "mean_absolute_pixel_difference": 92.289
+          }
+        ],
+        "pass": true
+      },
+      "ambience_path": "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/ambience-master.wav",
+      "ambience_sha256": "c2adce3d16723ab720a3b90c18609a5c68aaa07284a799f1e183f4a3901defa2",
+      "ambience_duration_seconds": 197.501,
+      "loudness": {
+        "integrated_lufs": -16.1,
+        "true_peak_dbtp": -1.4,
+        "measurement": "EBU R128 via FFmpeg ebur128=peak=true"
+      },
+      "render_timings_seconds": {
+        "voice_seconds": 0.075,
+        "scene_render_seconds": 7.722,
+        "mix_and_subtitles_seconds": 17.632,
+        "total_seconds": 25.741
+      },
+      "checks": {
+        "dimensions_match": true,
+        "fps_match": true,
+        "duration_within_internal_target": true,
+        "audio_stream_present": true,
+        "audio_48khz": true,
+        "full_decode_without_error": true,
+        "subtitle_cues_present": true,
+        "subtitle_cues_monotonic": true,
+        "subtitle_last_cue_within_video": true,
+        "subtitle_narration_coverage": true,
+        "subtitle_overlay_count_matches": true,
+        "subtitle_boxes_within_safe_areas": true,
+        "sampled_burned_captions_visible": true,
+        "ambience_duration_matches_variant": true,
+        "loudness_measured": true,
+        "true_peak_at_or_below_minus_1": true
+      },
+      "technical_roughcut_pass": true,
+      "publication_ready": false,
+      "human_checks_pending": [
+        "narration_listening",
+        "captions_proofreading",
+        "facts_and_rights_review",
+        "jc_final_approval"
+      ]
+    },
+    {
+      "variant_id": "court-instagram-fr",
+      "output_path": "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/renders/WildLens-edition-01-intention-roughcut-vertical-FR.mp4",
+      "output_sha256": "063140c0d861034cac249652e46c40b2f78eec54d3039aa3e397538659b9c281",
+      "duration_seconds": 37.2,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate_hz": 48000,
+      "audio_channels": 2,
+      "subtitle_path": "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/sous-titres-vertical-FR.srt",
+      "subtitle_cue_count": 14,
+      "subtitle_minimum_duration_seconds": 1.416,
+      "subtitle_short_cue_alert_threshold_seconds": 1.0,
+      "subtitle_short_cue_indices": [],
+      "subtitle_timing_method": "script_text_weighted_by_words_per_scene_not_human_proofread",
+      "subtitle_narration_sha256": "ba95a43042c4d49d4d7a6bc360ef590b9d5ce86512788ba9786f23aa139c0aed",
+      "subtitle_caption_boxes": [
+        {
+          "cue": 1,
+          "bounds": [
+            322,
+            1338,
+            758,
+            1470
+          ]
+        },
+        {
+          "cue": 2,
+          "bounds": [
+            398,
+            1388,
+            682,
+            1470
+          ]
+        },
+        {
+          "cue": 3,
+          "bounds": [
+            283,
+            1388,
+            797,
+            1470
+          ]
+        },
+        {
+          "cue": 4,
+          "bounds": [
+            268,
+            1338,
+            812,
+            1470
+          ]
+        },
+        {
+          "cue": 5,
+          "bounds": [
+            298,
+            1338,
+            782,
+            1470
+          ]
+        },
+        {
+          "cue": 6,
+          "bounds": [
+            313,
+            1338,
+            766,
+            1470
+          ]
+        },
+        {
+          "cue": 7,
+          "bounds": [
+            320,
+            1338,
+            760,
+            1470
+          ]
+        },
+        {
+          "cue": 8,
+          "bounds": [
+            343,
+            1338,
+            737,
+            1470
+          ]
+        },
+        {
+          "cue": 9,
+          "bounds": [
+            278,
+            1338,
+            802,
+            1470
+          ]
+        },
+        {
+          "cue": 10,
+          "bounds": [
+            306,
+            1288,
+            774,
+            1470
+          ]
+        },
+        {
+          "cue": 11,
+          "bounds": [
+            289,
+            1338,
+            791,
+            1470
+          ]
+        },
+        {
+          "cue": 12,
+          "bounds": [
+            291,
+            1388,
+            789,
+            1470
+          ]
+        },
+        {
+          "cue": 13,
+          "bounds": [
+            276,
+            1338,
+            804,
+            1470
+          ]
+        },
+        {
+          "cue": 14,
+          "bounds": [
+            291,
+            1338,
+            788,
+            1470
+          ]
+        }
+      ],
+      "caption_pixel_visibility": {
+        "method": "mean_absolute_rgb_difference_final_vs_assembled_at_caption_box_first_middle_last_cue_not_ocr",
+        "minimum_mean_difference_threshold": 2.0,
+        "samples": [
+          {
+            "cue": 1,
+            "midpoint_seconds": 1.236,
+            "mean_absolute_pixel_difference": 104.949
+          },
+          {
+            "cue": 8,
+            "midpoint_seconds": 18.287,
+            "mean_absolute_pixel_difference": 163.915
+          },
+          {
+            "cue": 14,
+            "midpoint_seconds": 34.271,
+            "mean_absolute_pixel_difference": 14.17
+          }
+        ],
+        "pass": true
+      },
+      "ambience_path": "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/ambience-court-instagram-fr.wav",
+      "ambience_sha256": "ce32a6f98ea3ff17be2256bcfc8dd0fdb1939a4c85b7ffd18d8a8f5d5ddbe1de",
+      "ambience_duration_seconds": 37.188,
+      "loudness": {
+        "integrated_lufs": -16.5,
+        "true_peak_dbtp": -1.4,
+        "measurement": "EBU R128 via FFmpeg ebur128=peak=true"
+      },
+      "render_timings_seconds": {
+        "voice_seconds": 0.001,
+        "scene_render_seconds": 1.895,
+        "mix_and_subtitles_seconds": 4.585,
+        "total_seconds": 6.678
+      },
+      "checks": {
+        "dimensions_match": true,
+        "fps_match": true,
+        "duration_within_internal_target": true,
+        "audio_stream_present": true,
+        "audio_48khz": true,
+        "full_decode_without_error": true,
+        "subtitle_cues_present": true,
+        "subtitle_cues_monotonic": true,
+        "subtitle_last_cue_within_video": true,
+        "subtitle_narration_coverage": true,
+        "subtitle_overlay_count_matches": true,
+        "subtitle_boxes_within_safe_areas": true,
+        "sampled_burned_captions_visible": true,
+        "ambience_duration_matches_variant": true,
+        "loudness_measured": true,
+        "true_peak_at_or_below_minus_1": true
+      },
+      "technical_roughcut_pass": true,
+      "publication_ready": false,
+      "human_checks_pending": [
+        "narration_listening",
+        "captions_proofreading",
+        "facts_and_rights_review",
+        "jc_final_approval"
+      ]
+    }
+  ],
+  "elapsed_render_and_validation_seconds": 35.497,
+  "timing_scope": "wall_clock_of_this_render_and_validation_run_including_tts_cache_not_full_production_or_human_time",
+  "automation_measurement": {
+    "machine_operations_completed": [
+      "data_validation",
+      "layout_generation",
+      "voice_generation_or_cache",
+      "subtitle_generation",
+      "scene_rendering",
+      "assembly",
+      "original_ambience",
+      "audio_mix_loudness",
+      "subtitle_burn_in",
+      "ffprobe_full_decode_qc"
+    ],
+    "human_operations_not_performed": [
+      "end_to_end_listening",
+      "subtitle_proofreading",
+      "field_testimony_confirmation",
+      "publication_rights_review",
+      "final_editorial_approval",
+      "publication"
+    ],
+    "actual_human_minutes": null,
+    "actual_automation_percentage": null,
+    "reason": "Un décompte d'opérations automatiques n'est pas un taux de temps automatisé ; le temps humain de revue n'est pas encore mesuré."
+  },
+  "technical_roughcut_pass": true,
+  "publication_ready": false
+}

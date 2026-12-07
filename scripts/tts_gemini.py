@@ -24,7 +24,7 @@ from pathlib import Path
 from google import genai
 
 TTS_MODEL = "gemini-2.5-flash-preview-tts"
-VIDEO_DIR = Path(__file__).resolve().parent.parent / "JCH_Inbox" / "03_PROJECTS" / "02_ARTEON" / "wildlens" / "video"
+VIDEO_DIR = Path(__file__).resolve().parent.parent / "JCH_Inbox" / "03_PROJECTS" / "02_PHOTO/edition" / "wildlens" / "video"
 
 CANDIDATE_VOICES = ["Zephyr", "Puck", "Charon", "Orion", "Ursa", "Kore", "Leda"]
 

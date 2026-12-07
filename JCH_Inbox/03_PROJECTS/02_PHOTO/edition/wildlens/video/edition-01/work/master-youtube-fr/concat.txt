@@ -1,0 +1,8 @@
+file '/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/master-youtube-fr/scene-01.mp4'
+file '/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/master-youtube-fr/scene-02.mp4'
+file '/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/master-youtube-fr/scene-03.mp4'
+file '/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/master-youtube-fr/scene-04.mp4'
+file '/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/master-youtube-fr/scene-05.mp4'
+file '/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/master-youtube-fr/scene-06.mp4'
+file '/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/master-youtube-fr/scene-07.mp4'
+file '/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/master-youtube-fr/scene-08.mp4'

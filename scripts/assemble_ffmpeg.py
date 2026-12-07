@@ -16,7 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-VIDEO = Path("/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video")
+VIDEO = Path("/Users/jchavauxm5/PKA_JCH/JCH_Inbox/03_PROJECTS/02_PHOTO/edition/wildlens/video")
 ASSETS = VIDEO / "assets"
 CLIPS = VIDEO / "clips"
 VO = VIDEO / "vo"

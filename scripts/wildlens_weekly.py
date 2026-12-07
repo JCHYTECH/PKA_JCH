@@ -21,7 +21,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTEON_DIR = ROOT / "JCH_Inbox" / "03_PROJECTS" / "02_ARTEON"
+ARTEON_DIR = ROOT / "JCH_Inbox" / "03_PROJECTS" / "02_PHOTO/edition"
 WILDLENS_DIR = ARTEON_DIR / "wildlens"
 EDITIONS_DIR = WILDLENS_DIR / "editions"
 REPORTS_DIR = WILDLENS_DIR / "reports"

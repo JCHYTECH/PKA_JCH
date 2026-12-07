@@ -15,7 +15,7 @@ import os
 import glob
 import sys
 
-DIR = "JCH_Inbox/03_PROJECTS/02_ARTEON/presets-naturaliste"
+DIR = "JCH_Inbox/03_PROJECTS/02_PHOTO/edition/presets-naturaliste"
 
 DESIGN = {
     "Signature Fin Art Cinematique": (40, 3, 0, 0, 0, 50, -20),   # référence universelle

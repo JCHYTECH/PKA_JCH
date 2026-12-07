@@ -4,6 +4,6 @@ DB_PATH = (
     Path(__file__).resolve().parent.parent
     / "JCH_Inbox"
     / "03_PROJECTS"
-    / "05_PHOTO_AI_JURY"
+    / "02_PHOTO/jury"
     / "argus_critique.db"
 )

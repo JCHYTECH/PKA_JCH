@@ -21,8 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tts_elevenlabs import synth  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-STORY = ROOT / "JCH_Inbox" / "03_PROJECTS" / "02_ARTEON" / "wildlens" / "video" / "storyboard-FR.md"
-OUT_DIR = ROOT / "JCH_Inbox" / "03_PROJECTS" / "02_ARTEON" / "wildlens" / "video" / "vo"
+STORY = ROOT / "JCH_Inbox" / "03_PROJECTS" / "02_PHOTO/edition" / "wildlens" / "video" / "storyboard-FR.md"
+OUT_DIR = ROOT / "JCH_Inbox" / "03_PROJECTS" / "02_PHOTO/edition" / "wildlens" / "video" / "vo"
 
 # Voix retenue par JC : Brian — grave, chaleureux, rassurant
 DEFAULT_VOICE = "nPczCjzI2devNBz1zQrb"

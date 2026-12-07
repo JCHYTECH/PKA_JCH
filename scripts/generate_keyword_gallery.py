@@ -4,7 +4,7 @@ generate_keyword_gallery.py — HTML visual gallery from photo keyword cache.
 One card per photo: thumbnail left, keywords right, grouped by category.
 
 Usage:
-  python3 scripts/generate_keyword_gallery.py --cache 06_PHOTO_NATURE/keyword_cache.json --photo-dir "/Users/jchavauxm5/Desktop/LrC To /" --output PHOTO/keyword_gallery.html
+  python3 scripts/generate_keyword_gallery.py --cache 02_PHOTO/capture/keyword_cache.json --photo-dir "/Users/jchavauxm5/Desktop/LrC To /" --output 02_PHOTO/capture/keyword_gallery.html
 """
 
 from __future__ import annotations
@@ -225,7 +225,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate HTML keyword gallery")
     parser.add_argument("--cache", required=True, help="Path to keyword_cache.json")
     parser.add_argument("--photo-dir", required=True, help="Root photo directory")
-    parser.add_argument("--output", default="PHOTO/keyword_gallery.html", help="Output HTML path")
+    parser.add_argument("--output", default="02_PHOTO/capture/keyword_gallery.html", help="Output HTML path")
     args = parser.parse_args()
 
     cache_p = Path(args.cache)

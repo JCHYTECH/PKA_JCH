@@ -1,0 +1,251 @@
+schema_version: "1.0"
+package:
+  id: "wl-AAAAMMJJ-slug"
+  slug: "slug"
+  title: "Titre de travail"
+  status: "source_loaded"
+  language: "fr"
+  created_at: null
+  updated_at: null
+  owner: "Dobby"
+  editorial_approval_required: true
+  publication_requires_explicit_jc_approval: true
+
+source:
+  kind: "edition"
+  canonical_path: "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/editions/fr/fichier.md"
+  canonical_url: null
+  source_hash_sha256: "REMPLACER_PAR_EMPREINTE_SHA256"
+  source_date: null
+  source_version: null
+  facts_status: "to_verify"
+  rights_status: "to_clear"
+  approved_for_adaptation: false
+  additional_inputs:
+    - path: null
+      kind: "powerpoint_notes"
+      source_hash_sha256: null
+      role: "narration"
+
+positioning:
+  audience: "photographes naturalistes francophones"
+  promise: "Une idée précise, pas une promesse de viralité"
+  single_takeaway: "La seule idée que le spectateur doit retenir"
+  cta: "Lire le numéro complet sur WildLens"
+  destination_url: null
+
+claims:
+  - id: "claim-001"
+    text: "Fait vérifiable distinct de l'opinion éditoriale"
+    section: "Le Cadre"
+    primary_source_url: null
+    source_title: null
+    source_publisher: null
+    source_publication_date: null
+    checked_against_source: false
+    reviewer: null
+    checked_at: null
+    status: "candidate"
+
+assets:
+  - id: "asset-001"
+    path: "chemin/depuis/racine/PKA/asset.jpg"
+    kind: "photo"
+    origin: "real"
+    creator: null
+    title: null
+    source_url: null
+    captured_at: null
+    checksum_sha256: null
+    species_or_subject: null
+    rights:
+      owner: null
+      licence: null
+      licence_url: null
+      authorization: "to_clear"
+      consent_reference: null
+      attribution: null
+      commercial_use_allowed: null
+      modifications_allowed: null
+    synthetic_disclosure_required: null
+    approved_by_jc: false
+
+scenes:
+  - id: "scene-01"
+    source_sections:
+      - "Le Cadre"
+    purpose: "hook"
+    narration: "Texte affiché dans les sous-titres et réécrit pour l'oreille, non simple lecture de l'article"
+    speech_narration: null
+    on_screen_text: "Une idée courte"
+    start_seconds: 0.0
+    end_seconds: null
+    visual_asset_ids:
+      - "asset-001"
+    visual_treatment: "zoom_lent"
+    claim_ids:
+      - "claim-001"
+    ambience_asset_id: null
+    music_asset_id: null
+    vertical_reframe: "composer_9x16_sans_simple_crop"
+    short_candidate: false
+    fact_check_status: "pending"
+    rights_check_status: "pending"
+
+audio:
+  sample_rate_hz: 48000
+  voice:
+    enabled: true
+    mode: "tts_authorized"
+    provider: null
+    voice_name: null
+    voice_id_local_reference: null
+    model: null
+    speaker_consent_verified: false
+    consent_reference: null
+    speed: 1.0
+    transcript_path: null
+  music:
+    preset: "a_calibrer_sur_pilote"
+    ducking_under_voice: true
+    fade_in_seconds: 1.5
+    fade_out_seconds: 3.0
+  natural_sound:
+    enabled: false
+    recording_rights_verified: false
+  loudness:
+    measurement: "EBU_R128"
+    integrated_lufs_target: -16.0
+    true_peak_dbtp_max: -1.0
+    preset_status: "proposed_pending_listening_test"
+    measured_integrated_lufs: null
+    measured_true_peak_dbtp: null
+  accessibility:
+    subtitles_required_for_narration: true
+    transcript_required: true
+    meaningful_natural_sound_described: true
+
+variants:
+  - id: "master-youtube-fr"
+    family: "essai_narratif"
+    platform: "youtube"
+    aspect_ratio: "16:9"
+    width: 1920
+    height: 1080
+    fps: 25
+    target_duration_seconds: null
+    scene_ids:
+      - "scene-01"
+    renderer: "pillow_ffmpeg"
+    audio_preset: "voix_master"
+    music_asset_id: "asset-001"
+    subtitles_path: null
+    output_path: null
+    render_recipe_hash_sha256: null
+    source_hash_sha256: null
+    status: "planned"
+  - id: "court-instagram-fr"
+    family: "recit_cadre"
+    platform: "instagram"
+    aspect_ratio: "9:16"
+    width: 1080
+    height: 1920
+    fps: 30
+    target_duration_seconds: null
+    scene_ids:
+      - "scene-01"
+    renderer: "pillow_ffmpeg_capcut"
+    audio_preset: "voix_court"
+    music_asset_id: null
+    subtitles_path: null
+    safe_areas:
+      text_top_y: 250
+      text_bottom_y: 1500
+    output_path: null
+    render_recipe_hash_sha256: null
+    source_hash_sha256: null
+    status: "planned"
+
+knowledge:
+  capture_card_ids: []
+  reusable_pattern_ids: []
+  sources_register_path: "JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/sources-web.md"
+  lessons_learned: []
+
+quality:
+  automated:
+    source_hash_matches: false
+    all_scene_asset_ids_resolve: false
+    all_music_asset_ids_resolve: false
+    all_asset_paths_exist: false
+    all_claims_have_primary_sources: false
+    all_assets_have_rights_records: false
+    all_output_checksums_recorded: false
+    duration_within_internal_target: false
+    dimensions_and_fps_match_variant: false
+    audio_stream_present: false
+    loudness_measured: false
+    subtitles_cover_all_narration: false
+    subtitle_timings_monotonic_and_within_video: false
+    text_within_safe_areas: false
+    no_black_or_frozen_frames: false
+    no_missing_fonts: false
+    report_path: null
+  human:
+    facts_reviewed: false
+    rights_reviewed: false
+    narration_listened_end_to_end: false
+    captions_proofread: false
+    mobile_view_checked: false
+    desktop_view_checked: false
+    species_and_real_wildlife_verified: false
+    disclosure_requirements_reviewed: false
+    exceptions: []
+
+approval:
+  editorial_approved_by_jc: false
+  editorial_approved_at: null
+  final_master_approved_by_jc: false
+  final_master_approved_at: null
+  approved_master_checksum_sha256: null
+  publication_authorized_by_jc: false
+  publication_authorization_reference: null
+
+publications:
+  - platform: "youtube"
+    mode: "manual_only"
+    status: "not_authorized"
+    url: null
+    published_at: null
+    published_checksum_sha256: null
+    synthetic_content_disclosure: null
+    title: null
+    description_with_sources: null
+  - platform: "instagram"
+    mode: "manual_only"
+    status: "not_authorized"
+    url: null
+    published_at: null
+    published_checksum_sha256: null
+    synthetic_content_disclosure: null
+    title: null
+    description_with_sources: null
+
+analytics:
+  snapshots: []
+  fields_to_collect:
+    - "date_et_fenetre_de_mesure"
+    - "vues_et_spectateurs_uniques"
+    - "retention_par_format_et_duree"
+    - "abandon_avant_30_secondes"
+    - "clics_vers_ghost"
+    - "abonnements_attribuables"
+    - "retours_qualitatifs"
+  learning_status: "not_started"
+
+history:
+  - at: null
+    actor: null
+    event: "package_created"
+    source_hash_sha256: null
+    details: null

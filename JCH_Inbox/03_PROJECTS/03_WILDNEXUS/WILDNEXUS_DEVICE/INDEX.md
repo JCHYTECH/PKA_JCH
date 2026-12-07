@@ -60,7 +60,7 @@ Une archive est une trace datée, jamais une source d'état actuel. Les mesures 
 | Projet | Emplacement | Statut |
 |--------|-------------|--------|
 | **NEXUS_ACOUSTIC** | [../NEXUS_ACOUSTIC/](../NEXUS_ACOUSTIC/) | P1 — Bioacoustique, BirdNET, classification |
-| **FAUNE_AUTOUR** | [../../06_PHOTO_NATURE/FAUNE_AUTOUR/](../../06_PHOTO_NATURE/FAUNE_AUTOUR/) | Gelé — PWA GBIF |
+| **FAUNE_AUTOUR** | [../../02_PHOTO/capture/FAUNE_AUTOUR/](../../02_PHOTO/capture/FAUNE_AUTOUR/) | Gelé — PWA GBIF |
 | **InsectNet** | [../INSECTNET/](../INSECTNET/) | Pipeline — Classification orthoptères |
 
 ## Verrou P0

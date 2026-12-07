@@ -1,0 +1,750 @@
+schema_version: '1.0'
+package:
+  id: wl-20261129-edition-01
+  slug: edition-01-regarde-le-en-face
+  title: 'WildLens #1 — Regarde-le en face'
+  status: roughcut_rendered_pending_human_review
+  language: fr
+  created_at: '2026-11-29T22:43:37+01:00'
+  updated_at: '2026-11-29T21:54:41.831831+00:00'
+  owner: Dobby
+  editorial_approval_required: true
+  publication_requires_explicit_jc_approval: true
+source:
+  kind: edition
+  canonical_path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/editions/fr/wildlens-edition-1-rouge-gorge.md
+  canonical_url: https://wildlens.arteon.be/wildlens-edition-1
+  source_hash_sha256: 594551965d6d6cb0c17201e823bdf23c710c25ed99930f4d5f77be95a81d5638
+  source_date: '2026-10-31'
+  source_version: published_restructured_2026-11-24
+  facts_status: web_sources_checked_field_testimony_pending
+  rights_status: internal_prototype_only
+  approved_for_adaptation: true
+  additional_inputs: []
+positioning:
+  audience: photographes naturalistes francophones
+  promise: Comprendre pourquoi une image seule ne peut pas prouver son histoire
+  single_takeaway: Les pixels ne contiennent pas l'intention ; il faut conserver la
+    trace et raconter les conditions de création.
+  cta: 'Lire l''édition #1 complète sur WildLens'
+  destination_url: https://wildlens.arteon.be/wildlens-edition-1
+claims:
+- id: claim-001
+  text: Les graines visibles sur la photographie étaient déjà présentes et n'ont pas
+    été offertes par le photographe.
+  section: Le Cadre
+  primary_source_url: https://wildlens.arteon.be/wildlens-edition-1
+  source_title: 'WildLens #1 — Regarde-le en face'
+  source_publisher: JC Havaux / WildLens
+  source_publication_date: '2026-11-18'
+  checked_against_source: false
+  reviewer: null
+  checked_at: null
+  status: field_testimony_to_confirm_before_publication
+- id: claim-002
+  text: L'incendie de Fontainebleau a débuté le 12 juillet 2026 ; près de 2 000 hectares
+    ont été touchés et plus de 1 000 personnes mobilisées au plus fort de la crise.
+  section: Le Constat
+  primary_source_url: https://www.onf.fr/vivre-la-foret/enjeux-foret/feux-foret/%2B/2d9c::fontainebleau-sous-les-flammes-incendie-mobilisation.html
+  source_title: Fontainebleau sous les flammes
+  source_publisher: Office national des forêts
+  source_publication_date: null
+  checked_against_source: true
+  reviewer: Dobby
+  checked_at: '2026-11-29'
+  status: verified_primary
+- id: claim-003
+  text: Des élus ont proposé une suspension de la chasse pour trois ans après les
+    incendies ; le maire de Fontainebleau y était opposé.
+  section: Le Constat
+  primary_source_url: https://www.ouest-france.fr/societe/la-chasse/foret-de-fontainebleau-des-elus-veulent-suspendre-la-chasse-apres-les-incendies-de-lete-le-maire-y-est-defavorable-1e4fa34c-bc11-11f1-9431-be07b240dff0
+  source_title: 'Forêt de Fontainebleau : des élus veulent suspendre la chasse'
+  source_publisher: Ouest-France
+  source_publication_date: 2026-09
+  checked_against_source: true
+  reviewer: Dobby
+  checked_at: '2026-11-29'
+  status: verified_press
+- id: claim-004
+  text: Hasselblad Masters, Garden for Wildlife et Tokina ont retiré ou disqualifié
+    des images après leur sélection, à la suite de signalements publics.
+  section: L'actualité technique
+  primary_source_url: https://www.lumethic.com/en/articles/ai-photo-contest-disqualifications-2026
+  source_title: AI Keeps Slipping Into Photo Contests in 2026. RAW Files Catch It.
+  source_publisher: Lumethic
+  source_publication_date: '2026'
+  checked_against_source: true
+  reviewer: Dobby
+  checked_at: '2026-11-29'
+  status: verified_secondary_with_commercial_interest
+- id: claim-005
+  text: Nikon a disqualifié le 9 octobre 2026 la vidéo gagnante de Small World In
+    Motion pour non-respect de sa règle sur l'IA générative.
+  section: L'actualité technique
+  primary_source_url: https://www.bbc.com/news/articles/cr86z33pdy9vo
+  source_title: Prize-winning image which sparked backlash was AI-generated, Nikon
+    rules
+  source_publisher: BBC
+  source_publication_date: '2026-10-09'
+  checked_against_source: true
+  reviewer: Dobby
+  checked_at: '2026-11-29'
+  status: verified_press
+- id: claim-006
+  text: Content Credentials 2.3 permet d'attacher à un média des données de provenance
+    et un historique de modifications ; cela ne constitue pas une garantie d'honnêteté.
+  section: L'actualité technique
+  primary_source_url: https://c2pa.org/the-c2pa-launches-content-credentials-2-3-and-celebrates-5-years-of-impact-across-the-digital-ecosystem/
+  source_title: The C2PA Launches Content Credentials 2.3
+  source_publisher: C2PA
+  source_publication_date: null
+  checked_against_source: true
+  reviewer: Dobby
+  checked_at: '2026-11-29'
+  status: verified_primary
+assets:
+- id: photo-rouge-gorge
+  path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/photos/2026-10-31-rouge-gorge-retouche.jpg
+  kind: photo
+  origin: real
+  creator: JC Havaux
+  title: Rouge-gorge dans la neige
+  source_url: https://wildlens.arteon.be/wildlens-edition-1
+  captured_at: null
+  checksum_sha256: 4f4079b84b4ca925f554a6894cc4c34fd62870ea30052dcb597e4dc90110c54e
+  species_or_subject: Erithacus rubecula
+  rights:
+    owner: JC Havaux / ARTEON
+    licence: tous droits réservés — usage interne ARTEON
+    licence_url: null
+    authorization: internal_prototype
+    consent_reference: 'photo publiée comme feature_image de l''édition #1'
+    attribution: © JC Havaux / ARTEON
+    commercial_use_allowed: true
+    modifications_allowed: true
+  synthetic_disclosure_required: false
+  approved_by_jc: true
+- id: ambience-originale
+  path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/ambience-master.wav
+  kind: generated_sound
+  origin: procedural_original
+  creator: Dobby / FFmpeg
+  title: Souffle discret — synthèse sonore originale sans échantillon
+  source_url: null
+  captured_at: null
+  checksum_sha256: c2adce3d16723ab720a3b90c18609a5c68aaa07284a799f1e183f4a3901defa2
+  species_or_subject: null
+  rights:
+    owner: ARTEON
+    licence: création interne sans échantillon externe
+    licence_url: null
+    authorization: internal_prototype
+    consent_reference: null
+    attribution: null
+    commercial_use_allowed: true
+    modifications_allowed: true
+  synthetic_disclosure_required: null
+  approved_by_jc: false
+- id: ambience-originale-vertical
+  path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/work/ambience-court-instagram-fr.wav
+  kind: generated_sound
+  origin: procedural_original
+  creator: Dobby / FFmpeg
+  title: Souffle discret vertical — synthèse sonore originale sans échantillon
+  source_url: null
+  captured_at: null
+  checksum_sha256: ce32a6f98ea3ff17be2256bcfc8dd0fdb1939a4c85b7ffd18d8a8f5d5ddbe1de
+  species_or_subject: null
+  rights:
+    owner: ARTEON
+    licence: création interne sans échantillon externe
+    licence_url: null
+    authorization: internal_prototype
+    consent_reference: null
+    attribution: null
+    commercial_use_allowed: true
+    modifications_allowed: true
+  synthetic_disclosure_required: null
+  approved_by_jc: false
+- id: font-space-grotesk
+  path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/fonts/SpaceGrotesk-Variable.ttf
+  kind: font
+  origin: google_fonts
+  creator: Florian Karsten
+  title: Space Grotesk
+  source_url: https://github.com/google/fonts/tree/main/ofl/spacegrotesk
+  captured_at: null
+  checksum_sha256: acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72
+  species_or_subject: null
+  rights:
+    owner: Florian Karsten
+    licence: SIL Open Font License 1.1
+    licence_url: https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt
+    authorization: ofl
+    consent_reference: null
+    attribution: null
+    commercial_use_allowed: true
+    modifications_allowed: true
+  synthetic_disclosure_required: false
+  approved_by_jc: false
+- id: font-lora
+  path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/fonts/Lora-Variable.ttf
+  kind: font
+  origin: google_fonts
+  creator: Cyreal
+  title: Lora
+  source_url: https://github.com/google/fonts/tree/main/ofl/lora
+  captured_at: null
+  checksum_sha256: 822a6621ccbe8d97d20ac88c1c41f5615c9c2c202eaa75f272cd452aac6475a7
+  species_or_subject: null
+  rights:
+    owner: Cyreal
+    licence: SIL Open Font License 1.1
+    licence_url: https://raw.githubusercontent.com/google/fonts/main/ofl/lora/OFL.txt
+    authorization: ofl
+    consent_reference: null
+    attribution: null
+    commercial_use_allowed: true
+    modifications_allowed: true
+  synthetic_disclosure_required: false
+  approved_by_jc: false
+- id: font-ibm-plex-mono
+  path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/fonts/IBMPlexMono-Regular.ttf
+  kind: font
+  origin: google_fonts
+  creator: IBM
+  title: IBM Plex Mono
+  source_url: https://github.com/google/fonts/tree/main/ofl/ibmplexmono
+  captured_at: null
+  checksum_sha256: 6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46
+  species_or_subject: null
+  rights:
+    owner: IBM
+    licence: SIL Open Font License 1.1
+    licence_url: https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/OFL.txt
+    authorization: ofl
+    consent_reference: null
+    attribution: null
+    commercial_use_allowed: true
+    modifications_allowed: true
+  synthetic_disclosure_required: false
+  approved_by_jc: false
+scenes:
+- id: scene-01
+  variant_id: master-youtube-fr
+  source_sections:
+  - Le Cadre
+  purpose: hook
+  layout: photo_title
+  narration: 'Ce rouge-gorge a l''air appâté. Pourtant, les graines étaient déjà là.
+    Rien ne lui a été offert. Et c''est bien là le problème : en regardant seulement
+    cette photographie, personne ne peut faire la différence. Les pixels ne contiennent
+    pas l''intention.'
+  title: 'Regarde-le
+
+    en face'
+  on_screen_text: Une image peut-elle prouver qu'elle est vraie ?
+  eyebrow: 'WILDLENS · ÉDITION #1'
+  visual_asset_ids:
+  - photo-rouge-gorge
+  visual_treatment: composition_photo_et_typographie
+  claim_ids:
+  - claim-001
+  music_asset_id: ambience-originale
+  pad_after_seconds: 0.8
+  vertical_reframe: version verticale réécrite dans scene-v01
+  short_candidate: false
+  fact_check_status: field_testimony_to_confirm
+  rights_check_status: internal_prototype_only
+- id: scene-02
+  variant_id: master-youtube-fr
+  source_sections:
+  - Le Cadre
+  purpose: develop_two_situations
+  layout: two_paths
+  narration: 'D''un côté, disperser des graines, attendre que l''oiseau se pose, puis
+    déclencher. De l''autre, trouver un endroit où les graines sont déjà présentes,
+    et attendre sans intervenir. Dans les deux cas, on peut obtenir la même image
+    : un oiseau, de la nourriture, un sol blanc. Mais les deux histoires ne sont pas
+    les mêmes.'
+  title: 'Deux histoires.
+
+    Une seule image.'
+  on_screen_text: La scène visible ne dit pas comment elle a été produite.
+  eyebrow: 01 · LE CADRE
+  visual_asset_ids: []
+  visual_treatment: schema_editorial
+  claim_ids: []
+  music_asset_id: ambience-originale
+  pad_after_seconds: 0.5
+  vertical_reframe: scene-v02
+  short_candidate: false
+  fact_check_status: editorial_reasoning
+  rights_check_status: original_graphics
+- id: scene-03
+  variant_id: master-youtube-fr
+  source_sections:
+  - Le Cadre
+  purpose: central_idea
+  layout: truth
+  narration: 'La question n''est donc pas seulement : est-ce beau ? Mais : est-ce
+    que c''était vrai ? La réponse ne tient pas dans un simple oui. Elle tient dans
+    l''histoire de la prise de vue, et dans la discipline de la personne qui l''a
+    faite. Paraître vrai et être vrai : toute la différence est là.'
+  title: 'PARAÎTRE VRAI
+
+    ≠ ÊTRE VRAI'
+  on_screen_text: L'intention ne figure pas dans les pixels.
+  eyebrow: L'IMAGE ET SA PREUVE
+  visual_asset_ids: []
+  visual_treatment: manifeste_typographique
+  claim_ids: []
+  music_asset_id: ambience-originale
+  pad_after_seconds: 0.8
+  vertical_reframe: scene-v03
+  short_candidate: false
+  fact_check_status: editorial_reasoning
+  rights_check_status: original_graphics
+- id: scene-04
+  variant_id: master-youtube-fr
+  source_sections:
+  - Le Constat
+  purpose: verified_record
+  layout: fire_data
+  narration: Regarder le vivant en face, c'est aussi noter ce qui devient ordinaire.
+    Le 12 juillet 2026, Fontainebleau a brûlé. Près de deux mille hectares ont été
+    touchés ; plus de mille personnes ont été mobilisées au plus fort de la crise.
+    Après l'incendie, des élus ont proposé de suspendre la chasse pendant trois ans.
+    Le maire y était opposé. Nous ne réduisons pas ce débat à un slogan. Nous gardons
+    visible ce que le vivant traverse.
+  speech_narration: Regarder le vivant en face, c'est aussi noter ce qui devient ordinaire.
+    Le douze juillet deux mille vingt-six, Fontainebleau a brûlé. Près de deux mille
+    hectares ont été touchés ; plus de mille personnes ont été mobilisées au plus
+    fort de la crise. Après l'incendie, des élus ont proposé de suspendre la chasse
+    pendant trois ans. Le maire y était opposé. Nous ne réduisons pas ce débat à un
+    slogan. Nous gardons visible ce que le vivant traverse.
+  title: 'APRÈS
+
+    L''INCENDIE'
+  on_screen_text: Une suspension de trois ans proposée · Le maire opposé
+  eyebrow: 02 · LE CONSTAT
+  visual_asset_ids: []
+  visual_treatment: donnees_et_lignes_abstraites_sans_image_d_archive
+  claim_ids:
+  - claim-002
+  - claim-003
+  music_asset_id: ambience-originale
+  pad_after_seconds: 0.6
+  vertical_reframe: non_utilise_dans_le_court
+  short_candidate: false
+  fact_check_status: web_sources_checked
+  rights_check_status: original_graphics
+- id: scene-05
+  variant_id: master-youtube-fr
+  source_sections:
+  - L'actualité technique
+  purpose: contest_pattern
+  layout: contests
+  narration: 'Pendant ce temps, la photographie cherche une nouvelle réponse au doute.
+    En 2026, plusieurs concours ont retiré des images après leur sélection. Hasselblad
+    Masters, Garden for Wildlife, Tokina : les signalements sont venus après les résultats.
+    Puis Nikon a disqualifié une vidéo scientifique gagnante pour non-respect de sa
+    règle sur l''intelligence artificielle générative. Le problème n''est pas seulement
+    le faux. C''est le contrôle qui arrive trop tard.'
+  speech_narration: 'Pendant ce temps, la photographie cherche une nouvelle réponse
+    au doute. En deux mille vingt-six, plusieurs concours ont retiré des images après
+    leur sélection. Hasselblad Masters, Garden for Wildlife, Tokina : les signalements
+    sont venus après les résultats. Puis Nikon a disqualifié une vidéo scientifique
+    gagnante pour non-respect de sa règle sur l''intelligence artificielle générative.
+    Le problème n''est pas seulement le faux. C''est le contrôle qui arrive trop tard.'
+  title: 'LE CONTRÔLE
+
+    ARRIVE TROP TARD'
+  on_screen_text: Signalement public → réexamen → disqualification
+  eyebrow: 03 · L'ACTUALITÉ TECHNIQUE
+  visual_asset_ids: []
+  visual_treatment: frise_editoriale_sans_reprendre_les_images_des_concours
+  claim_ids:
+  - claim-004
+  - claim-005
+  music_asset_id: ambience-originale
+  pad_after_seconds: 0.6
+  vertical_reframe: non_utilise_dans_le_court
+  short_candidate: false
+  fact_check_status: web_sources_checked_secondary_limit_recorded
+  rights_check_status: original_graphics
+- id: scene-06
+  variant_id: master-youtube-fr
+  source_sections:
+  - L'actualité technique
+  purpose: raw_nuance
+  layout: raw_flow
+  narration: 'Une partie de la réponse tient au fichier original. Celui que l''appareil
+    a réellement écrit. Pour un photographe qui travaille en RAW, ce fichier offre
+    davantage de matière à examiner que le seul export final. Mais attention : un
+    RAW n''est pas un certificat d''honnêteté. C''est une trace, plus riche, à comparer
+    avec l''image publiée. Sa valeur vient de la chaîne entre la capture et le résultat.'
+  title: 'LE RAW :
+
+    UNE TRACE,
+
+    PAS UN CERTIFICAT'
+  on_screen_text: CAPTEUR → FICHIER ORIGINAL → EXPORT → IMAGE PUBLIÉE
+  eyebrow: LA PREUVE EN PRATIQUE
+  visual_asset_ids: []
+  visual_treatment: schema_chaine_de_fichiers
+  claim_ids:
+  - claim-004
+  music_asset_id: ambience-originale
+  pad_after_seconds: 0.5
+  vertical_reframe: idee_reprise_et_raccourcie_dans_scene-v03
+  short_candidate: false
+  fact_check_status: nuance_added_from_source
+  rights_check_status: original_graphics
+- id: scene-07
+  variant_id: master-youtube-fr
+  source_sections:
+  - L'actualité technique
+  purpose: content_credentials_nuance
+  layout: credentials
+  narration: 'Les Content Credentials du C2PA ajoutent une autre brique : un historique
+    signé de la provenance et des transformations. On peut documenter l''appareil,
+    l''export ou certaines retouches, et faire voyager cette histoire avec le média.
+    Mais là encore, documenter ne veut pas dire garantir. La technologie rend l''histoire
+    accessible. Elle ne remplace ni la confiance, ni l''examen.'
+  speech_narration: 'Les Content Credentials de la C deux P A ajoutent une autre brique
+    : un historique signé de la provenance et des transformations. On peut documenter
+    l''appareil, l''export ou certaines retouches, et faire voyager cette histoire
+    avec le média. Mais là encore, documenter ne veut pas dire garantir. La technologie
+    rend l''histoire accessible. Elle ne remplace ni la confiance, ni l''examen.'
+  title: 'DOCUMENTER
+
+    ≠ GARANTIR'
+  on_screen_text: CONTENT CREDENTIALS · PROVENANCE · HISTORIQUE SIGNÉ
+  eyebrow: C2PA · CONTENT CREDENTIALS 2.3
+  visual_asset_ids: []
+  visual_treatment: schema_provenance_sans_logo_officiel
+  claim_ids:
+  - claim-006
+  music_asset_id: ambience-originale
+  pad_after_seconds: 0.6
+  vertical_reframe: non_utilise_dans_le_court
+  short_candidate: false
+  fact_check_status: web_source_checked
+  rights_check_status: original_graphics
+- id: scene-08
+  variant_id: master-youtube-fr
+  source_sections:
+  - Le Cadre
+  purpose: closing
+  layout: photo_close
+  narration: 'Revenons au rouge-gorge. Il n''a pas l''air honnête. Il est honnête.
+    Pour le reste, notre travail commence après le déclenchement : garder le fichier
+    original, raconter les conditions de la prise de vue, et ne pas demander aux pixels
+    de dire ce qu''ils ne peuvent pas prouver. C''est le sujet de WildLens, édition
+    #1.'
+  speech_narration: 'Revenons au rouge-gorge. Il n''a pas l''air honnête. Il est honnête.
+    Pour le reste, notre travail commence après le déclenchement : garder le fichier
+    original, raconter les conditions de la prise de vue, et ne pas demander aux pixels
+    de dire ce qu''ils ne peuvent pas prouver. C''est le sujet de WildLens, édition
+    numéro un.'
+  title: 'LA PREUVE EST
+
+    DANS L''HISTOIRE
+
+    QUE L''IMAGE PORTE.'
+  on_screen_text: 'Lire l''édition #1 · wildlens.arteon.be'
+  eyebrow: WILDLENS · PHOTOGRAPHIE NATURALISTE, POUR DE VRAI
+  visual_asset_ids:
+  - photo-rouge-gorge
+  visual_treatment: retour_photo_et_signature
+  claim_ids:
+  - claim-001
+  music_asset_id: ambience-originale
+  pad_after_seconds: 2.2
+  vertical_reframe: non_utilise_dans_le_court
+  short_candidate: false
+  fact_check_status: field_testimony_to_confirm
+  rights_check_status: internal_prototype_only
+- id: scene-v01
+  variant_id: court-instagram-fr
+  source_sections:
+  - Le Cadre
+  purpose: vertical_hook
+  layout: photo_title
+  narration: Ce rouge-gorge a l'air appâté. Il ne l'est pas. Les graines étaient déjà
+    là. Mais rien, dans cette image, ne peut vous le prouver.
+  title: 'IL A L''AIR APPÂTÉ.
+
+    IL NE L''EST PAS.'
+  on_screen_text: Les pixels ne contiennent pas l'intention.
+  eyebrow: 'WILDLENS · ÉDITION #1'
+  visual_asset_ids:
+  - photo-rouge-gorge
+  visual_treatment: recomposition_verticale_photo
+  claim_ids:
+  - claim-001
+  music_asset_id: ambience-originale-vertical
+  pad_after_seconds: 0.5
+  vertical_reframe: natif_9x16
+  short_candidate: true
+  fact_check_status: field_testimony_to_confirm
+  rights_check_status: internal_prototype_only
+- id: scene-v02
+  variant_id: court-instagram-fr
+  source_sections:
+  - Le Cadre
+  purpose: vertical_explanation
+  layout: two_paths
+  narration: Deux histoires peuvent produire la même photo. Dans la première, vous
+    déposez des graines. Dans la seconde, vous attendez là où elles sont déjà présentes.
+    À l'écran, personne ne voit la différence.
+  title: 'DEUX HISTOIRES.
+
+    UNE SEULE IMAGE.'
+  on_screen_text: GRAINES OFFERTES / GRAINES DÉJÀ LÀ
+  eyebrow: LA MÊME PHOTO ?
+  visual_asset_ids: []
+  visual_treatment: schema_vertical_natif
+  claim_ids: []
+  music_asset_id: ambience-originale-vertical
+  pad_after_seconds: 0.5
+  vertical_reframe: natif_9x16
+  short_candidate: true
+  fact_check_status: editorial_reasoning
+  rights_check_status: original_graphics
+- id: scene-v03
+  variant_id: court-instagram-fr
+  source_sections:
+  - Le Cadre
+  - L'actualité technique
+  purpose: vertical_payoff
+  layout: truth
+  narration: Alors ne demandez pas seulement si l'image est belle. Demandez quelle
+    histoire elle peut prouver. Gardez le fichier original. Racontez les conditions
+    de la prise de vue. C'est là que commence la confiance.
+  title: 'LES PIXELS
+
+    NE SUFFISENT PAS.'
+  on_screen_text: Garder l'original. Raconter la prise de vue.
+  eyebrow: 'LIRE WILDLENS · ÉDITION #1'
+  visual_asset_ids: []
+  visual_treatment: payoff_typographique_vertical
+  claim_ids:
+  - claim-004
+  music_asset_id: ambience-originale-vertical
+  pad_after_seconds: 1.8
+  vertical_reframe: natif_9x16
+  short_candidate: true
+  fact_check_status: editorial_reasoning
+  rights_check_status: original_graphics
+audio:
+  sample_rate_hz: 48000
+  voice:
+    enabled: true
+    mode: stock_tts_not_voice_clone
+    provider: ElevenLabs
+    voice_name: Brian
+    voice_id_local_reference: existing_generate_vo_default
+    model: eleven_multilingual_v2
+    speaker_consent_verified: null
+    consent_reference: voix catalogue déjà retenue pour WildLens ; conditions de publication
+      à revérifier
+    speed: 0.9
+    transcript_path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/transcript-FR.md
+  music:
+    preset: souffle_procedural_discret_sans_echantillon
+    ducking_under_voice: false
+    fade_in_seconds: 1.5
+    fade_out_seconds: 2.5
+  natural_sound:
+    enabled: false
+    recording_rights_verified: false
+  loudness:
+    measurement: EBU_R128
+    integrated_lufs_target: -16.0
+    true_peak_dbtp_max: -1.0
+    preset_status: measured_on_roughcut_listening_pending
+    measured_integrated_lufs: -16.1
+    measured_true_peak_dbtp: -1.4
+  accessibility:
+    subtitles_required_for_narration: true
+    transcript_required: true
+    meaningful_natural_sound_described: true
+variants:
+- id: master-youtube-fr
+  family: recit_numerique
+  platform: youtube
+  aspect_ratio: '16:9'
+  width: 1920
+  height: 1080
+  fps: 25
+  target_duration_seconds: 300
+  scene_ids:
+  - scene-01
+  - scene-02
+  - scene-03
+  - scene-04
+  - scene-05
+  - scene-06
+  - scene-07
+  - scene-08
+  renderer: pillow_ffmpeg
+  audio_preset: voix_master
+  music_asset_id: ambience-originale
+  subtitles_path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/sous-titres-master-FR.srt
+  output_path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/renders/WildLens-edition-01-regarde-le-en-face-roughcut-FR.mp4
+  render_recipe_hash_sha256: b68d55e699bc71fcc5c16176762d9991ceda122f6f461fdc76bea1238894e9e0
+  source_hash_sha256: 594551965d6d6cb0c17201e823bdf23c710c25ed99930f4d5f77be95a81d5638
+  status: roughcut_rendered_pending_human_review
+  output_checksum_sha256: d0070f61f76d83703df67608463310990039be155a5679f0de1677a9bf5b6984
+- id: court-instagram-fr
+  family: recit_cadre
+  platform: instagram
+  aspect_ratio: '9:16'
+  width: 1080
+  height: 1920
+  fps: 30
+  target_duration_seconds: 75
+  scene_ids:
+  - scene-v01
+  - scene-v02
+  - scene-v03
+  renderer: pillow_ffmpeg
+  audio_preset: voix_court
+  music_asset_id: ambience-originale-vertical
+  subtitles_path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/sous-titres-vertical-FR.srt
+  safe_areas:
+    text_top_y: 250
+    text_bottom_y: 1500
+  output_path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/renders/WildLens-edition-01-intention-roughcut-vertical-FR.mp4
+  render_recipe_hash_sha256: b68d55e699bc71fcc5c16176762d9991ceda122f6f461fdc76bea1238894e9e0
+  source_hash_sha256: 594551965d6d6cb0c17201e823bdf23c710c25ed99930f4d5f77be95a81d5638
+  status: roughcut_rendered_pending_human_review
+  output_checksum_sha256: 063140c0d861034cac249652e46c40b2f78eec54d3039aa3e397538659b9c281
+knowledge:
+  capture_card_ids: []
+  reusable_pattern_ids:
+  - recit_photo_preuve
+  - schema_deux_histoires
+  - nuance_raw_credentials
+  sources_register_path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/sources-web.md
+  lessons_learned:
+  - Le découpage initial laissait des sous-titres d'un mot ; une répartition équilibrée
+    par phrase évite les reliquats de moins de quatre mots et privilégie les coupures
+    après virgule, point-virgule ou deux-points.
+  - 'Chaque variante doit avoir sa propre ambiance : une ambiance plus longue réutilisée
+    dans le court conserverait le fondu de fin du master.'
+  - Le texte affiché et le texte prononcé doivent être séparés pour les dates, les
+    sigles et les numéros.
+  - Des PNG de sous-titres fournis en une seule frame peuvent disparaître du montage
+    malgré des SRT valides. Chaque cue est bouclé pour sa durée, positionné sur sa
+    timeline et contrôlé par différence de pixels dans le MP4 final.
+  - Un contrôle visuel ponctuel de onze frames extraites des deux MP4 finaux a confirmé
+    des sous-titres visibles et non coupés. Cela ne remplace pas le visionnage intégral,
+    la relecture humaine ni les tests sur téléphone et ordinateur.
+  - Le dernier rendu et sa validation ont pris 35,497 secondes avec voix en cache. Le
+    temps humain, les coûts et le taux réel d'automatisation ne sont pas mesurés.
+quality:
+  automated:
+    source_hash_matches: true
+    all_scene_asset_ids_resolve: true
+    all_music_asset_ids_resolve: true
+    all_asset_paths_exist: true
+    all_claims_have_primary_sources: false
+    all_assets_have_rights_records: true
+    all_output_checksums_recorded: true
+    duration_within_internal_target: true
+    dimensions_and_fps_match_variant: true
+    audio_stream_present: true
+    loudness_measured: true
+    subtitles_cover_all_narration: true
+    subtitle_timings_monotonic_and_within_video: true
+    text_within_safe_areas: true
+    no_black_or_frozen_frames: not_applicable_static_graphic_layouts_visual_review_pending
+    no_missing_fonts: true
+    report_path: JCH_Inbox/03_PROJECTS/02_ARTEON/wildlens/video/edition-01/controle-rendu.json
+  human:
+    facts_reviewed: false
+    rights_reviewed: false
+    narration_listened_end_to_end: false
+    captions_proofread: false
+    mobile_view_checked: false
+    desktop_view_checked: false
+    species_and_real_wildlife_verified: false
+    disclosure_requirements_reviewed: false
+    exceptions:
+    - Le témoignage sur les graines déjà présentes reste à confirmer explicitement
+      par JC avant publication.
+    - Le prototype est une adaptation ; les claims du numéro ne sont pas tous repris
+      à l'identique.
+    - Les sous-titres sont calés sur le script et les durées audio, pas encore relus
+      mot à mot avec transcription locale.
+approval:
+  editorial_approved_by_jc: false
+  editorial_approved_at: null
+  final_master_approved_by_jc: false
+  final_master_approved_at: null
+  approved_master_checksum_sha256: null
+  publication_authorized_by_jc: false
+  publication_authorization_reference: null
+publications:
+- platform: youtube
+  mode: manual_only
+  status: not_authorized
+  url: null
+  published_at: null
+  published_checksum_sha256: null
+  synthetic_content_disclosure: a_evaluer_si_publication
+  title: 'Regarde-le en face — WildLens #1'
+  description_with_sources: null
+- platform: instagram
+  mode: manual_only
+  status: not_authorized
+  url: null
+  published_at: null
+  published_checksum_sha256: null
+  synthetic_content_disclosure: a_evaluer_si_publication
+  title: Les pixels ne contiennent pas l'intention
+  description_with_sources: null
+analytics:
+  snapshots: []
+  fields_to_collect:
+  - date_et_fenetre_de_mesure
+  - vues_et_spectateurs_uniques
+  - retention_par_format_et_duree
+  - abandon_avant_30_secondes
+  - clics_vers_ghost
+  - abonnements_attribuables
+  - retours_qualitatifs
+  learning_status: not_started
+history:
+- at: '2026-11-29T22:43:37+01:00'
+  actor: JC
+  event: pilot_selected
+  source_hash_sha256: 594551965d6d6cb0c17201e823bdf23c710c25ed99930f4d5f77be95a81d5638
+  details: 'Commencer par l''édition #1 et utiliser le résultat pour faire évoluer
+    la méthodologie.'
+- at: '2026-11-29T22:43:37+01:00'
+  actor: Dobby
+  event: package_created
+  source_hash_sha256: 594551965d6d6cb0c17201e823bdf23c710c25ed99930f4d5f77be95a81d5638
+  details: Adaptation orale en huit scènes et récit vertical distinct en trois scènes.
+- at: '2026-11-29T21:48:51.844661+00:00'
+  actor: Dobby
+  event: roughcut_rendered
+  source_hash_sha256: 594551965d6d6cb0c17201e823bdf23c710c25ed99930f4d5f77be95a81d5638
+  details: Deux rendus techniques produits ; publication non autorisée et contrôles
+    humains toujours en attente.
+- at: '2026-11-29T21:51:46.257548+00:00'
+  actor: Dobby
+  event: roughcut_rendered
+  source_hash_sha256: 594551965d6d6cb0c17201e823bdf23c710c25ed99930f4d5f77be95a81d5638
+  details: Deux rendus techniques produits ; publication non autorisée et contrôles
+    humains toujours en attente.
+- at: '2026-11-29T21:54:41.831831+00:00'
+  actor: Dobby
+  event: roughcut_rendered
+  source_hash_sha256: 594551965d6d6cb0c17201e823bdf23c710c25ed99930f4d5f77be95a81d5638
+  details: Deux rendus techniques produits ; publication non autorisée et contrôles
+    humains toujours en attente.

@@ -80,8 +80,8 @@ _local/dobby-dataset/
 _local/homeassistant/
 _local/plane-community/
 outputs/
-PHOTO/analyses/
-JCH_Inbox/03_PROJECTS/05_PHOTO_AI_JURY/analyses/
+JCH_Inbox/03_PROJECTS/02_PHOTO/_archive/PHOTO-racine/analyses/
+JCH_Inbox/03_PROJECTS/02_PHOTO/jury/analyses/
 scripts/telegram-bot/dobby.log
 
 # WildNexus / InsectNet generated dataset artifacts (dirs and symlinks)
