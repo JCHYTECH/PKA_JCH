@@ -1,9 +1,58 @@
 #!/usr/bin/env zsh
-# Raccourci universel de cloture de session PKA.
-
+# Clôture de session PKA — chaîne complète.
+#   Sans argument (ou -i)          → mode interactif (questionnaire).
+#   Avec --title/--project/...     → chaîne : save + TTD + graphify + commit scopé.
+#   Option propre : --add <fichier> (répétable) pour inclure thread/state au commit.
+#   Règle 2026-12-07 : pas de git pull --rebase (l'arbre multi-outils est souvent sale) ;
+#   le commit est scopé aux fichiers passés + artefacts de save.
 set -euo pipefail
-
 PKA_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$PKA_DIR"
 
-exec python3 "$PKA_DIR/scripts/pka_save.py" --interactive
+add_files=()
+save_args=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --add) add_files+=("$2"); shift 2 ;;
+    *) save_args+=("$1"); shift ;;
+  esac
+done
+
+if [[ ${#save_args} -eq 0 ]]; then
+  exec python3 "$PKA_DIR/scripts/pka_save.py" --interactive
+fi
+
+# titre pour le message de commit
+title=""
+prev=""
+for a in "${save_args[@]}"; do
+  [[ "$prev" == "--title" ]] && title="$a"
+  prev="$a"
+done
+
+# 1. Sauvegarde mémoire (capture la sortie pour récupérer le chemin de la daily note)
+save_out="$(python3 "$PKA_DIR/scripts/pka_save.py" "${save_args[@]}" 2>&1)"
+echo "$save_out"
+daily="$(echo "$save_out" | sed -n 's#.*Sauvegarde écrite : ##p' | head -1 | tr -d '[:space:]')"
+
+# 2. Régénère TTD.md
+python3 "$PKA_DIR/scripts/pka_ttd_build.py" --write
+
+# 3. Knowledge graph (tolère l'absence de graphify)
+if command -v graphify >/dev/null 2>&1; then
+  graphify update . >/dev/null 2>&1 || true
+fi
+
+# 4. Commit scopé — pas de pull (arbre souvent sale : TRAVELS, AI_IT_TOOLS, watch alerts)
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  git add -A wiki/log.md JCH_Inbox/03_PROJECTS/TTD.md
+  [[ -n "$daily" && -e "$daily" ]] && git add -A "$daily"
+  for f in "${add_files[@]}"; do
+    [[ -n "$f" ]] && git add -A "$f"
+  done
+  if git diff --cached --quiet; then
+    echo "→ rien à committer (travail déjà propre)."
+  else
+    git commit -q -m "save: ${title:-session}" && echo "→ commit save effectué."
+  fi
+fi

@@ -1,0 +1,6 @@
+#!/usr/bin/env zsh
+# pka-move — déplacer un dossier/fichier + réécrire les références internes.
+set -euo pipefail
+PKA_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$PKA_DIR"
+exec python3 "$PKA_DIR/scripts/pka_move.py" "$@"
