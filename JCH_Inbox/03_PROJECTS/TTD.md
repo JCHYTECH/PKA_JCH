@@ -1,12 +1,15 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-06 21:58 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-07 16:16 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
 Source : `01_AI_IT_TOOLS/thread-ai-it-tools.md`
 
 - [x] **P2 · — · (Dobby)** ✅ Benchmark Nod fait le 02/12 (WhatsApp, DeepSeek V4 Pro, voix) — 5 tests OK mais JC conclut « n'apporte rien de plus » → **désinstallé**. Patterns retenus (Vault, permission model). Rapport `TEAM_Inbox/2026-12-02_dobby_benchmark-nod-vs-cherry-studio.md`.
+- [x] **P1 · — · (Dobby)** ✅ Voie « requête de graphe » ajoutée au harnais : `bin/pka-graph-query` (ask/path/explain/structure/status) + action `graph.query` dans `docs/system/actions-catalogue.json` + RÈGLE GRAPHE LOCAL dans `AGENTS.md`. Les questions de structure/liens/orphelines passent par l'index local (graphify + pka_vault_health) et renvoient des pointeurs, pas le contenu des notes. Source : transcript Obsidian connecteurs IA (`TEAM_Inbox/2026-12-07_dobby_analyse-transcript-obsidian-connecteurs-ia.md`).
+- [ ] **P2 · — · (Forge)** Renommage atomique link-aware : hook dans `pka_vault_maintenance.py` qui propage les wikilinks au renommage (au lieu de seulement détecter les cassés a posteriori)
+- [ ] **P2 · — · (Dobby)** Recouper le modèle de dossiers Humains/read-only vs Machine/write-only avec la leçon Nod (Vault + permission checker) avant d'écrire la règle
 - [ ] **P2 · — · (Forge/Araignée)** Intégrer la leçon sécurité Nod (Vault isolant les credentials du modèle + checker de permissions) au harnais Dobby et au garde-fou `decision-gate`
 - [ ] **P2 · — · (Dobby)** Extraire les patterns garde-fous ChatGPT Dots (permission model, kill switch, auto-review) pour le harnais Dobby — sans intégration, sans données
 - [ ] **P1 · — · (JC + Dobby)** Installer et appairer Cherry Studio Desktop/Mobile puis valider lecture seule, bootstrap complet, voix et Tailscale sur iPhone/iPad hors du bureau
@@ -74,6 +77,11 @@ Source : `07_TRAVELS/thread-travels.md`
 - [ ] **P2 · — · (Cigogne + Dobby)** Traiter 36 `skipped` (OCR échoué → vision forcée) + 9 `parked_routes` + 5 `rejected`
 - [ ] **P2 · — · (JC + Dobby)** Maquette boîte vélo pliant → marquer axes/boîtier/chainring → valider encoches
 - [ ] **P2 · — · (JC + Dobby)** Compléter l'inventaire matériel : colonnes `localisation` + `saison`, puis les 8 familles non techniques (éclairage, chauffage/clim, cuisine, couchage, camping, outillage, sport, divers)
+- [x] **P1 · — · (Dobby)** ✅ Enrichissement roadtrip ← Découvertes : `bin/pka-roadtrip-enrich` (détour routier ≤ 20 km via OSRM, dédoublonnage GPS fiche, exclusion GPS suspects). Premier run Moselle : 6 POI → `Moselle_v2_trajet.decouvertes.md` + `.geojson`.
+- [x] **P2 · — · (Dobby)** ✅ Fusion section Découvertes dans `moselle_v2.md` (## 13) + carte Leaflet `Moselle_v2_trajet.decouvertes.html` (tracé + 6 POI)
+- [x] **P2 · — · (Dobby)** ✅ GPS corrigés en base : Gengenbach → 48.4035,8.0153 ; Forêt-Noire → 48.5070,8.3720 (Nominatim/OSM)
+- [x] **P2 · second temps · (Dobby)** ✅ Roadtrip « Moselle_v2 — Découvertes ≤ 20 km » ajouté à `lupo-planner-import.json` (6 spots) ; `decouvertes-to-planner.py` préserve désormais les roadtrips ; planner régénéré (601 spots)
+- [x] **P1 · — · (Dobby)** ✅ Réserves Moselle sourcées : +5 Naturschutzgebiete (Trier/Cochem) + Haff Réimech → 30 réserves sur carte/fiche ; fiches `VALIDATED_PLACES/2026-12-07_*.md` ; PDF designé (14 p.) via `bin/pka-fiche-pdf`
 
 ## 08_VETALYX
 
@@ -82,7 +90,7 @@ Source : `08_VETALYX/thread-vetalyx.md`
 - [ ] **P0 · — · (JC)** Envoyer le mail unique aux Chinois via Outlook — `legal/courriers/2026-11-24_email-vetalyx-documents-merged-EN.md` (statuts v3 + pacte v4 + statut contrat-cadre)
 - [ ] **P0 · — · (JC + Dobby)** Traiter l'alerte Jacques Noury (dette DiaHo→Euro Land) : valider le brouillon de réponse (scission + option désengagement), confirmer la structure du capital DiaHo (détenteurs des 57 %, Jacques actionnaire ?), puis sauvegarder le mail en `legal/courriers/`
 - [ ] **P1 · — · (Renard)** Relecture indépendante des statuts v3 + pacte v4 (traductions EN incluses) avant signature
-- [ ] **P1 · — · (Notaire)** Validation notaire (ISC, exercice fiscal 8 jan 2027 → 30 juin 2027, plafond « 2 administrateurs » Art. 15)
+- [ ] **P1 · — · (JC + Notaire)** Envoyer l'email d'avis ISC à Maître Olivier Jacques (Herstal) puis obtenir sa validation notaire (ISC, exercice fiscal 8 jan 2027 → 30 juin 2027, plafond « 2 administrateurs » Art. 15)
 - [ ] **P1 · — · (JC)** R3 garantie Dixun — trancher puis rédiger la v5 du contrat-cadre (à partir du rapport AB), suite au call Li Yan
 - [ ] **P2 · — · (Clio)** Trancher qualification AFMPS/FAMHP (DM vétérinaire vs médicament)
 - [ ] **P2 · — · (Dobby)** Export BP statique (PDF) pour tiers

@@ -367,3 +367,7 @@
 2026-12-06 21:10 — Save Codex [model=deepseek-v4-pro ; project=TRAVELS] : Banquette Lupo v11 — BOM finalisée + sourcing (Finalisation de la BOM du meuble banquette Lupo v11 : cornière U commandée (20×15×20×1,5, 580 mm brut), VHB 3M GPH-110GF (19 mm × 11 m), aimants à pot GTN-20 (Ø20 mm, M4) + cont...) — `wiki/Daily/2026/12/2026-12-06-banquette-lupo-v11-bom-finalisée-sourcing.md`
 
 2026-12-06 22:57 — Save Codex [model=deepseek-v4-pro ; project=TRAVELS] : Ornitho Moselle eBird + garde-fou G5 + revue Instagram/Faune Autour (Compilation ornitho hiver du roadtrip Moselle v2 via API eBird (Koblenz 64 esp., Trier 47 esp. réels datés ; LU/FR quasi vides — réseau Observation International non-eBird, API...) — `wiki/Daily/2026/12/2026-12-06-ornitho-moselle-ebird-garde-fou-g5-revue-instagram-faune-aut.md`
+
+2026-12-07 17:13 — Save Codex [model=deepseek-v4-pro ; project=TRAVELS] : Roadtrip Moselle — Découvertes, carte, réserves, PDF (Enrichissement de la fiche roadtrip Moselle (07_TRAVELS) depuis la base DÉCOUVERTES : bin/pka-roadtrip-enrich (détour routier ≤ 20 km, dédoublonnage GPS), carte Leaflet 5 couche...) — `wiki/Daily/2026/12/2026-12-07-roadtrip-moselle-découvertes-carte-réserves-pdf.md`
+
+2026-12-07 17:16 — Save Codex [model=deepseek ; project=VETALYX] : VETALYX — avis préliminaire ISC au notaire (Session juridique VETALYX : objet social (Art. 5) fourni à JC ; notaire identifié (Maître Olivier Jacques, Herstal) ; email d'avis préliminaire sur le filtrage ISC (accord coop....) — `wiki/Daily/2026/12/2026-12-07-vetalyx-avis-préliminaire-isc-au-notaire.md`
