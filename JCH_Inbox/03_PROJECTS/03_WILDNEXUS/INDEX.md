@@ -7,18 +7,19 @@
 ## La chaîne de valeur (capture → classification)
 
 ```text
-[WILDNEXUS_DEVICE] -- capture terrain (ESP32-S3, caméra PIR, micros stéréo, LoRa)
-        │  clips WAV standardisés
-        ├──────────────► INSECTNET/      → InsectNet-CNN (orthoptères)
-        └──────────────► NEXUS_ACOUSTIC/ → BirdNET / TweetyBERT / AmphibianNet
-                                           + LEAFNET (bioélectrique végétal)
+[WILDNEXUS_DEVICE] — nœud caméra-piège autonome (ESP32-S3, caméra OV5640 + PIR, micros stéréo, LoRa)
+   ├── IMAGES jour/nuit → filtre embarqué animal / non-animal → alerte (LoRa)
+   └── AUDIO stéréo → clips WAV + sidecar JSON
+           ├──────────────► INSECTNET/      → InsectNet-CNN (orthoptères)
+           └──────────────► NEXUS_ACOUSTIC/ → BirdNET / TweetyBERT / AmphibianNet
+                                              + LEAFNET (bioélectrique végétal)
 ```
 
 ## Sous-projets
 
 | Dossier | Périmètre | Statut | Thread |
 |---|---|---|---|
-| [`WILDNEXUS_DEVICE/`](WILDNEXUS_DEVICE/) | Nœud caméra P0 terrain (ESP32-S3, PIR, micros stéréo, LoRa) | 🔶 actif — P0 engineering | [`thread-wildnexus.md`](WILDNEXUS_DEVICE/thread-wildnexus.md) |
+| [`WILDNEXUS_DEVICE/`](WILDNEXUS_DEVICE/) | Nœud caméra-piège P0 terrain (images OV5640 + PIR, audio stéréo, LoRa) | 🔶 actif — P0 engineering | [`thread-wildnexus.md`](WILDNEXUS_DEVICE/thread-wildnexus.md) |
 | [`NEXUS_ACOUSTIC/`](NEXUS_ACOUSTIC/) | Bioacoustique (BirdNET, TweetyBERT, AmphibianNet) + LEAFNET | ⚪ gelé P1 | [`thread-nexus-acoustic.md`](NEXUS_ACOUSTIC/thread-nexus-acoustic.md) |
 | [`INSECTNET/`](INSECTNET/) | Classification acoustique orthoptères (InsectNet-CNN) | ⚪ gelé | [`thread-insectnet.md`](INSECTNET/thread-insectnet.md) |
 | [`WILDMESH/`](WILDMESH/) | Réseau LoRa mesh (vision P1/P2) | ⚪ gelé | — (brief) |

@@ -1,4 +1,4 @@
-# WILDNEXUS — Projet ombrelle (bioacoustique de terrain)
+# WILDNEXUS — Projet ombrelle (caméra-piège + bioacoustique)
 
 > Regroupe les sous-projets issus de la réorganisation du 2026-10-20
 > (fusion des anciens `09_InsectNet` et `12_NEXUS_ACOUSTIC` sous `03_WILDNEXUS`).
@@ -9,7 +9,7 @@
 
 | Sous-projet | Périmètre | Rôle dans la chaîne |
 |-------------|-----------|---------------------|
-| **WILDNEXUS_DEVICE/** | Device P0 terrain (ESP32-S3, caméra PIR, micros stéréo, LoRa) | **Capture** l'audio localement |
+| **WILDNEXUS_DEVICE/** | Nœud caméra-piège P0 terrain (ESP32-S3, caméra OV5640 + PIR, micros stéréo, LoRa) | **Capture** images jour/nuit + audio stéréo |
 | **INSECTNET/** | Classification acoustique des orthoptères (~30 spp, InsectNet-CNN) | **Classe** les insectes |
 | **NEXUS_ACOUSTIC/** | BirdNET (oiseaux 200 spp), TweetyBERT, AmphibianNet, LEAFNET | **Classe** oiseaux/amphibiens + bioélectrique |
 | **WILDMESH/** | Réseau LoRa mesh (vision P1/P2, gelé) | **Connecte** les nœuds en réseau |
@@ -20,20 +20,30 @@
 > **Faune Autour** (PWA GBIF) a été archivé le 2026-12-07 vers `JCH_Inbox/07_ARCHIVES/faune-autour/`.
 > Carte détaillée : voir [`INDEX.md`](INDEX.md).
 
-## La chaîne de valeur (capture → classification)
+## La chaîne de valeur (capture → analyse)
 
+```text
+[WILDNEXUS_DEVICE] — nœud caméra-piège autonome
+   │
+   ├── IMAGES (caméra OV5640 + PIR, jour/nuit)
+   │      └─► filtre embarqué animal / non-animal ──► alerte événementielle (LoRa)
+   │
+   └── AUDIO (2× micros MEMS stéréo — ADR-013)
+          ├── FFT 15 min (features spectrales → LoRa) — ADR-016
+          └── clips WAV 60 min + sidecar JSON — ADR-016 / ADR-017
+                 ├──────────────► INSECTNET/     → InsectNet-CNN (orthoptères)
+                 └──────────────► NEXUS_ACOUSTIC/ → BirdNET / TweetyBERT / AmphibianNet
 ```
-[WILDNEXUS device] -- ADR-013 (micros 2× SPH0645LM4H-B I2S stéréo)
-       │              ADR-016 (cycle firmware audio : FFT 15 min + clip WAV 60 min)
-       │              ADR-017 (schéma métadonnées audio)
-       ▼
-  clips WAV standardisés
-       ├──────────────► INSECTNET/     → InsectNet-CNN (orthoptères)
-       └──────────────► NEXUS_ACOUSTIC/ → BirdNET / TweetyBERT / SoundPlot / AmphibianNet
-```
+
+Le device est d'abord une **caméra-piège** : la capture d'**images** (jour/nuit, déclenchement PIR,
+filtre embarqué animal / non-animal) est le cœur du P0. La capture **audio** stéréo est une cible
+P0 complémentaire qui alimente en aval les deux pipelines de classification bioacoustique.
 
 Les ADR (dans `WILDNEXUS_DEVICE/02_DECISIONS/ADR/`) définissent le **contrat amont cible**
-pour les deux pipelines de classification en aval. Ce schéma n'est pas encore démontré de bout en bout : les deux micros réels, leur interface, la stéréo, l'horodatage et la coexistence des acquisitions restent à valider. Il faudra tester des WAV et sidecars effectivement produits par le nœud, avec mixdown ou conversion si un pipeline l'exige. La compatibilité annoncée est donc une exigence de test, pas un acquis.
+des pipelines en aval. Ce schéma n'est pas encore démontré de bout en bout : les deux micros réels,
+leur interface, la stéréo, l'horodatage et la coexistence des acquisitions image/audio restent à
+valider. Il faudra tester des WAV et sidecars effectivement produits par le nœud, avec mixdown ou
+conversion si un pipeline l'exige. La compatibilité annoncée est donc une exigence de test, pas un acquis.
 
 WILDNEXUS_DEVICE est repris (P0 engineering, dégel 12/11) ; INSECTNET et NEXUS_ACOUSTIC restent gelés en aval. Reprise et preuves attendues : `WILDNEXUS_DEVICE/00_GOVERNANCE/Start.md`.
 
