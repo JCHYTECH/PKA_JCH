@@ -130,11 +130,11 @@ Plateforme de diagnostics vétérinaires rapides — marché européen. **Struct
 | 2026-11-30 | Analyse mail Jacques Noury (dette DiaHo→Euro Land) + brouillon réponse (scission + désengagement) ; Renard briefé mais livrable non reçu | brouillon en chat (à sauvegarder en `legal/courriers/`) |
 | 2026-11-24 | Statuts v3 + pacte v4 finalisés (DIAHO observateur, capital 4 000 €) ; traductions EN v3/v4 ; mail unique aux Chinois ; PPTX pathway traduit EN + PDF ; `legal/` réorganisé par type | `legal/statuts/`, `legal/pacte/`, `legal/contrat-cadre/`, `legal/courriers/2026-11-24_email-vetalyx-documents-merged-EN.md` |
 | 2026-11-16 | Réponse « observateur vs administrateur » (Renard v2) envoyée à Li Yan via Outlook — EN seul, sans validation notaire | `legal/2026-11-16_renard_observateur-vs-administrateur-v2.md` |
-| 2026-11-12 | Analyse stick (dosage à la longueur) + appétence ; doc pédagogique non technique | `strategy/2026-11-12_dobby_stick-dosage-appetence-vetalyx.md` |
-| 2026-11-07 | Analyse multifonctions oméga-3 peau/pelage ; corrections dose, preuves, TVA et économie ; pas de lancement décidé | `strategy/2026-11-07_VETALYX_rapport-strategique-omega3-peau-poil.md` |
+| 2026-11-12 | Analyse stick (dosage à la longueur) + appétence ; doc pédagogique non technique | `strategie/2026-11-12_dobby_stick-dosage-appetence-vetalyx.md` |
+| 2026-11-07 | Analyse multifonctions oméga-3 peau/pelage ; corrections dose, preuves, TVA et économie ; pas de lancement décidé | `strategie/2026-11-07_VETALYX_rapport-strategique-omega3-peau-poil.md` |
 | 2026-11-05 | Revue documentaire uniquement ; aucune action juridique, traduction ou preuve d'envoi nouvelle | `thread-vetalyx.md`, `INDEX.md` |
 | 2026-06-19 | Rapport Vasco livré, pacte fondateurs | — |
-| 2026-07-07 | Analyse note cadrage Alain Depinois (AWDN) — 4 scénarios MVP | `strategy/2026-07-07_dobby_analyse-note-cadrage-vetalyx-depinois.md` |
+| 2026-07-07 | Analyse note cadrage Alain Depinois (AWDN) — 4 scénarios MVP | `strategie/2026-07-07_dobby_analyse-note-cadrage-vetalyx-depinois.md` |
 | 2026-08-10 | Analyse entrée capital DIAHO (Jade v2) + revue Renard | `_archive/legal/contrat-cadre/2026-08-10_jade_traduction-analyse-entree-diaho-vetalyx-FR-ZH V1.md` |
 | 2026-08-18 | Fusion contrat-cadre v3 + checklist DIAHO + Quality Agreement (brouillon) | `_archive/legal/contrat-cadre/FF-Contrat-Cadre_..._v3-mission-preparation-strategique.md`, `_archive/legal/contrat-cadre/2026-08-18_dobby_checklist-documents-diaho-entree-capital-FR-ZH.md` |
 | 2026-10-29 | Réponse DIAHO v4.1 EN préparée (envoyée le 02/11) ; réponse Li Yan reçue le 07/11 (contestation garantie Dixun) | `legal/contrat-cadre/2026-10-29_reponse-diaho-v4.1_EN.md` · `legal/email_imports/2026-11-07_204727_...` |
@@ -153,9 +153,9 @@ Plateforme de diagnostics vétérinaires rapides — marché européen. **Struct
 - **Note ISC adaptation statuts** : `legal/_travail/2026-10-05_note-ISC-adaptation-statuts.md` (+ `legal/_travail/2026-10-05_note-ISC-adaptation-statuts-EN.md`)
 - **Points restants** : `legal/_travail/note-points-restants.md`
 - **Note explicative ISC (DIAHO)** : `legal/_travail/2026-10-05_note-explicative-ISC-DIAHO-FR.md`
-- **Brief Renard v2** : `00_LIVRABLES/2026-10-05_brief-revision-pacte-statuts-renard-v2_dobby.md`
+- **Brief Renard v2** : `livrables/briefs/2026-10-05_brief-revision-pacte-statuts-renard-v2_dobby.md`
 - **Business plan V3** : `business-plan/Vetalyx_Executive_summary_V3.docx` (+ `_V3.md`, `Vetalyx BP.xlsx`)
-- **Stick oméga-3 (explication simple)** : `strategy/2026-11-12_dobby_stick-dosage-appetence-vetalyx.md`
+- **Stick oméga-3 (explication simple)** : `strategie/2026-11-12_dobby_stick-dosage-appetence-vetalyx.md`
 - **Archives (antécédents, par type)** : `_archive/legal/statuts/` · `_archive/legal/pacte/` · `_archive/legal/contrat-cadre/`
 
 ---

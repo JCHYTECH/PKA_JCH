@@ -75,7 +75,7 @@ Requiert, outre la majorité statutaire, **le vote favorable de DIAHO** :
 - Convention bloc v1 : `legal/2026-09-30_convention-bloc-fondateurs-vetalyx-v1.md`
 - Validation fond (14 constats) : `legal/2026-09-30_dobby_validation-fond-juridique-pacte-vetalyx.md`
 - Relecture Bosseloir (13 points) : `legal/2026-10-01_relecture-alain-bosseloir-pacte-convention.md`
-- Brief v1 (périmé sur le point véto→statuts) : `00_LIVRABLES/2026-10-01_brief-revision-pacte-statuts-renard_dobby.md`
+- Brief v1 (périmé sur le point véto→statuts) : `livrables/briefs/2026-10-01_brief-revision-pacte-statuts-renard_dobby.md`
 
 ---
 

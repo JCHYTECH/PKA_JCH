@@ -1,4 +1,4 @@
-# 00_LIVRABLES/ — Index
+# livrables/briefs/ — Index
 
 > Briefs & livrables datés des spécialistes (Renard, Clio, Vasco, Jade, Dobby…). ← [Index projet](../INDEX.md)
 > Fichiers **historiques** (avril→octobre 2026) conservés pour traçabilité ; les versions juridiques actuelles de travail sont dans [`../legal/`](../legal/INDEX.md). Leur présence ne prouve ni signature ni envoi.

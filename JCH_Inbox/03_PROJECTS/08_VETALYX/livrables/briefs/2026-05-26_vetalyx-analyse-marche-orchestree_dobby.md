@@ -46,9 +46,9 @@ Lancer une analyse de marche VETALYX en s'appuyant d'abord sur ce qui existe dej
 
 Sources principales lues ou extraites :
 
-- `strategy/overview.md`
-- `strategy/strategie.md`
-- `strategy/commercial.md`
+- `strategie/overview.md`
+- `strategie/strategie.md`
+- `strategie/commercial.md`
 - `market/Analyse_potentiel_marché_vétérinaire.md`
 - `market/Producteurs_Test_IgE_Inhalants.md`
 - `market/Cliniques_vétérinaires_en_Europe.md`

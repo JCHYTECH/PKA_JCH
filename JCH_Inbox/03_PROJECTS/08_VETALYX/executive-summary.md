@@ -48,4 +48,4 @@ VETALYX s'appuie sur une chaîne partenaire existante pour faire accéder les v�
 
 Le projet associe les quatre fondateurs belges et DIAHO dans la structuration en cours. PKA_JCH apporte un appui documentaire et d'analyse, notamment juridique, scientifique, financier et de traduction ; ces travaux ne remplacent pas les conseils professionnels indépendants.
 
-*Références : `thread-vetalyx.md`, `legal/INDEX.md`, `clinical/etudes-cliniques/` et `business-plan/`. Les documents actuels sont des versions de travail tant que leur signature ou leur envoi n'est pas établi.*
+*Références : `thread-vetalyx.md`, `legal/INDEX.md`, `marche/clinical/etudes-cliniques/` et `business-plan/`. Les documents actuels sont des versions de travail tant que leur signature ou leur envoi n'est pas établi.*

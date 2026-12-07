@@ -27,7 +27,7 @@ Changement de stratégie acté le 18/08/2026 : DIAHO (Chine) entre au capital **
 
 ## LIVRABLE ATTENDU
 
-Deux documents .md dans `legal/` (ou `00_LIVRABLES/`) :
+Deux documents .md dans `legal/` (ou `livrables/briefs/`) :
 1. **Pacte d'Actionnaires VETALYX** (les 5 : DIAHO 40 % + 4 fondateurs 15 %) — couche 1.
 2. **Convention de bloc des Fondateurs** (les 4 fondateurs, coordination du 60 %) — couche 2.
 

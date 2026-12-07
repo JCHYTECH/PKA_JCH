@@ -16,14 +16,14 @@ Ce qui existe réellement et que je n'avais pas vu :
 | Élément | Volume / état |
 |---|---|
 | `business-plan/` | BP V3 (254 l.), **modèle financier Excel**, exec summaries V2 et V3, MASTER_STRUCTURE.pptx |
-| `strategy/` | 27 fichiers — stratégie vétérinaire (113 Ko), pilote France, MedFluid/NAST, Vita X Taiwan, note Depinois |
+| `strategie/` | 27 fichiers — stratégie vétérinaire (113 Ko), pilote France, MedFluid/NAST, Vita X Taiwan, note Depinois |
 | `legal/` | Contrat-cadre v4.1 + **annexes 1→10**, statuts SRL FR/EN v2, pacte v2, convention de bloc v2 |
 | `regulatory/` | Réglementation EU/FR/DE + dossier technique DIXUN + grille IVDR |
 | `clinical/` | Protocoles, consensus composition, rapports de validation |
 | `market/` | Analyse potentiel marché vétérinaire (89 Ko), Market Evidence Pack, HCA Spray |
 | `investors/` | Investor deck, defensive Q&A, exec summary investisseurs |
 | `operations/` | Master Action Plan, tableau de bord financier, checklist opérationnelle, timesheets |
-| `00_LIVRABLES/` | 22 livrables spécialistes (Renard, Clio, Jade, Vasco, Bruno…) |
+| `livrables/briefs/` | 22 livrables spécialistes (Renard, Clio, Jade, Vasco, Bruno…) |
 
 **Note révisée : 6/10** (voir §6 pour la justification).
 
@@ -66,7 +66,7 @@ neutralisées le 06/10) et intègre DIAHO à 40 %.
 
 ## 3. La roadmap — deux documents distincts, à ne pas confondre
 
-### 3.1 Pilote France (12 mois, 4 phases) — `strategy/Veterinary_Project_Strategy_Update.md`
+### 3.1 Pilote France (12 mois, 4 phases) — `strategie/Veterinary_Project_Strategy_Update.md`
 
 | Phase | Durée | Contenu |
 |---|---|---|
@@ -86,7 +86,7 @@ première année ; 4–6 kits/clinique/mois ; 28–35 € le kit.
 **Playbook réplicable** documenté pour DE, IT, ES, BE, avec portes de décision
 au mois 6 (go/no-go) et mois 9–12 (scale/pause).
 
-### 3.2 Les 14 points de décision stratégique — `strategy/2026-07-07_...depinois.md`
+### 3.2 Les 14 points de décision stratégique — `strategie/2026-07-07_...depinois.md`
 
 Issus de la note de cadrage **Alain Depinois (AWDN Partners)**. Question
 centrale : VETALYX reste-t-il allergologie, ou devient-il **plateforme de
@@ -196,6 +196,6 @@ l'arborescence **avant** les summaries générés. Les `executive-summary.md`
 datent de juillet sur plusieurs projets.
 
 *Sources : thread-vetalyx.md · INDEX.md · Vetalyx_Executive_summary_V3.md ·
-legal/note-points-restants.md · strategy/Veterinary_Project_Strategy_Update.md ·
-strategy/2026-07-07_...depinois.md · operations/TABLEAU_BORD_FINANCIER (31/05) ·
+legal/note-points-restants.md · strategie/Veterinary_Project_Strategy_Update.md ·
+strategie/2026-07-07_...depinois.md · operations/TABLEAU_BORD_FINANCIER (31/05) ·
 operations/Vetalyx_master_plan_corrigé.md · arborescence complète (22 livrables).*

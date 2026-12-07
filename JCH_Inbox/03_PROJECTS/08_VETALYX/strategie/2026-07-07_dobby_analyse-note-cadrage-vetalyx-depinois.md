@@ -167,8 +167,8 @@ Raisonnement :
 | 2 | Demander documentation technique/réglementaire (AFMPS/CE) pour ces 3 familles | Renard | Haute | Avant réunion partenaires chinois |
 | 3 | Évaluer impact business plan si MVP vectoriel remplace ou complète MVP allergie | Sigma + Vasco | Moyenne | 1 semaine post-réunion |
 | 4 | Préparer une grille de négociation réunion : 3 scénarios (A/C/D) avec conditions de bascule | Dobby + Renard | Haute | Jour J réunion |
-| 5 | Mettre à jour `strategy/strategie.md`, `decisions.md` et `thread-vetalyx.md` après décision JC | Dobby | Haute | 24h post-décision |
-| 6 | Considérer la note comme livrable à classer dans `08_VETALYX/strategy/` ou `investors/` | Dobby | Basse | 48h |
+| 5 | Mettre à jour `strategie/strategie.md`, `decisions.md` et `thread-vetalyx.md` après décision JC | Dobby | Haute | 24h post-décision |
+| 6 | Considérer la note comme livrable à classer dans `08_VETALYX/strategie/` ou `investors/` | Dobby | Basse | 48h |
 
 ---
 

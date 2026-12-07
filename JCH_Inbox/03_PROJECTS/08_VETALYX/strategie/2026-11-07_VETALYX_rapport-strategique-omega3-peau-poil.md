@@ -578,7 +578,7 @@ Toutes les pages web ont été consultées le **7 novembre 2026**. Les référen
 - Note source : `JCH_Inbox/00_INBOX/vetalyx_projet_global.md`.
 - Thread canonique : `JCH_Inbox/03_PROJECTS/08_VETALYX/thread-vetalyx.md`.
 - Travaux antérieurs : `clinical/2026-10-19_clio_revue-scientifique-omega3-vetalyx.md`, `clinical/2026-10-19_dobby_recherche-bibliographique-omega3-vetalyx.md`, `regulatory/2026-10-19_renard_cadre-reglementaire-omega3-vetalyx.md`.
-- Matrice de claims diagnostic : `strategy/VETALYX_CLAIMS_MATRIX_FR.md`.
+- Matrice de claims diagnostic : `strategie/VETALYX_CLAIMS_MATRIX_FR.md`.
 
 ## Voir aussi
 

@@ -1,4 +1,4 @@
-# strategy/ — Index
+# strategie/ — Index
 
 > Notes de stratégie, partenariats et site web. ← [Index projet](../INDEX.md)
 > **Lecture :** le `../thread-vetalyx.md` et l'`../executive-summary.md` donnent l'état courant. Les documents ci-dessous sont des cadres ou analyses datés, pas des preuves de signature, d'envoi ou de validation.
