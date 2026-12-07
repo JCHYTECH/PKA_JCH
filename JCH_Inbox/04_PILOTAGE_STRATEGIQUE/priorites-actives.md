@@ -52,7 +52,6 @@
 | **InsectNet** | Pipeline en pause — migration M1 à exécuter quand accès dispo |
 | **TRAVELS** | Docs créées, meuble banquette en design, planif voyage = en roulant |
 | **LEAFNET** | Gelé — proto reporté |
-| **FAUNE_AUTOUR** | Gelé — PWA frontend en attente |
 
 ---
 

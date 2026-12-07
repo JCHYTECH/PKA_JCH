@@ -19,7 +19,7 @@
     {
       "project_key": "03_WILDNEXUS",
       "label": "WildNexus",
-      "trigger_terms": ["wildnexus", "faune autour", "gbif", "bioacoustic", "birdnet", "local fauna", "app"],
+      "trigger_terms": ["wildnexus", "bioacoustic", "birdnet", "app"],
       "specialist_hint": "Forge",
       "roots": ["JCH_Inbox/03_PROJECTS/03_WILDNEXUS"],
       "paired_skills": []

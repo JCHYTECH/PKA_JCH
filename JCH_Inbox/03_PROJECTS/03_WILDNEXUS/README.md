@@ -1,20 +1,24 @@
 # WILDNEXUS — Projet ombrelle (bioacoustique de terrain)
 
-> Regroupe trois sous-projets issus de la réorganisation du 2026-10-20
+> Regroupe les sous-projets issus de la réorganisation du 2026-10-20
 > (fusion des anciens `09_InsectNet` et `12_NEXUS_ACOUSTIC` sous `03_WILDNEXUS`).
-> Ce document est la **carte de convergence** : comment les 3 sous-projets
+> Ce document est la **carte de convergence** : comment les sous-projets
 > s'articulent, et où vivent les outils et données partagés.
 
-## Les 3 sous-projets
+## Les sous-projets
 
 | Sous-projet | Périmètre | Rôle dans la chaîne |
 |-------------|-----------|---------------------|
 | **WILDNEXUS_DEVICE/** | Device P0 terrain (ESP32-S3, caméra PIR, micros stéréo, LoRa) | **Capture** l'audio localement |
 | **INSECTNET/** | Classification acoustique des orthoptères (~30 spp, InsectNet-CNN) | **Classe** les insectes |
 | **NEXUS_ACOUSTIC/** | BirdNET (oiseaux 200 spp), TweetyBERT, AmphibianNet, LEAFNET | **Classe** oiseaux/amphibiens + bioélectrique |
+| **WILDMESH/** | Réseau LoRa mesh (vision P1/P2, gelé) | **Connecte** les nœuds en réseau |
 
 > **Référence (hors sous-projets)** : `WILDNEXUS_BAT/` — trace d'outils de détection de
 > chauves-souris (ex. 01Space ESP32 Bat Detector Display). Simple référence, pas un projet.
+>
+> **Faune Autour** (PWA GBIF) a été archivé le 2026-12-07 vers `JCH_Inbox/07_ARCHIVES/faune-autour/`.
+> Carte détaillée : voir [`INDEX.md`](INDEX.md).
 
 ## La chaîne de valeur (capture → classification)
 

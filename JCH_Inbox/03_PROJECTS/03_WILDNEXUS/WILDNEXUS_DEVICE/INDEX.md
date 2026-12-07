@@ -60,8 +60,8 @@ Une archive est une trace datée, jamais une source d'état actuel. Les mesures 
 | Projet | Emplacement | Statut |
 |--------|-------------|--------|
 | **NEXUS_ACOUSTIC** | [../NEXUS_ACOUSTIC/](../NEXUS_ACOUSTIC/) | P1 — Bioacoustique, BirdNET, classification |
-| **FAUNE_AUTOUR** | [../../02_PHOTO/capture/FAUNE_AUTOUR/](../../02_PHOTO/capture/FAUNE_AUTOUR/) | Gelé — PWA GBIF |
 | **InsectNet** | [../INSECTNET/](../INSECTNET/) | Pipeline — Classification orthoptères |
+| **WILDMESH** | [../WILDMESH/](../WILDMESH/) | ⚪ Gelé — Réseau LoRa mesh (vision P1/P2) |
 
 ## Verrou P0
 
@@ -86,7 +86,6 @@ Référence : [01_FOUNDATION/WILDNEXUS_P0_SCOPE_LOCK.md](WILDNEXUS_P0_SCOPE_LOCK
 - **[01_FOUNDATION/WILDNEXUS_DOSSIER_TECHNICO-COMMERCIAL_V0.md](WILDNEXUS_DOSSIER_TECHNICO-COMMERCIAL_V0.md)** — **bible V0**
 - [01_FOUNDATION/WILDNEXUS_P0_SCOPE_LOCK.md](WILDNEXUS_P0_SCOPE_LOCK.md)
 - [01_FOUNDATION/GLOSSAIRE_WN.md](GLOSSAIRE_WN.md)
-- [01_FOUNDATION/WILDMESH_project_brief.md](WILDMESH_project_brief.md)
 - [01_FOUNDATION/wildnexus-usage-policy-and-license-principles.md](wildnexus-usage-policy-and-license-principles.md)
 - [01_FOUNDATION/wildnexus-usage-matrix.md](wildnexus-usage-matrix.md)
 

@@ -27,7 +27,6 @@
 - **Karotz / avatar Dobby** — lapin Violet ressuscité (miniil OS + OpenKarotz, 2026-11-09), extension physique de Dobby ; **Cozmo en préparation** comme compagnon IA à cerveau local (Ollama M1, fichier `11_IOT/cozmo-reborn/`).
 - **NEXUS_ACOUSTIC / LEAFNET** — bioacoustique (InsectNet, BirdNET-Go) + nœud bioélectrique végétal WN-BIO. Projet P1.
 - **Maison off-grid** — 60 m² bois sur 9 000 m², autonome
-- **Faune Autour** — PWA basée GBIF pour faune locale (gelé)
 
 ---
 

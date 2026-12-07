@@ -38,7 +38,7 @@ Ces éléments sont hors P0, sauf contrainte d'interface minimale :
 | Sujet | Statut | Raison |
 |---|---|---|
 | Reconnaissance bioacoustique / BirdNET | P1 deferred | Le micro stéréo est P0 pour capture locale + features spectrales, mais la classification d'espèces reste hors P0 |
-| Faune Autour PWA | Projet adjacent ou P2 | Application utile, mais non requise pour prototype caméra P0 |
+| Faune Autour PWA | ~~Projet adjacent ou P2~~ → **retiré (archivé 2026-12-07)** | Application utile, mais non requise pour prototype caméra P0 |
 | Reconnaissance espèce fine | P1 | P0 se limite au filtre animal / non-animal |
 | Reconnaissance individuelle | P1/P2 | Valeur forte mais dépend d'un corpus et de modèles plus avancés |
 | STATION commerciale autonome | P1 | Seule une gateway minimale de banc est nécessaire au P0 pour décoder les alertes et prouver la chaîne radio |
@@ -81,9 +81,9 @@ Le P0 ne crée pas de tâche bloquante pour NEXUS_ACOUSTIC sur la classification
 
 Les clips WAV P0 pourront alimenter InsectNet après extraction SD, resampling ou mixdown si le pipeline l'exige. La couverture des espèces et la fréquence d'échantillonnage doivent être validées avant toute promesse multi-taxons. Les features spectrales LoRa sont une cible de remontée d'activité, pas une capacité radio déjà démontrée.
 
-### FAUNE_AUTOUR (projet extrait)
+### FAUNE_AUTOUR (projet extrait) — retiré (archivé 2026-12-07)
 
-Faune Autour est un projet adjacent à forte synergie. Il peut devenir une interface ou une extension WildNexus en P2, mais n'est pas un livrable P0. Son évolution ne doit pas bloquer le prototype caméra.
+Faune Autour (PWA GBIF + système de fiches naturalistes) a été archivé le 2026-12-07. Il n'était pas un livrable P0 ; ce retrait ne modifie pas le périmètre P0.
 
 ## 6. Critère anti-scope-creep
 

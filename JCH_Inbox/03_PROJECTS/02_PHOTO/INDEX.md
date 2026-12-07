@@ -19,7 +19,7 @@ capture/  (terrain, technique, keyworder IA)
 
 | Dossier | Contenu | Thread |
 |---|---|---|
-| [`capture/`](capture/) | Workflow terrain : capture (Canon R10/90D), développement (DxO/Lightroom), keyworder IA (62 catégories → IPTC/XMP), presets, comms, FAUNE_AUTOUR | [`thread-photo-nature.md`](thread-photo-nature.md) |
+| [`capture/`](capture/) | Workflow terrain : capture (Canon R10/90D), développement (DxO/Lightroom), keyworder IA (62 catégories → IPTC/XMP), presets, comms | [`thread-photo-nature.md`](thread-photo-nature.md) |
 | [`jury/`](jury/) | Argus — moteur de critique photo naturaliste (analyse, score /100, preset), détection IA, MCP Lightroom | [`thread-photo-ai-jury.md`](thread-photo-ai-jury.md) |
 | [`edition/`](edition/) | ARTEON (marque, shop, legal, strategy), WildLens (journal), L'Instant Lu, presets Naturaliste | [`thread-arteon.md`](thread-arteon.md) |
 

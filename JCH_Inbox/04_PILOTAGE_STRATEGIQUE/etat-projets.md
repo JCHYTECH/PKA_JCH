@@ -1,7 +1,7 @@
 <!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # État des projets — One-Pager
 > Tableau de bord unique de tous les projets actifs PKA_JCH.
-> Dernière mise à jour : 2026-12-07 par Dobby 🦉 — **PHOTO agrégé** : 02_ARTEON + 05_PHOTO_AI_JURY + 06_PHOTO_NATURE fusionnés dans `02_PHOTO/` (capture → jury → édition) ; IOT restructuré (IOT_GENERAL/IOT_HOME/iot-companion)
+> Dernière mise à jour : 2026-12-07 par Dobby 🦉 — **PHOTO agrégé** : 02_ARTEON + 05_PHOTO_AI_JURY + 06_PHOTO_NATURE fusionnés dans `02_PHOTO/` (capture → jury → édition) ; IOT restructuré (IOT_GENERAL/IOT_HOME/iot-companion) ; **WILDNEXUS réorganisé** (WILDMESH promu en dossier frère, Faune Autour archivé, INDEX ombrelle créé)
 >
 > **Lecture :** 🔴 = P0 deadline dure, 🟢 = actif autonome, ⚪ = gelé/reporté
 
@@ -53,7 +53,6 @@
 |--------|--------|------|
 | WILDMESH | ⚪ gelé | Réseau LoRa mesh — en attente de maturité WildNexus |
 | Maison off-grid | ⚪ concept | Phase concept uniquement |
-| FAUNE_AUTOUR | ⚪ gelé | PWA extraite dans `02_PHOTO/capture/` |
 
 ---
 

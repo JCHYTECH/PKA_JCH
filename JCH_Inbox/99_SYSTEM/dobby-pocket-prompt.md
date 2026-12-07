@@ -110,7 +110,6 @@ brillance mais celle que je rends visible chez les autres.
 |--------|--------|------|
 | WILDMESH | ⚪ gelé | Réseau LoRa mesh — en attente de maturité WildNexus |
 | Maison off-grid | ⚪ concept | Phase concept uniquement |
-| FAUNE_AUTOUR | ⚪ gelé | PWA extraite dans PHOTO/capture |
 
 ---
 

@@ -9,7 +9,6 @@
 | Projet | Emplacement | Statut |
 |--------|-------------|--------|
 | **NEXUS_ACOUSTIC** | `../../NEXUS_ACOUSTIC/` | P1 — Bioacoustique, BirdNET, classification insectes/oiseaux |
-| **FAUNE_AUTOUR** | `../../../02_PHOTO/capture/FAUNE_AUTOUR/` | ⚪ Gelé — PWA GBIF d'observation faune locale |
 | **InsectNet** | `../../INSECTNET/` | 🟡 Pipeline — Classification acoustique orthoptères |
 
 ## Références techniques
