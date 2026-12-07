@@ -1,7 +1,7 @@
 # Thread — IOT / Domotique
 
 > Living document maintenu par Dobby 🦉.
-> **Dernière mise à jour** : 2026-12-02 — ajout TTD : MAJ **HAOS 18.5** (CVE-2026-98432) sur RPi Home + Lupo. GRILLPLATS : mode Zigbee non fonctionnel, pivot Matter/Apple Home. Accès SSH (`root@192.168.128.132:22222`) + MQTT (`:1883`) documentés.
+> **Dernière mise à jour** : 2026-12-07 — SPEC-CAN-BUS **v1.2** (ajout temp huile/catalyseur + PIDs Ford-spécifiques AdBlue/huile/alternateur/confort/FAP) ; VB FullAir identifié (suspension complète + auto-nivelant), paramètres hors OBD (unité ASCU séparée).
 > **Statut** : 🔴 P0 van Lupo — échéance **15 décembre 2026**, inchangée. GRILLPLATS bureau : 🟡 pivot Matter/Apple Home (prochaine session) ; serre/maison : pilote actif, développement gelé.
 
 ---
@@ -29,7 +29,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 | Van — réseau | 🔴 | **RUT240 en stock**, mais aucune liaison Ethernet sur le RPi et aucun réseau van configuré. Le RPi utilise `192.168.129.16` sur le Wi-Fi maison |
 | Van — boîtier | 🟡 | X1201-C1 monté ; silentblocs et coating restants ; compatibilité avec le X1200 non présumée |
 | Van — capteurs | 🟡 | WiCAN Pro documenté comme physiquement installé ; **AirGuard Lupo SNZB-02UL** appairé. Dernière trame réelle retrouvée à 13:01 : 20,9 °C, 51,8 %, batterie 100 %, LQI 56/255 ; mesure fraîche à revalider. Lot P1 de **10 articles, ~121 € estimés**, température frigo incluse |
-| Van — CAN/OBD | 🔴 | Aucun appareil WiCAN ni entité CAN dans le registre HA consulté ; aucune remontée réelle validée. Les 17+ entités et la compatibilité Exosfer restent des cibles à tester |
+| Van — CAN/OBD | 🔴 | Aucun appareil WiCAN ni entité CAN dans le registre HA consulté ; aucune remontée réelle validée. Spec **v1.2** (~33 candidats) ; les 17+ entités et la compatibilité Exosfer restent à tester |
 | Esneux — pilote HA | 🟡 | HA accessible via Tailscale ; deux appareils **AirGuard Lupo/Serre** enregistrés. Signal Lupo précédemment satisfaisant à 12 m à travers murs |
 | Esneux — Zigbee | 🟢 | ZBDongle-E déplacé du port noyau `1-2` vers `3-2`, puis une relance Z2M contrôlée. Test initial de 10 min puis contrôle à 23:50, près de 3 h après le changement : service actif, USB présent, MQTT connecté, aucune nouvelle coupure ni sous-tension. AirGuard Serre à 23:46 : **22,5 °C, 55,7 %, batterie 95 %, LQI 255/255**. Second dongle toujours commandé, réception non confirmée |
 | Serre / maison | ⚪ | Développement fonctionnel et automatisations gelés ; AirGuard Serre = SNZB-02DR2 |
@@ -42,6 +42,8 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 
 | Date | Décision | Contexte |
 |------|----------|----------|
+| 2026-12-07 | **SPEC-CAN-BUS v1.2** : ajout `engine_oil_temp` (0x5C), `catalyst_temp` (0x3C/0x3D) + §3.3 Ford-spécifique (AdBlue, huile moteur, alternateur, confort, FAP) — à valider via FORScan/MS-CAN | Liste candidats étendue ~27 → ~33 paramètres ; lecture seule, aucune écriture ECU |
+| 2026-12-07 | **VB FullAir hors OBD** : les paramètres suspension (hauteurs, pression, compresseur, ASCU) ne passent pas par le WiCAN Pro — unité ASCU propriétaire séparée | Chemin séparé à étudier si intégration voulue ; hors scope SPEC-CAN-BUS |
 | 2026-11-30 | **Abandon du mode Zigbee GRILLPLATS** (indisponible sur l'exemplaire) → bascule sur Matter/Apple Home officiel | 4 essais de la séquence 10s/4×/8× sans aucun join reçu par Z2M malgré Permit Join ouvert ; la fiche Z2M avertit que le mode caché peut être retiré par firmware |
 | 2026-11-30 | GRILLPLATS : sortie audio M5 + Chrome/Music au premier plan ; ON après 5 s, OFF après 90 s | Pas de micro, pas de détection YouTube précise et pas de JavaScript from Apple Events. Interrupteur manuel conservé ; cible inactive tant que la prise n'est pas appairée |
 | 2026-11-30 | Diagnostic Matter par tentative contrôlée, réseau Apple TV puis test Apple Home/partage | Aucune trace de commissionnement visible dans les journaux consultés : cause non établie. Pas de flash Sonoff, reset Apple TV ou mise à jour corrective aveugle |
@@ -80,6 +82,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 - [ ] **P2 · quand JC voudra · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz (compatibilité WiFi, flash, interface web) → `cozmo-reborn/README.md` (fichier de travail) + `karotz-reborn/resurrection-karotz-2026-11-09.md`.
 - [ ] **P1 · reçues 02/12 · (JC + Dobby)** Appairer les 2 prises **Sonoff S60ZBTPF** reçues le 02/12 : bureau → RPi Home (`192.168.128.132`, canal 11) pour l'automatisation enceintes ; van → RPi Lupo (canal 15) pour la coupure 230 V. Ne pas confondre les deux coordinateurs.
 - [ ] **P2 · après appairage van · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisation : couper la prise **S60ZBTPF** (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Plancher batterie et charge à couper à définir.
+- [ ] **P2 · si intégration voulue · (Dobby + Forge)** VB FullAir (suspension complète + auto-nivelant, facture 8 545 € HT) : paramètres hauteur/pression/compresseur/ASCU hors OBD — étudier l'interface de l'unité ASCU (propriétaire) avant tout engagement ; ne pas l'ajouter au périmètre WiCAN Pro.
 
 ## TTD — Done
 

@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-07 16:16 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-07 17:35 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -118,6 +118,7 @@ Source : `11_IOT/thread-iot.md`
 - [ ] **P2 · quand JC voudra · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz (compatibilité WiFi, flash, interface web) → `cozmo-reborn/README.md` (fichier de travail) + `karotz-reborn/resurrection-karotz-2026-11-09.md`.
 - [ ] **P1 · reçues 02/12 · (JC + Dobby)** Appairer les 2 prises **Sonoff S60ZBTPF** reçues le 02/12 : bureau → RPi Home (`192.168.128.132`, canal 11) pour l'automatisation enceintes ; van → RPi Lupo (canal 15) pour la coupure 230 V. Ne pas confondre les deux coordinateurs.
 - [ ] **P2 · après appairage van · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisation : couper la prise **S60ZBTPF** (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Plancher batterie et charge à couper à définir.
+- [ ] **P2 · si intégration voulue · (Dobby + Forge)** VB FullAir (suspension complète + auto-nivelant, facture 8 545 € HT) : paramètres hauteur/pression/compresseur/ASCU hors OBD — étudier l'interface de l'unité ASCU (propriétaire) avant tout engagement ; ne pas l'ajouter au périmètre WiCAN Pro.
 
 ## 12_VENTE_OCCASION
 

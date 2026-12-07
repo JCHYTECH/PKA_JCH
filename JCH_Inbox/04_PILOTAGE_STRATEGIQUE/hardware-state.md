@@ -31,6 +31,7 @@
 | Composant | Qté | Statut | Notes |
 |-----------|-----|--------|-------|
 | Lupo (Ford Transit Custom Westfalia Kelsey) | 1 | ✅ REÇU | 30 juillet 2026 — véhicule livré, installation IOT en cours (deadline **15/12**, prolongée par JC le 19/10) |
+| Suspension VB Air complète + auto-nivelant (V710) | 1 | ⏳ COMMANDÉ (acompte 20 %) | VB-Airsuspension via FM Product (Rhisnes) — facture d'acompte 04/11/2026 `AC20270006` : suspension 8 545 € HT + homologation V710 800 € HT + option auto-nivelant 645 € HT = **9 990 € HT** ; acompte payé 1 998 € HT / 2 417,58 € TTC. Paramètres (hauteur, pression, compresseur, ASCU) hors OBD → chemin séparé. |
 | RPi 5 — hôte HAOS `lupo`, actuellement bureau Esneux | 1 hôte observé | ✅ BOOTÉ / HA EN LIGNE (25/11) | **8 Go mesurés**, modèle RPi 5 Rev 1.0, SD 256 Go, HAOS 18.3. **25/11 : a booté — HA joignable `http://192.168.129.27:8123` (HTTP 200), Tailscale `100.106.152.118` online, raccordé au switch TL-SG605E.** Le blocage SD du 23/11 n'est plus d'actualité. Achat historique : RPi 5 4 Go, Amazon, 132,09€, 10 juin ; écart RAM à vérifier sur facture/boîte. |
 | Alim officielle RPi5 27W | 1 | ✅ REÇU | 15,32€ |
 | Refroidisseur actif RPi5 | 1 | ✅ REÇU | 9,99€ |

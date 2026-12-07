@@ -1,14 +1,16 @@
 # SPEC-CAN-BUS — Interface OBD-II / CAN bus Ford Transit Custom
 
-> **Statut :** spécification cible v1.1 — diagnostic distant fait, **intégration non validée**
+> **Statut :** spécification cible v1.2 — diagnostic distant fait, **intégration non validée**
 >
-> **Création :** 2026-07-09 · **Révision :** 2026-11-05 · Dobby 🦉
+> **Création :** 2026-07-09 · **Révision :** 2026-12-07 · Dobby 🦉
 >
 > **Véhicule cible :** Westfalia Kelsey 2026 — Ford Transit Custom 170 CV 4x4 « Lupo »
 >
 > **Matériel :** WiCAN Pro reçu et documenté comme physiquement installé ; RUT240 en stock
 >
 > **Procédure opérationnelle :** [`OPERATIONS-CAN-OBD.md`](../OPERATIONS-CAN-OBD.md)
+>
+> **Comprendre le CAN (pédagogie) :** [`PEDAGOGIE-CAN-BUS.md`](../PEDAGOGIE-CAN-BUS.md)
 >
 > **Piste de PIDs :** [WiCAN-Ford-Transit](https://github.com/anthonysecco/WiCAN-Ford-Transit), dépôt communautaire à valider sur le véhicule réel
 
@@ -87,6 +89,9 @@ Les noms ci-dessous sont des **identifiants de conception**, non des entités cr
 | `sensor.manifold_pressure` | Mode 01, `0x0B` | Pression admission | kPa |
 | `sensor.ecu_voltage` | Mode 01, `0x42` | Tension de commande ECU | V |
 | `sensor.dtc_count` | Mode 03 | Codes défaut rapportés | — |
+| `sensor.engine_oil_temp` | Mode 01, `0x5C` | Température huile moteur | °C |
+| `sensor.catalyst_temp_b1s1` | Mode 01, `0x3C` | Température catalyseur (banque 1, sonde 1) | °C |
+| `sensor.catalyst_temp_b1s2` | Mode 01, `0x3D` | Température catalyseur (banque 1, sonde 2) | °C |
 
 Les PIDs Mode 01 sont définis par SAE J1979, mais leur présence et leur interprétation restent propres au véhicule. La compatibilité n'est pas « quasi garantie » sans test.
 
@@ -111,6 +116,19 @@ Les PIDs Mode 01 sont définis par SAE J1979, mais leur présence et leur interp
 | `sensor.battery_voltage_bcm` | `0x22402A` | Tension batterie |
 
 Le mapping des bits, les six roues et les PIDs BCM doivent être vérifiés physiquement sur le Transit Custom 2026 et son aménagement Westfalia. Un outil Ford tel que FORScan peut aider au diagnostic, mais aucune écriture ECU n'est autorisée par cette spécification.
+
+### 3.3 MS-CAN / Ford-spécifique — candidats à identifier (FORScan)
+
+| Identifiant envisagé | Source | Donnée recherchée |
+|---|---|---|
+| `sensor.adblue_level` | MS-CAN / FORScan (à identifier) | Niveau AdBlue/DEF |
+| `sensor.engine_oil_level` | MS-CAN / FORScan (à identifier) | Niveau huile moteur |
+| `sensor.alternator_voltage` | MS-CAN / FORScan (à identifier) | Tension alternateur / état de charge |
+| `sensor.dpf_soot_load` | MS-CAN / FORScan (à identifier) | Charge de suie FAP |
+| `sensor.dpf_regen_status` | MS-CAN / FORScan (à identifier) | Statut régénération FAP |
+| `sensor.cabin_temp` | MS-CAN / FORScan (à identifier) | Température habitacle (confort) |
+
+Ces identifiants Ford exigent une identification FORScan sur le Transit Custom 2026 / aménagement Westfalia ; aucun PID standard Mode 01 ne les expose.
 
 ---
 

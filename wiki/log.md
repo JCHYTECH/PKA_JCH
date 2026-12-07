@@ -371,3 +371,5 @@
 2026-12-07 17:13 — Save Codex [model=deepseek-v4-pro ; project=TRAVELS] : Roadtrip Moselle — Découvertes, carte, réserves, PDF (Enrichissement de la fiche roadtrip Moselle (07_TRAVELS) depuis la base DÉCOUVERTES : bin/pka-roadtrip-enrich (détour routier ≤ 20 km, dédoublonnage GPS), carte Leaflet 5 couche...) — `wiki/Daily/2026/12/2026-12-07-roadtrip-moselle-découvertes-carte-réserves-pdf.md`
 
 2026-12-07 17:16 — Save Codex [model=deepseek ; project=VETALYX] : VETALYX — avis préliminaire ISC au notaire (Session juridique VETALYX : objet social (Art. 5) fourni à JC ; notaire identifié (Maître Olivier Jacques, Herstal) ; email d'avis préliminaire sur le filtrage ISC (accord coop....) — `wiki/Daily/2026/12/2026-12-07-vetalyx-avis-préliminaire-isc-au-notaire.md`
+
+2026-12-07 18:35 — Save Codex [model=deepseek ; project=IOT] : IOT — CAN bus v1.2 + VB FullAir + pédagogie CAN (Session IOT/CAN : SPEC-CAN-BUS v1.2 (~33 candidats, ajout temp huile/catalyseur + Ford-spécifique AdBlue/huile/alternateur/confort/FAP) ; VB FullAir identifié (suspension complè...) — `wiki/Daily/2026/12/2026-12-07-iot-can-bus-v1-2-vb-fullair-pédagogie-can.md`
