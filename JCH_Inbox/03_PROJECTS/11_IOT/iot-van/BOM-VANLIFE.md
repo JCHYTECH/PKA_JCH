@@ -4,7 +4,7 @@
 > **Deadline projet :** 15 décembre 2026 (installation IOT)  
 > **Fichier maître.** Toute modif de BOM passe par ici.  
 > ⚠️ **Revalidation 26/11** : prix §3.1 historiques — 10 articles P1 (~121 €) à revalider ; aucun total final tant que les prix réels ne sont pas obtenus. X1205/accus + boîtier + DC-DC PD 5 A à identifier physiquement avant achat.
-> **Sources :** `hardware-state.md`, `../_shared/panier-amazon-van-serre.html`, `ds300-tap/SPEC-DS300-TAP.md`, `specs/SPEC-CAN-BUS.md`, `../_shared/convergence-van-serre-capteurs.md`
+> **Sources :** `hardware-state.md`, `../../IOT_GENERAL/_shared/panier-amazon-van-serre.html`, `ds300-tap/SPEC-DS300-TAP.md`, `specs/SPEC-CAN-BUS.md`, `../../IOT_GENERAL/_shared/convergence-van-serre-capteurs.md`
 
 ---
 
@@ -90,7 +90,7 @@
 ## 3. Capteurs Zigbee & GPIO — Monitoring vanlife
 
 > **Rôle :** Température, humidité, ouvertures, sécurité, inclinomètre, dB.  
-> **Panier principal :** [panier-amazon-van-serre.html](../_shared/panier-amazon-van-serre.html)  
+> **Panier principal :** [panier-amazon-van-serre.html](../../IOT_GENERAL/_shared/panier-amazon-van-serre.html)  
 > **Optimisé :** 27 items / 257€ (v4 2026-07-08, -1 vs v1)
 
 ### 3.1 Panier Amazon Belgique — 27 items / 257€

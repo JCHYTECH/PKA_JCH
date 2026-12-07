@@ -1,7 +1,7 @@
 # Hub Esneux — Infrastructure partagée Serre + Maison
 
 > **Architecture cible historique du 2026-06-22 — ne décrit pas intégralement le matériel installé.**
-> Partagée entre `iot-serre/` et `iot-maison/`. À réviser avec le RPi bureau existant avant tout achat.
+> Partagée entre `../../IOT_HOME/serre/` et `../../IOT_HOME/maison/`. À réviser avec le RPi bureau existant avant tout achat.
 
 ## État réel au 2026-11-05
 

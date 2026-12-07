@@ -1,7 +1,7 @@
 # IOT Maison — Domotique Off-Grid
 
 > Créé le 2026-06-22 par [[Dobby]] — extrait de `iot-home/`
-> Hub partagé avec `iot-serre/` — RPi 5 + Home Assistant à Esneux
+> Hub partagé avec `../serre/` — RPi 5 + Home Assistant à Esneux
 > Statut : **ébauche long terme**
 
 ---
@@ -17,7 +17,7 @@ Maison off-grid 60 m² bois sur 9 000 m², autonome (énergie, eau). Projet à l
 ```
 [Capteurs maison] ←→ [Zigbee / LoRa] ←→ [RPi 5 HA] ←→ [Dashboard]
                                               ↕ (même hub)
-                                        [iot-serre/]
+                                        [../serre/]
 ```
 
 ---
@@ -54,8 +54,8 @@ Maison off-grid 60 m² bois sur 9 000 m², autonome (énergie, eau). Projet à l
 
 ## Liens
 
-- [Infrastructure partagée](../_shared/hub-esneux.md).
-- [Automatisation serre](../iot-serre/) — même hub.
+- [Infrastructure partagée](../../IOT_GENERAL/_shared/hub-esneux.md).
+- [Automatisation serre](../serre/) — même hub.
 - [Domotique vanlife](../iot-van/) — hub séparé.
 
 ---

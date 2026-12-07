@@ -489,7 +489,7 @@ sudo dd if=haos_rpi5-xx.img of=/dev/nvme0n1 bs=4m status=progress
 - `docs/rpi-vanlife-guide-complet.md` — Guide conceptuel complet
 - `docs/rpi-vanlife-mode-emploi.md` — Mode d'emploi post-install (Zigbee, dashboard, WiFi AP)
 - `adr/ADR-003-ssd-nvme-boot.md` — Décision SSD NVMe obligatoire
-- `_shared/hub-esneux.md` — Architecture stack RPi + HATs
+- `../IOT_GENERAL/_shared/hub-esneux.md` — Architecture stack RPi + HATs
 - `ADR-005-plateforme-hardware-rpi5-vs-x86.md` — Décision RPi 5 « armuré »
 - Geekworm X1205 Wiki : https://wiki.geekworm.com/X1205
 - Geekworm NVMe Boot Guide : https://wiki.geekworm.com/NVMe_SSD_boot_with_the_Raspberry_Pi_5

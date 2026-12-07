@@ -1,7 +1,7 @@
 # IOT Serre — Monitoring & Automatisation
 
 > Projet extrait de `iot-home/` le 2026-06-22 par [[Dobby]]
-> Hub partagé avec `iot-maison/` — RPi 5 + Home Assistant à Esneux
+> Hub partagé avec `../maison/` — RPi 5 + Home Assistant à Esneux
 
 ---
 
@@ -16,7 +16,7 @@ Serre de jardin 3m × 4m (12 m²) — Esneux, rue des Renards. Irrigation goutte
 ```
 [Capteurs serre] ←→ [Zigbee] ←→ [RPi 5 HA] ←→ [Dashboard]
                                          ↕ (même hub)
-                                   [iot-maison/]
+                                   [../maison/]
 ```
 
 ---
@@ -45,9 +45,9 @@ Serre de jardin 3m × 4m (12 m²) — Esneux, rue des Renards. Irrigation goutte
 
 ## Liens
 
-- [Infrastructure partagée](../_shared/hub-esneux.md) — RPi 5, Zigbee et réseau.
-- [Achats groupés avec le van](../_shared/convergence-van-serre-capteurs.md).
-- [Domotique maison](../iot-maison/) — même hub.
+- [Infrastructure partagée](../../IOT_GENERAL/_shared/hub-esneux.md) — RPi 5, Zigbee et réseau.
+- [Achats groupés avec le van](../../IOT_GENERAL/_shared/convergence-van-serre-capteurs.md).
+- [Domotique maison](../maison/) — même hub.
 - [Domotique vanlife](../iot-van/).
 
 ---

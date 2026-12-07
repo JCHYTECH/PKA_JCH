@@ -117,4 +117,4 @@
 
 ---
 
-*Liste générée par Dobby 🦉 — révisée le 2026-11-05. Les ~121 € sont des estimations historiques Amazon/AliExpress, non des devis actuels. X1200, DC-DC, silentblocs et coating sont suivis séparément dans `_shared/procurement-register.md`.*
+*Liste générée par Dobby 🦉 — révisée le 2026-11-05. Les ~121 € sont des estimations historiques Amazon/AliExpress, non des devis actuels. X1200, DC-DC, silentblocs et coating sont suivis séparément dans `../IOT_GENERAL/_shared/procurement-register.md`.*

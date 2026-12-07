@@ -1,14 +1,14 @@
 # IOT — Index projet
 
-> Projet ombrelle domotique JCH. État révisé le 2026-11-06.
+> Projet ombrelle domotique JCH. État révisé le 2026-12-07 — restructuration `IOT_GENERAL/` · `IOT_HOME/` · `iot-van/` · `iot-companion/`.
 > **Source de vérité opérationnelle : `thread-iot.md`** ; les autres documents distinguent état réel, cibles et historique.
 
 ## Point d'entrée
 
-- **[thread-iot.md](thread-iot.md)** — état opérationnel, décisions et prochaines actions.
+- **[thread-iot.md](../thread-iot.md)** — état opérationnel, décisions et prochaines actions.
 - **[IOT_DOSSIER_TECHNIQUE_V0.md](IOT_DOSSIER_TECHNIQUE_V0.md)** — référentiel technique consolidé et revue des risques ; certaines architectures restent des cibles.
-- **[executive-summary.md](JCH_Inbox/03_PROJECTS/11_IOT/executive-summary.md)** — synthèse externe de l'état réel.
-- **[OPERATIONS-CAN-OBD.md](iot-van/OPERATIONS-CAN-OBD.md)** — diagnostic réel et validation locale WiCAN/RUT240.
+- **[executive-summary.md](_archive/executive-summary.md)** — synthèse externe (archivée, remplacée par le dossier V0).
+- **[OPERATIONS-CAN-OBD.md](../iot-van/OPERATIONS-CAN-OBD.md)** — diagnostic réel et validation locale WiCAN/RUT240.
 
 ## Nature et périmètre
 
@@ -21,34 +21,32 @@
 
 | Projet | Hub / lieu | Statut |
 |---|---|---|
-| [`iot-van/`](iot-van/) | Cible RPi 5 voiture 12 V — Westfalia Kelsey « Lupo » | 🔴 **P0 — échéance 15/12/2026** ; hub actuellement au bureau |
-| [`iot-serre/`](iot-serre/) | Pilote sur le RPi `lupo` à Esneux | ⚪ développement fonctionnel gelé ; pilote Zigbee opérationnel et mesure Serre validée |
-| [`iot-maison/`](iot-maison/) | Même pilote provisoire | ⚪ développement fonctionnel gelé |
-| [`karotz-reborn/`](karotz-reborn/) | Karotz ressuscité — avatar physique Dobby (M5) | 🟡 en projet — à flasher (miniil Karotz OS) |
-| [`cozmo-reborn/`](cozmo-reborn/) | Cozmo → compagnon IA local (M5 + M1 Ollama) | ⚪ en préparation — PoC SDK + vision à définir |
+| [`iot-van/`](../iot-van/) | Cible RPi 5 voiture 12 V — Westfalia Kelsey « Lupo » | 🔴 **P0 — échéance 15/12/2026** ; hub actuellement au bureau |
+| [`IOT_HOME/`](../IOT_HOME/) | Hub fixe Esneux — maison + serre (`maison/` + `serre/`) | ⚪ développement fonctionnel gelé ; pilote Zigbee opérationnel |
+| [`iot-companion/`](../iot-companion/) | Karotz (avatar Dobby) + Cozmo (compagnon IA) | 🟡 en projet |
 | [`_shared/`](_shared/) | Ressources communes | Documentation, achats et architecture cible |
 
 ## Structure réelle
 
 ```
 11_IOT/
-├── INDEX.md
-├── IOT_DOSSIER_TECHNIQUE_V0.md
-├── thread-iot.md
-├── executive-summary.md
-├── iot-van/
-│   ├── ASSEMBLAGE-RPi5-VANLIFE.md · BOM-VANLIFE.md · scenarios-algorithmes-vanlife.md
-│   ├── OPERATIONS-CAN-OBD.md · procédures, diagnostics et postmortem
-│   ├── adr/ · specs/ · ds300-tap/ · carplay/ · dashboard/
-│   ├── enclosure/ · rpi-config/ · securite/ · 99_REFERENCES/
-│   └── passe-utile/
-├── iot-serre/ · iot-maison/
-├── karotz-reborn/
-├── cozmo-reborn/
-├── _shared/
-├── PROTOCOLES/progress.md
-├── guide installation HA/
-└── HISTORIQUE/
+├── thread-iot.md                    ← source de vérité vivante (ancrage TTD)
+├── IOT_GENERAL/
+│   ├── IOT_DOSSIER_TECHNIQUE_V0.md · INDEX.md · topic-zigbee.md · note-acces-domotique.md
+│   ├── _shared/ · PROTOCOLES/ · guide-installation-HA/
+│   └── _archive/                    (HISTORIQUE + executive-summary)
+├── iot-van/                         (Westfalia Kelsey « Lupo »)
+│   ├── ASSEMBLAGE · BOM-VANLIFE · LISTE-CAPTEURS-ZIGBEE · scenarios-algorithmes · CHECKLIST-TEST-OFFLINE
+│   ├── OPERATIONS-CAN-OBD · PEDAGOGIE-CAN-BUS
+│   ├── adr/ · specs/ · ds300-tap/ · carplay/ · dashboard/ · enclosure/ · rpi-config/ · securite/ · assets/
+│   └── _archive/                    (passe-utile, debug, 99_REFERENCES, vieux diagnostics, specs assiette)
+├── IOT_HOME/
+│   ├── maison/ · serre/
+│   ├── PROCEDURE-REFLASH-RPI-HOME · maison-serre-rpi5-plan
+│   └── _archive/
+└── iot-companion/
+    ├── karotz-reborn/
+    └── cozmo-reborn/
 ```
 
 ## État par site au 2026-11-05
@@ -62,7 +60,7 @@
 
 ## Achats et budgets
 
-- La [liste P1 du 01/10](iot-van/LISTE-CAPTEURS-ZIGBEE-2026-10-01.md) contient **10 articles pour environ 121 € estimés**, température frigo et éclairage compris. Les anciens 118–133 € et « température couverte » ne décrivent plus ce panier.
+- La [liste P1 du 01/10](../iot-van/LISTE-CAPTEURS-ZIGBEE-2026-10-01.md) contient **10 articles pour environ 121 € estimés**, température frigo et éclairage compris. Les anciens 118–133 € et « température couverte » ne décrivent plus ce panier.
 - Le [registre procurement](_shared/procurement-register.md) distingue commandes reçues et besoins non chiffrés. Mopeka P3 (~45 € historiques) est hors P1.
 - X1200 : spécifications constructeur vérifiées (5,1 V/5 A, deux 18650, jauge I²C), mais prix courant et compatibilité avec le boîtier X1201-C1 non validés.
 - DC-DC USB-C PD 5 A, silentblocs et coating n'ont pas de prix consolidé : **aucun total final de reste à payer**.
@@ -74,7 +72,7 @@ Le **Zigbee RPi n'est plus bloquant** : après déplacement du dongle de `1-2` v
 
 1. **Zigbee M5** : pont série configuré sur un périphérique absent ; ne pas assimiler les conteneurs M5 à HAOS sur `lupo`.
 2. **WiCAN/RUT240** : aucune intégration HA détectée et aucune liaison Ethernet ; intervention locale dans le van nécessaire.
-3. `iot-van/ds300-tap/esphome-ds300.yaml` : **GPIO8 utilisé deux fois**, à corriger avant flash.
+3. `../iot-van/ds300-tap/esphome-ds300.yaml` : **GPIO8 utilisé deux fois**, à corriger avant flash.
 4. **Alimentation** : DC-DC USB-C PD 5 A à spécifier ; identifier le X1205 et ses accus avant de commander un X1200.
 5. Canal Zigbee 15 recouvrant Wi-Fi 6 : choisir un canal hors Wi-Fi 1/6/11 après vérification locale.
 6. **Sous-tension RPi détectée le 06/11** : alerte matérielle `Under-voltage detected`. Vérifier physiquement l'alimentation et le câble ; ne pas conclure à une panne Zigbee ni effacer l'alerte sans traitement.

@@ -20,7 +20,7 @@
 | Élément | Valeur |
 |---|---|
 | **Projet** | IOT / Domotique JCH (ombrelle) |
-| **Sous-projets** | `iot-van` (Lupo), `iot-serre` (Esneux), `iot-maison` (Esneux) + `_shared` |
+| **Sous-projets** | `iot-van` (Lupo), `IOT_HOME` (maison + serre, Esneux), `iot-companion` (Karotz/Cozmo) + `IOT_GENERAL/_shared` |
 | **Stack** | Home Assistant OS · RPi 5 · Zigbee2MQTT · MQTT/Mosquitto · Tailscale · Victron · ESPHome · CAN/OBD WiCAN Pro |
 | **Priorité P0** | **Van Lupo** — échéance **15/12/2026** (arbitrage JC 19/10) |
 | **Budget van** | ~1 026 € dans une BOM historique, **non consolidé** |
@@ -108,7 +108,7 @@ ESP32-C3 + ADS1115 → lecture tensions batteries, niveaux cuves et états relai
 
 ---
 
-## 4. iot-serre — Esneux (pilote HA, développement gelé)
+## 4. IOT_HOME/serre — Esneux (pilote HA, développement gelé)
 
 - **État réel** : le RPi `lupo` au bureau sert provisoirement le pilote HA. Deux appareils AirGuard sont enregistrés : **SNZB-02DR2 = Serre**, **SNZB-02UL = Lupo**. Le signal Lupo a été jugé satisfaisant à 12 m à travers murs lors du test précédent.
 - **État Zigbee validé** : après déplacement du dongle du port noyau `1-2` vers `3-2` et une relance contrôlée, Z2M/MQTT sont restés actifs sans nouvelle coupure USB ni sous-tension jusqu'au contrôle de 23:50, près de 3 h après le changement. AirGuard Serre a publié à 23:46 : 22,5 °C, 55,7 %, batterie 95 %, LQI 255/255. AirGuard Lupo reste sans trame réelle depuis 13:01 ; les valeurs retenues ne prouvent pas une mesure fraîche.
@@ -117,13 +117,13 @@ ESP32-C3 + ADS1115 → lecture tensions batteries, niveaux cuves et états relai
 - **Statut fonctionnel** : ⚪ développement serre gelé malgré le pilote HA. La BOM historique ~247 € reste une cible non consolidée.
 - **Cible historique du hub** : RPi 5 8 Go + X1201 + X1001 + SSD 128 Go + boîtier, ~298 €. Cette architecture n'est pas confirmée sur le pilote actuel ; voir `_shared/hub-esneux.md`.
 
-## 5. iot-maison — Esneux (pilote partagé, développement gelé)
+## 5. IOT_HOME/maison — Esneux (pilote partagé, développement gelé)
 
 Même RPi provisoire que la serre. Les capteurs de pièces, l'énergie, la sécurité et les automatisations restent une ébauche gelée ; les deux AirGuard enregistrés ne valent pas déploiement maison complet.
 
 ## 6. _shared — ressources partagées
 
-`hub-esneux.md`, `convergence-van-serre-capteurs.md`, `procurement-register.md`, `panier-amazon-van-serre.html`, `ARCHITECTURE-MQTT-DISCOVERY.md`, `detecteur-niveau-liquide/`. Le fichier hors sujet `2026-06-20_Lukeditria_instagram.md` est dans `HISTORIQUE/`.
+`hub-esneux.md`, `convergence-van-serre-capteurs.md`, `procurement-register.md`, `panier-amazon-van-serre.html`, `ARCHITECTURE-MQTT-DISCOVERY.md`, `detecteur-niveau-liquide/`. Le fichier hors sujet `2026-06-20_Lukeditria_instagram.md` est dans `_archive/`.
 
 ---
 

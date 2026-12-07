@@ -18,7 +18,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 |-----|--------|-----------------|
 | Global | 🔴 P0 | Lupo reste la priorité jusqu'au **15/12/2026** ; le pilote Esneux ne rouvre pas le développement serre/maison |
 | Karotz (avatar Dobby) | 🟢 | Ressuscité 2026-11-09 : miniil OS + OpenKarotz, WiFi WPA/TKIP sur RUT240 dédié, web `http://192.168.129.250` |
-| Cozmo (compagnon IA) | ⚪ | En préparation — fichier de travail `cozmo-reborn/README.md` créé 2026-11-10 ; PoC SDK + vision à définir |
+| Cozmo (compagnon IA) | ⚪ | En préparation — fichier de travail `iot-companion/cozmo-reborn/README.md` créé 2026-11-10 ; PoC SDK + vision à définir |
 | RPi HAOS `lupo` | 🟡 | RPi 5 **8 Go**, SD 256 Go, HAOS **18.3**, Core **2026.11.0**, Supervisor **2026.09.3**. Actuellement au bureau, sur le Wi-Fi maison ; Ethernet désactivé |
 | RPi — mises à jour | 🟡 | Core **2026.11.0** installé et vérifié. HAOS **18.4**, Supervisor **2026.10.5** et autres modules proposés lors du diagnostic du 05/11 ; pas de nouvelle mise à jour forcée dans ce chantier |
 | RPi — alimentation | 🟢 | `binary_sensor.raspberry_pi_power_status` = **off** (pas de sous-tension) au 10/11 ; alerte Repairs acquittée après déplacement propre + re-rallumage. RPi joignable (ping ~9,5 ms) |
@@ -87,7 +87,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 - [ ] **P0 · avant flash · (Dobby + Forge)** Corriger le GPIO8 du DS300 Tap et valider la chaîne d'alimentation.
 - [ ] **P0 · 15/12 · (Dobby + JC)** Installer et tester l'ensemble dans Lupo.
 - [x] **Reçu 07/12 · (JC + Dobby)** Second ZBDongle-E reçu et affecté au **RPi Lupo** ; documenter son installation (serre/maison reste gelé).
-- [ ] 🔁 **REPORTÉ (07/12) — P2 · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz → `cozmo-reborn/README.md` + `karotz-reborn/resurrection-karotz-2026-11-09.md`.
+- [ ] 🔁 **REPORTÉ (07/12) — P2 · (JC + Dobby)** Installer le Cozmo d'Anki en compagnon IA : réutiliser les leçons du Karotz → `iot-companion/cozmo-reborn/README.md` + `iot-companion/karotz-reborn/resurrection-karotz-2026-11-09.md`.
 - [ ] **P1 · reçues 02/12 · (JC + Dobby)** Appairer les 2 prises **Sonoff S60ZBTPF** reçues le 02/12 : bureau → RPi Home (`192.168.128.132`, canal 11) pour l'automatisation enceintes ; van → RPi Lupo (canal 15) pour la coupure 230 V. Ne pas confondre les deux coordinateurs.
 - [ ] **P2 · après appairage van · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 (**reçu 07/12**) au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisations : (1) **alarme sur batterie Bluetti basse** pour éviter le crash RPi (le Bluetti alimente le RPi), (2) couper la prise **S60ZBTPF** (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Plancher batterie et charge à couper à définir.
 - [ ] 🔁 **REPORTÉ (07/12) — P2 · (Dobby + Forge)** VB FullAir : paramètres hauteur/pression/compresseur/ASCU hors OBD — étudier l'interface ASCU plus tard ; hors périmètre 15/12.
@@ -99,7 +99,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 - [x] 2026-11-30 · Confirmé que le mode Zigbee « caché » de la GRILLPLATS ne fonctionne pas (4 essais, reset OK, zéro join Z2M) ; pivot décidé vers Matter/Apple Home
 - [x] 2026-11-30 · Accès RPi Home établi : SSH `root@192.168.128.132:22222` (clé M5) + MQTT `:1883` (user `addons`) ; Z2M piloté via MQTT (Permit Join) ; identifiants lus dans `system_user.json`/config Z2M
 - [x] 2026-11-30 · RPi Home accessible sur `192.168.128.132` port 80 ; l'ancien diagnostic « non joignable au 10/11 » est soldé. Matter Server, Thread et Companion iOS configurés ; réseau Thread Apple préféré.
-- [x] 2026-11-30 · Capteurs Companion M5 activés et package `iot-maison/grillplats-enceintes-bureau.yaml` déployé après sauvegarde, contrôle de configuration et redémarrage. Cible switch toujours absente.
+- [x] 2026-11-30 · Capteurs Companion M5 activés et package `IOT_HOME/maison/grillplats-enceintes-bureau.yaml` déployé après sauvegarde, contrôle de configuration et redémarrage. Cible switch toujours absente.
 - [x] 2026-11-30 · Rapport d’appairage GRILLPLATS créé dans `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md` ; faits, hypothèses et pistes A–E distingués.
 - [x] 2026-11-06 · MCP natif HA Lupo activé en lecture seule ; relais `launchd` vérifié actif sur `[::1]:8123` ; appels capteurs réels réussis dans Kimi et DeepSeek. Aucun outil d'action domotique ni exposition Internet.
 - [x] 2026-11-06 · Tableau AirGuard validé : mesures, batteries, tension et historiques 24 h. Aucun seuil de fraîcheur ou LQI inventé ; sécurité non déléguée au LLM.
@@ -116,7 +116,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 - [x] 2026-10-22 · Échéance van unifiée au 15/12.
 - [x] 2026-10-01 · Boot RPi résolu, NVMe retiré, HAOS 18.3.
 - [x] 2026-11-09 · Karotz ressuscité : flash miniil Karotz OS + OpenKarotz, WiFi WPA/TKIP sur RUT240 dédié, interface web sur `http://192.168.129.250`.
-- [x] 2026-11-10 · Fichier de travail Cozmo créé (`cozmo-reborn/README.md`) + leçons Karotz backportées dans `resurrection-karotz-2026-11-09.md`.
+- [x] 2026-11-10 · Fichier de travail Cozmo créé (`iot-companion/cozmo-reborn/README.md`) + leçons Karotz backportées dans `resurrection-karotz-2026-11-09.md`.
 - [x] 2026-11-10 · Sous-tension Lupo contrôlée : capteur `off`, alerte Repairs acquittée après déplacement propre + re-rallumage ; RPi joignable (ping 9,5 ms).
 - [x] 2026-11-10 · Surveillance box Proximus automatisée : `bin/pka-watch-box` + `scripts/box_monitor.py` + LaunchAgent (08:00/11:00, mail si anomalie). Relevé 15 min : 0 coupure, WAN 28 ms.
 - [x] 2026-11-10 · RPi Home diagnostiqué : non joignable (mDNS, scan IP/MAC, Tailscale, ports 8123/22 fermés) — HAOS non booté.
@@ -126,14 +126,14 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 | Date | Résumé | Livrable |
 |------|--------|----------|
 | 2026-11-30 | GRILLPLATS : mode Zigbee caché écarté (4 essais, zéro join) ; pivot Matter/Apple Home ; accès SSH/MQTT RPi Home documentés | `thread-iot.md`, `wiki/Daily/2026/11/2026-11-30-inventaire-lupo-vetalyx-dette-diaho-grillplats-pivot-matter.md` |
-| 2026-11-30 | GRILLPLATS bureau : socle Matter/Thread/capteurs/package préparé ; appairage en échec sans cause établie ; aucune commande électrique. Lisibilité terminal traitée côté AI_IT_TOOLS | `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`, `JCH_Inbox/03_PROJECTS/11_IOT/iot-maison/grillplats-enceintes-bureau.yaml`, `wiki/Daily/2026/11/2026-11-30-grillplats-matter-automatisation-préparée-et-diagnostic-appa.md` |
-| 2026-11-10 | Cozmo compagnon IA : analyse + fichier de travail `cozmo-reborn/README.md` + backport Karotz | `cozmo-reborn/README.md`, `karotz-reborn/resurrection-karotz-2026-11-09.md` (backport), `INDEX.md`, `thread-iot.md`, `wiki/Daily/2026/11/2026-11-10-cozmo-compagnon-ia-corrections-wildnexus-caméra-et-graphe.md` |
-| 2026-11-10 | Box Proximus automatisée + sous-tension Lupo résolue + RPi Home non joignable | `bin/pka-watch-box`, `scripts/box_monitor.py`, `bin/install-box-watch-launchd.sh`, `_local/launchd-plists/com.dobby.pka-watch-box.plist`, `karotz-reborn/rapport-box-proximus-15min-2151-2026-11-10.md`, `iot-van/99_REFERENCES/claude-ha-mcp_2026-11-10/`, `thread-iot.md` |
-| 2026-11-09 | Résurrection du Karotz (miniil OS + OpenKarotz) : WiFi WPA/TKIP, correctif serveur web (inetd), installation OpenKarotz | `karotz-reborn/resurrection-karotz-2026-11-09.md`, `karotz-reborn/README.md`, `thread-iot.md`, `wiki/Daily/2026/11/2026-11-09-résurrection-du-karotz-miniil-os-openkarotz.md` |
-| 2026-11-06 | MCP HA natif read-only, dashboard AirGuard et première copie Time Machine ; Kimi/DeepSeek testés, limites Claude/Codex/ChatGPT consignées ; sous-tension RPi à traiter | `scripts/ha_mcp_loopback_proxy.py`, `scripts/mcp_ha_lupo_readonly.sh`, `scripts/launchd/com.jchytech.pka-ha-mcp-lupo-loopback.plist`, `thread-iot.md`, `INDEX.md`, `executive-summary.md`, `wiki/Daily/2026/11/2026-11-06-mcp-home-assistant-et-lightroom-testes.md` |
-| 2026-11-05 | Changement de port USB du dongle : près de 3 h sans nouvelle coupure, mesures Serre validées à 23:46 ; Lupo toujours sans trame réelle depuis 13:01, réveil reporté au 06/11 | `thread-iot.md`, `INDEX.md`, `executive-summary.md`, `_shared/hub-esneux.md`, `hardware-state.md`, `wiki/Daily/2026/11/2026-11-05-stabilisation-zigbee-rpi-et-revue-multiprojet.md` |
+| 2026-11-30 | GRILLPLATS bureau : socle Matter/Thread/capteurs/package préparé ; appairage en échec sans cause établie ; aucune commande électrique. Lisibilité terminal traitée côté AI_IT_TOOLS | `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`, `JCH_Inbox/03_PROJECTS/11_IOT/IOT_HOME/maison/grillplats-enceintes-bureau.yaml`, `wiki/Daily/2026/11/2026-11-30-grillplats-matter-automatisation-préparée-et-diagnostic-appa.md` |
+| 2026-11-10 | Cozmo compagnon IA : analyse + fichier de travail `iot-companion/cozmo-reborn/README.md` + backport Karotz | `iot-companion/cozmo-reborn/README.md`, `iot-companion/karotz-reborn/resurrection-karotz-2026-11-09.md` (backport), `INDEX.md`, `thread-iot.md`, `wiki/Daily/2026/11/2026-11-10-cozmo-compagnon-ia-corrections-wildnexus-caméra-et-graphe.md` |
+| 2026-11-10 | Box Proximus automatisée + sous-tension Lupo résolue + RPi Home non joignable | `bin/pka-watch-box`, `scripts/box_monitor.py`, `bin/install-box-watch-launchd.sh`, `_local/launchd-plists/com.dobby.pka-watch-box.plist`, `iot-companion/karotz-reborn/rapport-box-proximus-15min-2151-2026-11-10.md`, `iot-van/_archive/99_REFERENCES/claude-ha-mcp_2026-11-10/`, `thread-iot.md` |
+| 2026-11-09 | Résurrection du Karotz (miniil OS + OpenKarotz) : WiFi WPA/TKIP, correctif serveur web (inetd), installation OpenKarotz | `iot-companion/karotz-reborn/resurrection-karotz-2026-11-09.md`, `iot-companion/karotz-reborn/README.md`, `thread-iot.md`, `wiki/Daily/2026/11/2026-11-09-résurrection-du-karotz-miniil-os-openkarotz.md` |
+| 2026-11-06 | MCP HA natif read-only, dashboard AirGuard et première copie Time Machine ; Kimi/DeepSeek testés, limites Claude/Codex/ChatGPT consignées ; sous-tension RPi à traiter | `scripts/ha_mcp_loopback_proxy.py`, `scripts/mcp_ha_lupo_readonly.sh`, `scripts/launchd/com.jchytech.pka-ha-mcp-lupo-loopback.plist`, `thread-iot.md`, `INDEX.md`, `IOT_GENERAL/_archive/executive-summary.md`, `wiki/Daily/2026/11/2026-11-06-mcp-home-assistant-et-lightroom-testes.md` |
+| 2026-11-05 | Changement de port USB du dongle : près de 3 h sans nouvelle coupure, mesures Serre validées à 23:46 ; Lupo toujours sans trame réelle depuis 13:01, réveil reporté au 06/11 | `thread-iot.md`, `INDEX.md`, `IOT_GENERAL/_archive/executive-summary.md`, `IOT_GENERAL/_shared/hub-esneux.md`, `hardware-state.md`, `wiki/Daily/2026/11/2026-11-05-stabilisation-zigbee-rpi-et-revue-multiprojet.md` |
 | 2026-11-05 | Retest Zigbee RPi avec redémarrage contrôlé : reprise temporaire puis nouvelle déconnexion USB ; aucune mesure fraîche avant la coupure | `thread-iot.md`, `INDEX.md`, `hardware-state.md` |
-| 2026-11-05 | Inventaire réel, consolidation P1, diagnostic Zigbee/M5 et WiCAN/RUT240 ; aucune reconfiguration distante | `thread-iot.md`, `hardware-state.md`, `iot-van/OPERATIONS-CAN-OBD.md`, `_shared/procurement-register.md` |
+| 2026-11-05 | Inventaire réel, consolidation P1, diagnostic Zigbee/M5 et WiCAN/RUT240 ; aucune reconfiguration distante | `thread-iot.md`, `hardware-state.md`, `iot-van/OPERATIONS-CAN-OBD.md`, `IOT_GENERAL/_shared/procurement-register.md` |
 | 2026-11-05 | Bilan HA van/Esneux, appairage AirGuard, commande du second dongle, clarification des cibles et achats | `thread-iot.md`, `INDEX.md`, `hardware-state.md` |
 | 2026-11-05 | Auto-update sélectif après sauvegarde ; Healthy + Supported, LAN/Tailscale/MQTT validés | `thread-iot.md` |
 | 2026-10-01 | RPi réparé, HAOS 18.3, Zigbee2MQTT opérationnel ; liste capteurs créée ; WiCAN physiquement installé | `iot-van/LISTE-CAPTEURS-ZIGBEE-2026-10-01.md` |
@@ -155,9 +155,9 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 - Assemblage : `iot-van/ASSEMBLAGE-RPi5-VANLIFE.md`
 - Diagnostic CAN : `iot-van/OPERATIONS-CAN-OBD.md`
 - Spécification CAN : `iot-van/specs/SPEC-CAN-BUS.md`
-- Procurement : `_shared/procurement-register.md`
+- Procurement : `IOT_GENERAL/_shared/procurement-register.md`
 - Appairage Zigbee : `iot-van/PROCEDURE-APPAIRAGE-ZIGBEE-2026-10-05.md`
-- Hub Esneux, architecture cible : `_shared/hub-esneux.md`
+- Hub Esneux, architecture cible : `IOT_GENERAL/_shared/hub-esneux.md`
 
 ---
 
