@@ -1,7 +1,7 @@
 <!-- pka-state: status=canonical, owner=Dobby, threshold=7d -->
 # État des projets — One-Pager
 > Tableau de bord unique de tous les projets actifs PKA_JCH.
-> Dernière mise à jour : 2026-12-07 par Dobby 🦉 — **PHOTO agrégé** : 02_ARTEON + 05_PHOTO_AI_JURY + 06_PHOTO_NATURE fusionnés dans `02_PHOTO/` (capture → jury → édition) ; IOT restructuré (IOT_GENERAL/IOT_HOME/iot-companion) ; **WILDNEXUS réorganisé** (WILDMESH promu en dossier frère, Faune Autour archivé, INDEX ombrelle créé)
+> Dernière mise à jour : 2026-12-07 par Dobby 🦉 — **PHOTO agrégé** : 02_ARTEON + 05_PHOTO_AI_JURY + 06_PHOTO_NATURE fusionnés dans `02_PHOTO/` (capture → jury → édition) ; IOT restructuré (IOT_GENERAL/IOT_HOME/iot-companion) ; **WILDNEXUS réorganisé** (WILDMESH promu en dossier frère, Faune Autour archivé, INDEX ombrelle créé) ; **VENTE_OCCASION (projet 12) archivé** — contact humain > hook
 >
 > **Lecture :** 🔴 = P0 deadline dure, 🟢 = actif autonome, ⚪ = gelé/reporté
 
@@ -24,7 +24,7 @@
 | 2 | **PHOTO** (capture → jury → édition) | 🟢 autonome | Chaîne agrégée le 07/12 dans `02_PHOTO/` : `capture/` (keyworder + 11 presets Argus), `jury/` (Argus — 52 analyses / 16 évaluations, schéma v1), `edition/` (ARTEON + WildLens — 4 éditions, pilote vidéo #1) | Capture : maintenance keyworder ; Jury : recueillir les choix A/B de JC ; Édition : visionner pilote vidéo #1, confirmer témoignage graines | Lynx, Nova, Héron, Argus, Dobby, Forge |
 | 3 | **AI_IT_TOOLS** | 🟢 autonome | Guide mobile vocal et optimisation du contexte créé ; architecture Cherry Studio → Tailscale → agent Dobby complet sur M5 documentée ; impression lancée | Installer et appairer Cherry Studio, valider bootstrap/voix/Tailscale hors bureau ; développer ensuite la passerelle Siri/CarPlay | Dobby, Forge |
 | 4 | **TRAVELS** | 🟢 actif — planification « en roulant » | Pipeline DÉCOUVERTES : **754 lieux validés** (+17 le 02/12 via Apple Photos), Planner synchronisé (**591 spots**) ; collecteur Telegram mis en silence, nouveau canal `photos_pull.py` (album `SITES`) ; **inventaire matériel Lupo créé** (CSV + taxonomie) ; **banquette v11 — profondeur 575 mm, plan caisson A prêt (05/12)** ; boîte vélo en conception ; **roadtrip Moselle v2 — circuit en boucle (8 nuits, JC + Dobby le chien, départ 13 déc)** | Produire le proto caisson A banquette ; traiter 60 éléments résiduels (46 skipped + 5 rejected + 9 parked) ; JC : remplir l'inventaire (localisation/saison) + importer le planner JSON + régénérer planner après +17 lieux | Cigogne, Dobby |
-| 5 | **VENTE_OCCASION** | 🟢 Phase 1 | Structure + skill `vente-occasion` créés (30/10) ; six objets en cours, aucun vendu | Finaliser photos/annonces, publication et suivi des six objets selon leur état réel | Dobby (+ Pie à confirmer) |
+
 
 ---
 
@@ -60,10 +60,10 @@
 
 | Indicateur | Valeur |
 |------------|--------|
-| Projets totaux | 8 |
+| Projets totaux | 7 |
 | 🔴 P0 (deadline dure) | 1 — IOT/Vanlife |
 | 🔶 Réactivé | 3 — VETALYX (juridique), WILDNEXUS DEVICE (P0 engineering), FUTURE_INVEST |
-| 🟢 P1 (autonome ou continu) | 4 — PHOTO, AI_IT_TOOLS, TRAVELS, VENTE_OCCASION |
+| 🟢 P1 (autonome ou continu) | 3 — PHOTO, AI_IT_TOOLS, TRAVELS |
 | ⚪ Gelé (sous-projets) | 2 — INSECTNET, NEXUS_ACOUSTIC |
 | Prochaine échéance | **15 décembre 2026** — installation IOT Van |
 

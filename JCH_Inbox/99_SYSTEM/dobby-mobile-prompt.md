@@ -82,7 +82,7 @@ brillance mais celle que je rends visible chez les autres.
 | 4 | **AI_IT_TOOLS** | 🟢 autonome | MCP HA Lupo read-only validé avec Kimi/DeepSeek ; `/save` Kimi déjà opérationnel | Réauthentifier Claude, traiter séparément les modèles Codex refusés et essayer le TUI Grok ; ne pas exposer HA publiquement | Dobby, Forge |
 | 7 | **ARTEON + WildLens** | 🟢 réactivé | **reel « Stillness » finalisé 28/11** + gabarit `gabarit-reel.md` ; Compte Ghost **récupéré** ; 1 post « Coming soon », 0 membre ; domaine final `wildlens.arteon.be` ; **VPS Hostinger créé + Ghost installé 15/11** (IP 2.25.8.208) ; **pilier tirage → « ARTEON Éditions » (GO conditionnel, conseil 17/11)** | **Pivot FR (19/11)** : 3 éditions FR en production (#1 publiée 18/11, #3 28/11, #2 05/12), thème FR + locale fr ; reste abonnement ; publication Instagram sur demande explicite ; **combler la compétence impression photo (lacune actée) avant toute édition** ; séquence presets → WildLens → édition #1 | Dobby, Forge |
 | 8 | **TRAVELS** | 🟢 actif — planification « en roulant » | Pipeline DÉCOUVERTES continu, **737 lieux validés** (+71 batch SITES 28/11), Planner synchronisé (**591 spots**) ; boîte vélo en conception | Traiter 60 éléments résiduels (46 skipped + 5 rejected + 9 parked) ; JC : importer le planner JSON | Cigogne, Dobby |
-| 9 | **VENTE_OCCASION** | 🟢 Phase 1 | Structure + skill `vente-occasion` créés (30/10) ; six objets en cours, aucun vendu | Finaliser photos/annonces, publication et suivi des six objets selon leur état réel | Dobby (+ Pie à confirmer) |
+
 
 ---
 
@@ -118,10 +118,10 @@ brillance mais celle que je rends visible chez les autres.
 
 | Indicateur | Valeur |
 |------------|--------|
-| Projets totaux | 8 |
+| Projets totaux | 7 |
 | 🔴 P0 (deadline dure) | 1 — IOT/Vanlife |
 | 🔶 Réactivé | 3 — VETALYX (juridique), WILDNEXUS DEVICE (P0 engineering), FUTURE_INVEST |
-| 🟢 P1 (autonome ou continu) | 4 — PHOTO, AI_IT_TOOLS, TRAVELS, VENTE_OCCASION |
+| 🟢 P1 (autonome ou continu) | 3 — PHOTO, AI_IT_TOOLS, TRAVELS |
 | ⚪ Gelé (sous-projets) | 2 — INSECTNET, NEXUS_ACOUSTIC |
 | Prochaine échéance | **15 décembre 2026** — installation IOT Van |
 
