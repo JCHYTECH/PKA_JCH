@@ -1,6 +1,6 @@
 # Thread — WILDNEXUS_DEVICE
 
-Dernière mise à jour : 2026-11-25. Fil de reprise maintenu par Dobby ; il ne remplace pas les preuves consignées dans `progress.md`. SOP (19) + ADR (16) envoyés sur reMarkable (dossiers WildNexus/SOP et /ADR, USB local).
+Dernière mise à jour : 2026-12-07. Fil de reprise maintenu par Dobby ; il ne remplace pas les preuves consignées dans `progress.md`. SOP (19) + ADR (16) envoyés sur reMarkable (dossiers WildNexus/SOP et /ADR, USB local).
 
 ## État en bref
 
@@ -77,6 +77,7 @@ Les références des micros et du PIR doivent être relevées sur le matériel r
 
 | Date | Résumé | Livrable |
 |------|--------|----------|
+| 2026-12-07 | Réorganisation ombrelle WildNexus (WILDMESH promu en dossier frère, INDEX.md ombrelle créé, device corrigé en caméra-piège images+audio) ; Faune Autour purgé (PWA + hors-repo) ; benchmark DJI drones | `README.md`, `INDEX.md`, `09_BENCHMARKS_PRODUITS/2026-12-07_dobby_benchmark-dji-wildlife-drones.md`, `MEMORY.md`, `etat-projets.md` |
 | 2026-11-22 | SOP-01→04 (Phases A/B/C/D) re-validées sur M5 — flash + moniteur série via arduino-cli, mesure PPK2 via ppk2-api ; carte identifiée ; règle outillage consignée (CDC off + compile --clean) | `MEMORY.md`, `thread-wildnexus.md`, `~/Documents/Arduino/wn_blink/`, `~/Documents/Arduino/wn_deep_sleep_30s/`, `~/Documents/Arduino/wn_wake_short/` |
 | 2026-11-24 | SOP-05 Phase E re-validée sur M5 — `wn_sim_event` flashé + série OK (2 cycles), charge/evt 0.184 mAh au PPK2 (ppk2-api) ; ⚠️ auto-ranging CLI défaillant pour deep sleep (réf SOP-03) | `progress.md`, `thread-wildnexus.md`, `SOP-05-simulation-cycle-evenement.md`, `2026-11-24_sop05-wn_sim_event_ppk2.csv`, `~/Documents/Arduino/wn_sim_event/` |
 | 2026-11-10 | Correction dérive caméra (skill vs ADR-002) + nettoyage graphe graphify (chemins WildNexus obsolètes) | `07_AGENTS/Agents/wildnexus-camera-imaging/SKILL.md`, `graphify-out/graph.json`, `wiki/Daily/2026/11/2026-11-10-cozmo-compagnon-ia-corrections-wildnexus-caméra-et-graphe.md` |
@@ -96,4 +97,4 @@ Les sessions de juin et juillet ont restructuré le projet et produit le firmwar
 - Projet ombrelle : `03_PROJECTS/03_WILDNEXUS/README.md`
 - InsectNet : `03_PROJECTS/03_WILDNEXUS/INSECTNET/`
 - NEXUS_ACOUSTIC : `03_PROJECTS/03_WILDNEXUS/NEXUS_ACOUSTIC/`
-- Planning : `03_PROJECTS/03_WILDNEXUS/PLANNING_GANTT.md`
+- Planning : `03_PROJECTS/03_WILDNEXUS/WILDNEXUS_DEVICE/00_GOVERNANCE/PLANNING_GANTT.md` (et `GANTT.md`)
