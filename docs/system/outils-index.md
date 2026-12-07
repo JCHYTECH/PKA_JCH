@@ -346,7 +346,7 @@
 - scripts/backfill_exif.py — Remplissage EXIF
 - scripts/heron_paper.py — Préparation tirages papier
 - scripts/chouette_diagnostic.py — Diagnostic pièges photo
-- `05_PHOTO_AI_JURY/mcp_apply_lr.py` — Pont [[Argus]] → Lightroom MCP (mapping 51 clés SDK, commandes prepare/map/sdk-keys)
+- `02_PHOTO/jury/mcp_apply_lr.py` — Pont [[Argus]] → Lightroom MCP (mapping 51 clés SDK, commandes prepare/map/sdk-keys)
 - Skill : bioacoustics-qc-playbook
 
 ## Projets — InsectNet

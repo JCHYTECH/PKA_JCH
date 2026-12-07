@@ -16,7 +16,7 @@
 | Budget WildNexus | `03_WILDNEXUS/03_P0_ENGINEERING/08_BUDGET_MODELES/` | `read_file` |
 | InsectNet données | `03_WILDNEXUS/06_COMPONENTS/BIOACOUSTIC/INSECTNET/02_DATASET/` | `read_file` / `code_execution` |
 | InsectNet pipeline | `03_WILDNEXUS/06_COMPONENTS/BIOACOUSTIC/INSECTNET/04_PIPELINE/` | `read_file` |
-| Arteon statut | `02_ARTEON/` | `read_file` |
+| Arteon statut | `02_PHOTO/edition/` | `read_file` |
 | Vetalyx statut | `08_VETALYX/` | `read_file` |
 
 ## Données externes

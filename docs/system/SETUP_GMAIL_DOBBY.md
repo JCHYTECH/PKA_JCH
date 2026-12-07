@@ -83,7 +83,7 @@ mails tombaient en « Autres »).
 | `jc.havaux+dobby+iot@gmail.com` | IOT |
 | `jc.havaux+dobby+invest@gmail.com` | FUTURE_INVEST |
 | `jc.havaux+dobby+travels@gmail.com` | TRAVELS |
-| `jc.havaux+dobby+photo@gmail.com` | PHOTO_NATURE |
+| `jc.havaux+dobby+photo@gmail.com` | PHOTO/capture |
 | `jc.havaux+dobby+wildnexus@gmail.com` | WILDNEXUS |
 
 **Clôture (write, autorisé par JC le 2026-12-01).** Le gateway marque lu +

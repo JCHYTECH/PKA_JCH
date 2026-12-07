@@ -3,7 +3,7 @@
 ## Prochaines actions (top)
 1. **IOT / Vanlife** — Commander 8 capteurs Zigbee (~88€) + silentblocs + coating, intégrer WiCAN Pro, installer dans le van.
 2. **VETALYX** — Appliquer corrections fond juridique (véto DIAHO → statuts), trancher qualification AFMPS/FAMHP, valider avec notaire + UCM.
-3. **PHOTO_NATURE** — — (tourne seul)
+3. **PHOTO/capture** — — (tourne seul)
 
 ## ⚠️ À surveiller
 - 🔴 Dernière sauvegarde: 2026-05-14 (143 j)

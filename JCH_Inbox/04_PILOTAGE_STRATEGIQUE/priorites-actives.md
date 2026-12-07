@@ -43,8 +43,7 @@
 |--------|--------|
 | **AI_IT_TOOLS** | Maintien. Guide Dobby mobile vocal et optimisation du contexte livré ; prochaine étape : installation et tests réels, sans promotion P0. Thème terminal `jc-contraste` configuré. Kanban du Hub découplé de Plane (26/11). |
 | **IOT Bureau** | GRILLPLATS : socle Home Assistant/Matter/capteurs préparé ; reprendre par une tentative d’appairage contrôlée puis Apple Home/partage si nécessaire. Aucun test électrique ni promotion P0. |
-| **PHOTO_NATURE** | Keyworder fonctionnel, presets stockés, maintien. |
-| **PHOTO_AI_JURY** | 58 analyses dans argus_critique.db, MCP LR à activer (30 min JC). |
+| **PHOTO** | Chaîne `capture/` → `jury/` → `edition/` : keyworder fonctionnel, 11 presets Argus, 58 analyses en base, MCP LR à activer (30 min JC). |
 
 ## ⚪ Veille / Gelé
 
