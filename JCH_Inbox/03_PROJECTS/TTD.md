@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-07 22:00 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-08 10:31 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -115,7 +115,3 @@ Source : `11_IOT/thread-iot.md`
 - [ ] **P2 · après appairage van · (Dobby + Forge)** Intégrer le Bluetti Elite 100 V2 (**reçu 07/12**) au HA du van (intégration `bluetti_bt` via BLE sur RPi Lupo), puis automatisations : (1) **alarme sur batterie Bluetti basse** pour éviter le crash RPi (le Bluetti alimente le RPi), (2) couper la prise **S60ZBTPF** (230 V) quand la batterie < seuil défini par JC (+ règle de rallumage optionnelle). Plancher batterie et charge à couper à définir.
 - [ ] 🔁 **REPORTÉ (07/12) — P2 · (Dobby + Forge)** VB FullAir : paramètres hauteur/pression/compresseur/ASCU hors OBD — étudier l'interface ASCU plus tard ; hors périmètre 15/12.
 - [ ] 🔁 **REPORTÉ (07/12) — P2 · (JC + Dobby)** Objectif : voir HA sur l'écran du van via CarPlay (app Companion, dashboard simplifié). Séquence HA iPhone → iPad → écran van. Réf. `iot-van/carplay/CARPLAY.md`.
-
-## 12_VENTE_OCCASION
-
-Source : `12_VENTE_OCCASION/thread-vente.md`
