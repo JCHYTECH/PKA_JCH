@@ -83,6 +83,9 @@ Infrastructure IA et outils PKA — maintenance du système Dobby, skills, mémo
 ## TTD — Pending
 
 - [x] **P2 · — · (Dobby)** ✅ Benchmark Nod fait le 02/12 (WhatsApp, DeepSeek V4 Pro, voix) — 5 tests OK mais JC conclut « n'apporte rien de plus » → **désinstallé**. Patterns retenus (Vault, permission model). Rapport `TEAM_Inbox/2026-12-02_dobby_benchmark-nod-vs-cherry-studio.md`.
+- [x] **P1 · — · (Dobby)** ✅ Voie « requête de graphe » ajoutée au harnais : `bin/pka-graph-query` (ask/path/explain/structure/status) + action `graph.query` dans `docs/system/actions-catalogue.json` + RÈGLE GRAPHE LOCAL dans `AGENTS.md`. Les questions de structure/liens/orphelines passent par l'index local (graphify + pka_vault_health) et renvoient des pointeurs, pas le contenu des notes. Source : transcript Obsidian connecteurs IA (`TEAM_Inbox/2026-12-07_dobby_analyse-transcript-obsidian-connecteurs-ia.md`).
+- [ ] **P2 · — · (Forge)** Renommage atomique link-aware : hook dans `pka_vault_maintenance.py` qui propage les wikilinks au renommage (au lieu de seulement détecter les cassés a posteriori)
+- [ ] **P2 · — · (Dobby)** Recouper le modèle de dossiers Humains/read-only vs Machine/write-only avec la leçon Nod (Vault + permission checker) avant d'écrire la règle
 - [ ] **P2 · — · (Forge/Araignée)** Intégrer la leçon sécurité Nod (Vault isolant les credentials du modèle + checker de permissions) au harnais Dobby et au garde-fou `decision-gate`
 - [ ] **P2 · — · (Dobby)** Extraire les patterns garde-fous ChatGPT Dots (permission model, kill switch, auto-review) pour le harnais Dobby — sans intégration, sans données
 - [ ] **P1 · — · (JC + Dobby)** Installer et appairer Cherry Studio Desktop/Mobile puis valider lecture seule, bootstrap complet, voix et Tailscale sur iPhone/iPad hors du bureau

@@ -112,6 +112,8 @@ SKIP_PARTS = {
     ".venv",
     "venv",
     "03_AUDIO_DOWNLOADS",
+    "JCH_PRIVATE",
+    "_local",
 }
 
 GENERATED_OUTPUT_NAMES = {"knowledge_dictionary.md", "review_queue.md"}

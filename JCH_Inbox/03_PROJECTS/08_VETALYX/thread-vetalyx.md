@@ -1,7 +1,7 @@
 # Thread — VETALYX
 
 > Living document — mis à jour automatiquement par Dobby 🦉 en fin de session.
-> **Dernière mise à jour** : 2026-12-07 — notaire identifié (Maître Olivier Jacques, Herstal) ; email d'avis préliminaire ISC rédigé (à envoyer) ; objet social Art. 5 fourni à JC
+> **Dernière mise à jour** : 2026-12-08 — recherche stratégique produits OEM « santé large spectre » + « confort de santé » livrée (synthèse + fiche fournisseurs + 5 annexes) pour la réunion produits
 > **Statut** : 🔶 actif (juridique) — capital 4 000 € libéré, DIAHO 40 % (observateur) ; ⚠️ alerte associé (dette DiaHo→Euro Land) à traiter avant/autour de la signature
 
 ---
@@ -126,6 +126,7 @@ Plateforme de diagnostics vétérinaires rapides — marché européen. **Struct
 
 | Date | Résumé session | Livrable |
 |------|---------------|----------|
+| 2026-12-08 | Recherche stratégique produits OEM « santé large spectre » + « confort de santé » (5 annexes) ; fiche d'approche fournisseurs (Fassisi / PLC Nutraceutic / Nutriliq) ; **rapport PDF de réunion (13 p., charte PKA)** | `strategie/2026-12-08_recherche-oem-sante-large-spectre.md` + `strategie/2026-12-08_fiche-approche-fournisseurs-oem.md` + `strategie/2026-12-08_rapport-oem-vetalyx.pdf` |
 | 2026-12-07 | Objet social Art. 5 fourni ; notaire identifié (Maître Olivier Jacques, Herstal) ; email avis préliminaire ISC rédigé (à envoyer) | `legal/courriers/2026-12-07_courrier-notaire-avis-ISC-vetalyx.md` |
 | 2026-11-30 | Analyse mail Jacques Noury (dette DiaHo→Euro Land) + brouillon réponse (scission + désengagement) ; Renard briefé mais livrable non reçu | brouillon en chat (à sauvegarder en `legal/courriers/`) |
 | 2026-11-24 | Statuts v3 + pacte v4 finalisés (DIAHO observateur, capital 4 000 €) ; traductions EN v3/v4 ; mail unique aux Chinois ; PPTX pathway traduit EN + PDF ; `legal/` réorganisé par type | `legal/statuts/`, `legal/pacte/`, `legal/contrat-cadre/`, `legal/courriers/2026-11-24_email-vetalyx-documents-merged-EN.md` |

@@ -1,6 +1,6 @@
 # TTD — Vue consolidée (tous projets)
 > **Fichier dérivé** — généré par `scripts/pka_ttd_build.py` depuis les seuls blocs `TTD — Pending` des thread files. Ne pas éditer à la main.
-> `last_updated: 2026-12-08 10:31 UTC` — régénéré automatiquement
+> `last_updated: 2026-12-08 10:35 UTC` — régénéré automatiquement
 
 ## 01_AI_IT_TOOLS
 
@@ -94,6 +94,7 @@ Source : `08_VETALYX/thread-vetalyx.md`
 
 Source : `11_IOT/thread-iot.md`
 
+- [ ] **P1 · avant intervention 10/12 · (JC + Dobby)** Banc WiCAN Pro hors véhicule : acheter le pigtail femelle OBD2 16 fils (~10 €, Amazon BE `B0F5G9Z4DM`), alimenter 12 V sur pin 16/pins 4-5, valider Wi-Fi 2,4 GHz + MQTT + découverte HA — checklist `iot-van/BENCH-TEST-WICAN.md`.
 - [ ] **P1 · prochaine session · (JC + Dobby)** Mettre à jour **RPi Home** et **RPi Lupo** vers **HAOS 18.5** (release sécurité RPi-only, fix CVE-2026-98432 — use-after-free IPv4, kernel 6.18.59) ; Lupo était encore en 18.3 au 25/11. Source : benchmark Nod du 02/12.
 - [ ] **P2 · continu · (Dobby)** Surveiller que `binary_sensor.raspberry_pi_power_status` reste `off` ; ré-intervenir sur l'alimentation/câble si récidive.
 - [ ] **P1 · prochaine session · (JC + Dobby)** GRILLPLATS : appairer dans **Apple Home** (scan QR, téléphone près de la prise), puis partage Matter multi-admin vers HA ; si Apple Home échoue, vérifier le réseau Thread de l'Apple TV (Wi-Fi vs Ethernet). Le mode Zigbee est écarté (non fonctionnel).

@@ -1,7 +1,7 @@
 # Thread — IOT / Domotique
 
 > Living document maintenu par Dobby 🦉.
-> **Dernière mise à jour** : 2026-12-07 — SPEC-CAN-BUS **v1.2** ; VB FullAir (hors OBD) ; Exosfer reporté ; assiette retirée ; Bluetti reçu + alimente RPi/RUT240 ; **second dongle reçu (RPi Lupo)** ; **intervention van jeudi 10/12** ; **3 P2 reportés**.
+> **Dernière mise à jour** : 2026-12-08 — **WiCAN Pro en main (hors van) + checklist banc `iot-van/BENCH-TEST-WICAN.md`** ; pigtail femelle OBD2 à commander ; SPEC-CAN-BUS **v1.2** ; Exosfer reporté ; Bluetti alimente RPi/RUT240 ; **intervention van jeudi 10/12**.
 > **Statut** : 🔴 P0 van Lupo — échéance **15 décembre 2026**, inchangée. GRILLPLATS bureau : 🟡 pivot Matter/Apple Home (prochaine session) ; serre/maison : pilote actif, développement gelé.
 
 ---
@@ -71,6 +71,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 
 ## TTD — Pending
 
+- [ ] **P1 · avant intervention 10/12 · (JC + Dobby)** Banc WiCAN Pro hors véhicule : acheter le pigtail femelle OBD2 16 fils (~10 €, Amazon BE `B0F5G9Z4DM`), alimenter 12 V sur pin 16/pins 4-5, valider Wi-Fi 2,4 GHz + MQTT + découverte HA — checklist `iot-van/BENCH-TEST-WICAN.md`.
 - [ ] **P1 · prochaine session · (JC + Dobby)** Mettre à jour **RPi Home** et **RPi Lupo** vers **HAOS 18.5** (release sécurité RPi-only, fix CVE-2026-98432 — use-after-free IPv4, kernel 6.18.59) ; Lupo était encore en 18.3 au 25/11. Source : benchmark Nod du 02/12.
 - [ ] **P2 · continu · (Dobby)** Surveiller que `binary_sensor.raspberry_pi_power_status` reste `off` ; ré-intervenir sur l'alimentation/câble si récidive.
 - [ ] **P1 · prochaine session · (JC + Dobby)** GRILLPLATS : appairer dans **Apple Home** (scan QR, téléphone près de la prise), puis partage Matter multi-admin vers HA ; si Apple Home échoue, vérifier le réseau Thread de l'Apple TV (Wi-Fi vs Ethernet). Le mode Zigbee est écarté (non fonctionnel).
@@ -125,6 +126,7 @@ L'architecture cible reste distribuée : HA Docker sur M5, un hub maison/serre �
 
 | Date | Résumé | Livrable |
 |------|--------|----------|
+| 2026-12-08 | WiCAN Pro en main : checklist banc sans véhicule (alim 12 V pin 16/4-5, Wi-Fi 2,4 GHz, MQTT, HA) + pigtail femelle OBD2 référencé (~10 €) ; pointer OPERATIONS-CAN-OBD | `iot-van/BENCH-TEST-WICAN.md`, `iot-van/OPERATIONS-CAN-OBD.md` |
 | 2026-11-30 | GRILLPLATS : mode Zigbee caché écarté (4 essais, zéro join) ; pivot Matter/Apple Home ; accès SSH/MQTT RPi Home documentés | `thread-iot.md`, `wiki/Daily/2026/11/2026-11-30-inventaire-lupo-vetalyx-dette-diaho-grillplats-pivot-matter.md` |
 | 2026-11-30 | GRILLPLATS bureau : socle Matter/Thread/capteurs/package préparé ; appairage en échec sans cause établie ; aucune commande électrique. Lisibilité terminal traitée côté AI_IT_TOOLS | `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`, `JCH_Inbox/03_PROJECTS/11_IOT/IOT_HOME/maison/grillplats-enceintes-bureau.yaml`, `wiki/Daily/2026/11/2026-11-30-grillplats-matter-automatisation-préparée-et-diagnostic-appa.md` |
 | 2026-11-10 | Cozmo compagnon IA : analyse + fichier de travail `iot-companion/cozmo-reborn/README.md` + backport Karotz | `iot-companion/cozmo-reborn/README.md`, `iot-companion/karotz-reborn/resurrection-karotz-2026-11-09.md` (backport), `INDEX.md`, `thread-iot.md`, `wiki/Daily/2026/11/2026-11-10-cozmo-compagnon-ia-corrections-wildnexus-caméra-et-graphe.md` |

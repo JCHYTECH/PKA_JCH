@@ -1,5 +1,5 @@
 ---
-date: 2026-10-19
+date: 2026-12-08
 model: DeepSeek V4
 type: dictionary
 status: validated
@@ -307,13 +307,13 @@ validated: 2026-05-29
 - folder: `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS`
 - ambiguity: none recorded
 
-## 02_ARTEON
+## 02_PHOTO
 
-- canonical: 02_ARTEON
+- canonical: 02_PHOTO
 - aliases:
-  - 02_ARTEON
+  - 02_PHOTO
 - category: project
-- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/edition`
+- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO`
 - ambiguity: none recorded
 
 ## 03_WILDNEXUS
@@ -323,24 +323,6 @@ validated: 2026-05-29
   - 03_WILDNEXUS
 - category: project
 - folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS`
-- ambiguity: none recorded
-
-## 05_PHOTO_AI_JURY
-
-- canonical: 05_PHOTO_AI_JURY
-- aliases:
-  - 05_PHOTO_AI_JURY
-- category: project
-- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/jury`
-- ambiguity: none recorded
-
-## 06_PHOTO_NATURE
-
-- canonical: 06_PHOTO_NATURE
-- aliases:
-  - 06_PHOTO_NATURE
-- category: project
-- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/capture`
 - ambiguity: none recorded
 
 ## 07_TRAVELS
@@ -361,13 +343,13 @@ validated: 2026-05-29
 - folder: `JCH_Inbox/03_PROJECTS/08_VETALYX`
 - ambiguity: none recorded
 
-## INSECTNET
+## 10_FUTURE_INVEST
 
-- canonical: INSECTNET
+- canonical: 10_FUTURE_INVEST
 - aliases:
-  - INSECTNET
+  - 10_FUTURE_INVEST
 - category: project
-- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/INSECTNET`
+- folder: `JCH_Inbox/03_PROJECTS/10_FUTURE_INVEST`
 - ambiguity: none recorded
 
 ## 11_IOT
@@ -379,13 +361,13 @@ validated: 2026-05-29
 - folder: `JCH_Inbox/03_PROJECTS/11_IOT`
 - ambiguity: none recorded
 
-## NEXUS_ACOUSTIC
+## 2026-10-22_dobby_reverification-projets.md
 
-- canonical: NEXUS_ACOUSTIC
+- canonical: 2026-10-22_dobby_reverification-projets.md
 - aliases:
-  - NEXUS_ACOUSTIC
+  - 2026-10-22_dobby_reverification-projets.md
 - category: project
-- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/NEXUS_ACOUSTIC`
+- folder: `JCH_Inbox/03_PROJECTS/2026-10-22_dobby_reverification-projets.md`
 - ambiguity: none recorded
 
 ## archive
@@ -395,6 +377,24 @@ validated: 2026-05-29
   - archive
 - category: project
 - folder: `JCH_Inbox/03_PROJECTS/archive`
+- ambiguity: none recorded
+
+## RESUME-PROJETS.md
+
+- canonical: RESUME-PROJETS.md
+- aliases:
+  - RESUME-PROJETS.md
+- category: project
+- folder: `JCH_Inbox/03_PROJECTS/RESUME-PROJETS.md`
+- ambiguity: none recorded
+
+## TTD.md
+
+- canonical: TTD.md
+- aliases:
+  - TTD.md
+- category: project
+- folder: `JCH_Inbox/03_PROJECTS/TTD.md`
 - ambiguity: none recorded
 
 ## Apple
@@ -413,7 +413,7 @@ validated: 2026-05-29
 - aliases:
   - Arduino
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/03_P0_ENGINEERING/PROTOCOLES`
+- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/WILDNEXUS_DEVICE/03_P0_ENGINEERING/PROTOCOLES`
 - ambiguity: none recorded
 
 ## BirdNET
@@ -431,7 +431,7 @@ validated: 2026-05-29
 - aliases:
   - ChatGPT
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/capture/tech/printing`
+- folder: `TEAM_Inbox`
 - ambiguity: excluded — terme trop générique, validé JCH 2026-05-29
 - wikilink: false
 
@@ -441,7 +441,7 @@ validated: 2026-05-29
 - aliases:
   - Claude
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/07_TRAVELS/pka-decouvertes/validated_places`
+- folder: `JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES`
 - ambiguity: excluded — aussi un prénom, validé JCH 2026-05-29
 - wikilink: false
 
@@ -451,7 +451,7 @@ validated: 2026-05-29
 - aliases:
   - Codex
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation/_source`
+- folder: `TEAM_Inbox`
 - ambiguity: none recorded
 
 ## Docker
@@ -469,7 +469,7 @@ validated: 2026-05-29
 - aliases:
   - ESP32
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/03_P0_ENGINEERING/PROTOCOLES`
+- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/WILDNEXUS_DEVICE/03_P0_ENGINEERING/PROTOCOLES`
 - ambiguity: none recorded
 
 ## ESP32-S3
@@ -478,7 +478,7 @@ validated: 2026-05-29
 - aliases:
   - ESP32-S3
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/03_P0_ENGINEERING/PROTOCOLES`
+- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/WILDNEXUS_DEVICE/03_P0_ENGINEERING/PROTOCOLES`
 - ambiguity: none recorded
 
 ## FastAPI
@@ -496,7 +496,7 @@ validated: 2026-05-29
 - aliases:
   - Git
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/capture/FAUNE_AUTOUR/docs/graphify-notes`
+- folder: `JCH_Inbox/07_ARCHIVES/faune-autour/pwa/docs/graphify-notes`
 - ambiguity: none recorded
 
 ## Graphify
@@ -505,7 +505,7 @@ validated: 2026-05-29
 - aliases:
   - Graphify
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/02_PHOTO/capture/FAUNE_AUTOUR/docs/graphify-notes`
+- folder: `JCH_Inbox/07_ARCHIVES/faune-autour/pwa/docs/graphify-notes`
 - ambiguity: none recorded
 
 ## LoRa
@@ -514,7 +514,7 @@ validated: 2026-05-29
 - aliases:
   - LoRa
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/02_DECISIONS/ADR`
+- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/WILDNEXUS_DEVICE/03_P0_ENGINEERING/PROTOCOLES`
 - ambiguity: none recorded
 
 ## n8n
@@ -541,7 +541,7 @@ validated: 2026-05-29
 - aliases:
   - Pi
 - category: technology
-- folder: `_local/processed_inbox`
+- folder: `JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES/VALIDATED_PLACES`
 - ambiguity: excluded — raccourci trop vague — préférer Raspberry Pi 5, validé JCH 2026-05-29
 - wikilink: false
 
@@ -615,7 +615,7 @@ validated: 2026-05-29
 - aliases:
   - Tailscale
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation`
+- folder: `TEAM_Inbox`
 - ambiguity: none recorded
 
 ## Whisper
@@ -624,7 +624,7 @@ validated: 2026-05-29
 - aliases:
   - Whisper
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation/_source`
+- folder: `TEAM_Inbox`
 - ambiguity: none recorded
 
 ## Xeno-Canto
@@ -633,5 +633,5 @@ validated: 2026-05-29
 - aliases:
   - Xeno-Canto
 - category: technology
-- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/NEXUS_ACOUSTIC/INSECTNET/02_DATASET`
+- folder: `JCH_Inbox/03_PROJECTS/03_WILDNEXUS/INSECTNET/02_DATASET`
 - ambiguity: none recorded

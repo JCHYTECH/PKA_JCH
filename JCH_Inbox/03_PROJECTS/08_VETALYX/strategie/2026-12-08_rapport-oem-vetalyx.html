@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VETALYX — Rapport produits OEM santé large spectre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-sizing: border-box; }
+  :root {
+    --ivoire: #F8F5F0;
+    --noir: #0D0B09;
+    --ocre: #C17F3A;
+    --sable: #E8E2DA;
+    --sable-clair: #F1EBE1;
+  }
+  @page {
+    size: A4;
+    margin: 20mm 17mm 24mm 17mm;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--ivoire);
+    color: var(--noir);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+  h1, h2, h3, h4, .nav, .label, .kicker {
+    font-family: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+    color: var(--noir);
+    margin: 0;
+  }
+  .num, code, .mono {
+    font-family: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+  }
+  .section { page-break-before: always; }
+  .section:first-of-type { page-break-before: auto; }
+
+  /* ——— Page de garde ——— */
+  .cover {
+    min-height: 262mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+  .cover-top {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .monogram {
+    width: 54px; height: 54px;
+    background: var(--ocre); color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 26px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .monogram + div .brand { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; font-weight: 600; }
+  .monogram + div .sub { font-size: 10px; color: #6b6257; }
+  .cover-mid { margin: auto 0; }
+  .cover-mid .kicker {
+    color: var(--ocre); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; margin-bottom: 14px;
+  }
+  .cover-mid h1 { font-size: 46px; line-height: 1.02; font-weight: 700; }
+  .cover-mid h1 .thin { font-weight: 400; }
+  .cover-mid .tagline {
+    margin-top: 18px; font-size: 14px; font-style: italic; color: #4a4238; max-width: 34em;
+  }
+  .cover-rule { height: 4px; background: var(--ocre); width: 120px; margin: 26px 0; }
+  .cover-meta {
+    display: flex; gap: 32px; flex-wrap: wrap;
+    border-top: 1px solid var(--sable); padding-top: 16px; font-size: 9.5px; color: #6b6257;
+  }
+  .cover-meta .label { font-size: 8.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--ocre); margin-bottom: 3px; }
+
+  /* ——— Sommaire ——— */
+  .toc { page-break-after: always; }
+  .toc h2 { font-size: 24px; margin-bottom: 22px; }
+  .toc-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 9px 0; border-bottom: 1px solid var(--sable);
+    font-family: 'Space Grotesk', sans-serif; font-size: 11.5px;
+  }
+  .toc-item .n { color: var(--ocre); font-family: 'IBM Plex Mono', monospace; font-size: 10px; margin-right: 14px; }
+
+  /* ——— Titres de section ——— */
+  .sec-head { margin-bottom: 20px; }
+  .sec-head .idx {
+    color: var(--ocre); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; margin-bottom: 6px;
+  }
+  .sec-head h2 { font-size: 23px; font-weight: 700; }
+  .sec-head .rule { height: 3px; width: 64px; background: var(--ocre); margin-top: 14px; }
+  h3 { font-size: 14px; font-weight: 600; margin: 20px 0 8px; }
+  h4 { font-size: 12px; font-weight: 600; margin: 14px 0 6px; }
+
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  strong { font-weight: 600; }
+
+  /* ——— Tableaux ——— */
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 8.8pt; page-break-inside: avoid; }
+  th {
+    background: var(--sable); color: var(--noir);
+    font-family: 'Space Grotesk', sans-serif; font-size: 8pt; letter-spacing: 0.5px;
+    text-transform: uppercase; text-align: left; font-weight: 600;
+    padding: 7px 8px; border-bottom: 2px solid var(--ocre);
+  }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--sable); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+  tr.hl td { background: var(--sable-clair); font-weight: 600; }
+
+  /* ——— Encadrés ——— */
+  .callout {
+    border-left: 4px solid var(--ocre);
+    background: var(--sable-clair);
+    padding: 12px 16px; margin: 14px 0 18px;
+    page-break-inside: avoid;
+  }
+  .callout .t { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--ocre); margin-bottom: 6px; }
+  .callout.warn { border-left-color: var(--noir); }
+
+  /* ——— Tier chips ——— */
+  .tier {
+    display: inline-block; background: var(--ocre); color: #fff;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 9px; letter-spacing: 1px;
+    padding: 2px 9px; margin-bottom: 8px; text-transform: uppercase;
+  }
+
+  /* ——— Garde-fous ——— */
+  .gf { display: flex; gap: 0; margin-bottom: 12px; page-break-inside: avoid; }
+  .gf .bad { flex: 1; background: var(--sable-clair); border-left: 3px solid #a8a29a; padding: 10px 14px; font-size: 9.2pt; }
+  .gf .good { flex: 1.15; background: var(--sable); border-left: 3px solid var(--ocre); padding: 10px 14px; font-size: 9.2pt; }
+  .gf .lab { font-family: 'Space Grotesk', sans-serif; font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 5px; display: block; }
+  .gf .bad .lab { color: #7a7368; }
+  .gf .good .lab { color: var(--ocre); }
+
+  /* ——— Footer ——— */
+  .footer {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 17mm 7mm;
+    font-family: 'Space Grotesk', sans-serif; font-size: 8px; letter-spacing: 1px;
+    color: #8a8277; text-transform: uppercase;
+  }
+  .footer .rule { flex: 1; height: 1px; background: var(--sable); margin: 0 16px; }
+
+  .tag { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: var(--ocre); }
+  .small { font-size: 8.5pt; color: #6b6257; }
+  .muted { color: #6b6257; }
+  .lead { font-size: 11.5pt; color: #3d362e; }
+</style>
+</head>
+<body>
+
+<div class="footer">
+  <span>VETALYX</span>
+  <span class="rule"></span>
+  <span>Rapport produits OEM — santé à large spectre</span>
+  <span class="rule"></span>
+  <span>08.12.2026</span>
+</div>
+
+<!-- ══════════ COUVERTURE ══════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="monogram">V</div>
+    <div>
+      <div class="brand">VETALYX</div>
+      <div class="sub">Diagnostic & santé animale — chiens · chats · NAC</div>
+    </div>
+  </div>
+  <div class="cover-mid">
+    <div class="kicker">Réunion stratégique — document de travail interne</div>
+    <h1>Produits à commercialiser<br><span class="thin">en OEM européen</span></h1>
+    <div class="tagline">Santé à large spectre : diagnostic, confort de santé et bien-être — fabriqué par des Européens, pour le marché vétérinaire.</div>
+    <div class="cover-rule"></div>
+    <div class="lead">Verdict Gartner · 26 suggestions de produits · 26 fabricants OEM identifiés · cadre marché & réglementaire · garde-fous de réunion.</div>
+  </div>
+  <div class="cover-meta">
+    <div><div class="label">Destinataire</div>JC — pilotage stratégique</div>
+    <div><div class="label">Préparé par</div>Dobby 🦉 + Vega 🦚 (design)</div>
+    <div><div class="label">Date</div>08 décembre 2026</div>
+    <div><div class="label">Statut</div>v1 — synthèse sourcée</div>
+  </div>
+</div>
+
+<!-- ══════════ SOMMAIRE ══════════ -->
+<div class="toc">
+  <h2>Sommaire</h2>
+  <div class="toc-item"><span><span class="n">01</span>Verdict Gartner</span><span class="num">p. 3</span></div>
+  <div class="toc-item"><span><span class="n">02</span>Suggestions de produits — diagnostic</span><span class="num">p. 4</span></div>
+  <div class="toc-item"><span><span class="n">03</span>Suggestions de produits — confort de santé</span><span class="num">p. 6</span></div>
+  <div class="toc-item"><span><span class="n">04</span>Fournisseurs OEM européens</span><span class="num">p. 8</span></div>
+  <div class="toc-item"><span><span class="n">05</span>Cadre marché</span><span class="num">p. 10</span></div>
+  <div class="toc-item"><span><span class="n">06</span>Cadre réglementaire</span><span class="num">p. 11</span></div>
+  <div class="toc-item"><span><span class="n">07</span>Garde-fous de réunion</span><span class="num">p. 12</span></div>
+  <div class="toc-item"><span><span class="n">08</span>Recommandations</span><span class="num">p. 13</span></div>
+  <div class="toc-item"><span><span class="n">09</span>Annexes & sources</span><span class="num">p. 13</span></div>
+</div>
+
+<!-- ══════════ 01 — GARTNER ══════════ -->
+<div class="section">
+  <div class="sec-head">
+    <div class="idx">01 — VERDICT GARTNER</div>
+    <h2>Existe-t-il une courbe Gartner sur le vétérinaire ?</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="callout warn">
+    <div class="t">Réponse directe</div>
+    <p style="margin:0"><strong>Non.</strong> Il n'existe aucune courbe ni rapport Gartner dédié au vétérinaire, au pet tech ou au pet care.</p>
+  </div>
+
+  <ul>
+    <li><strong>14 requêtes + 10 fetch directs</strong> n'ont trouvé <strong>aucun</strong> Hype Cycle, Magic Quadrant, Market Guide ou Cool Vendor Gartner sur le segment pet/vétérinaire. <span class="tag">[NON TROUVÉ]</span></li>
+    <li>Le seul objet public qui prétend le contraire est un <strong>post LinkedIn</strong> (« Gartner's 2025 Pet Tech Hype Cycle ») : titre généré par IA, sans identifiant de document, sans analyste, non repris ailleurs. <strong>À ne pas citer.</strong> <span class="tag">[V]</span></li>
+    <li><strong>Preuve structurelle :</strong> <span class="mono">gartner.com/en/industries/animal-health</span> renvoie <strong>HTTP 404</strong> — Gartner n'a pas de verticale « animal health ». <span class="tag">[V]</span></li>
+    <li><strong>Ce qui existe à la place :</strong> des courbes « hôtes » où le pet tech n'apparaîtrait qu'en ligne — <em>Hype Cycle for IoT (2025)</em>, <em>Retail Technologies (2026)</em>, <em>Life Science R&amp;D (2026)</em>, <em>AI (2025)</em>. <span class="tag">[V] / [C]</span></li>
+  </ul>
+
+  <div class="callout">
+    <div class="t">Pour la réunion</div>
+    <p style="margin:0">S'appuyer sur les <strong>cabinets de market research</strong> (MarketsandMarkets, Grand View, Mordor, Fortune BI, Euromonitor, FEDIAF) — ce sont leurs chiffres qui figurent dans ce rapport. C'est la vraie source de courbes utilisable.</p>
+  </div>
+</div>
+
+<!-- ══════════ 02 — PRODUITS DIAGNOSTIC ══════════ -->
+<div class="section">
+  <div class="sec-head">
+    <div class="idx">02 — SUGGESTIONS DE PRODUITS · DIAGNOSTIC</div>
+    <h2>Cœur de gamme & extensions</h2>
+    <div class="rule"></div>
+  </div>
+
+  <h3><span class="tier">Tier 1</span> — Cœur de gamme immédiat (tests rapides, OEM confirmé)</h3>
+
+  <h4>Gamme infectieuse canine / féline — « large spectre infectieux »</h4>
+  <ul>
+    <li><strong>Produits :</strong> tests rapides immunochromatographiques — parvovirus, distemper (CDV), coronavirus canin, FeLV/FIV, giardiose, leishmaniose, leptospirose, maladie de Lyme.</li>
+    <li><strong>Fournisseur OEM :</strong> <strong>Fassisi GmbH (Allemagne)</strong> — seul fabricant européen identifié revendiquant publiquement catalogue complet chien/chat/<strong>NAC</strong> + <strong>OEM de produit fini</strong>. <span class="tag">[V]</span></li>
+    <li><strong>Positionnement :</strong> extension naturelle du panel allergie IgE. VETALYX devient <strong>« la marque du diagnostic compagnon de 1ʳᵉ intention »</strong> — un seul fournisseur, au cabinet, en minutes.</li>
+    <li><strong>Potentiel :</strong> l'immuno/sérologie est la <strong>technologie leader du diagnostic en Europe</strong> <span class="tag">[V-2]</span> ; consommables = <strong>58 %</strong> du marché POC (modèle récurrent) <span class="tag">[V]</span> ; POC <strong>≈ +10 %/an</strong>. Segment le plus accessible à un distributeur OEM.</li>
+  </ul>
+
+  <h4>Gamme hormonale / métabolique — récurrence forte</h4>
+  <ul>
+    <li><strong>Produits :</strong> progestérone canine, T4, cortisol, CRP, pancréatite (cPL/fPL).</li>
+    <li><strong>Fournisseurs OEM :</strong> Fassisi (catalogue) <strong>ou</strong> CDMO sur cahier des charges — Abingdon Health / SureScreen (UK) si VETALYX crée ses propres tests. <span class="tag">[V]</span></li>
+    <li><strong>Positionnement :</strong> suivi de reproduction + inflammation, prescriptions renouvelées → <strong>panier annuel récurrent</strong> par clinique.</li>
+    <li><strong>Potentiel :</strong> consommables = <strong>58 %</strong> du POC mondial et <strong>58,21 %</strong> du diagnostic Europe <span class="tag">[V]</span> — là où se construit la marge de long terme.</li>
+  </ul>
+
+  <h3><span class="tier">Tier 2</span> — Extension instruments (moyen terme, marque distributeur)</h3>
+  <table>
+    <tr><th>Brique</th><th>Fournisseur OEM</th><th>Positionnement</th><th>Potentiel</th></tr>
+    <tr><td><strong>Biochimie POC</strong></td><td>BPC BioSed (IT, groupe BIOLABO — VITROVET)</td><td>« labo de paillasse accessible »</td><td>23,67 % des services diagnostic companion, marché mature (IDEXX) → prix + consommables</td></tr>
+    <tr><td><strong>Hématologie</strong></td><td>Diatron MI (HU, STRATEC — Abacus Vet5)</td><td>analyseur complet entrée de gamme</td><td>capex + SAV, cycle long → partenariat seulement</td></tr>
+    <tr><td><strong>Lecteurs de tests</strong></td><td>opTricon GmbH (DE)</td><td>objectiver les tests (semi-quantitatif)</td><td>différenciation de gamme</td></tr>
+  </table>
+
+  <h3><span class="tier">Tier 3</span> — Diversification prudentielle</h3>
+  <ul>
+    <li><strong>Compléments dermatologie / santé large spectre</strong> — fournisseur PLC Nutraceutic (FR) : produit d'appel, extension de panier. Potentiel : compléments Europe <strong>259,8 M$ (2024), CAGR 6,4-8 %</strong> <span class="tag">[V-2]</span> — mais hors cœur diagnostic, à ne pas ériger en pivot.</li>
+  </ul>
+</div>
+
+<!-- ══════════ 03 — PRODUITS CONFORT ══════════ -->
+<div class="section">
+  <div class="sec-head">
+    <div class="idx">03 — SUGGESTIONS DE PRODUITS · CONFORT DE SANTÉ</div>
+    <h2>Bien-être « large spectre » au cabinet</h2>
+    <div class="rule"></div>
+  </div>
+
+  <p class="lead">Hors diagnostic, hors médicament — compléments, soins, anti-stress. Entrée réglementaire plus légère (aliment complémentaire).</p>
+
+  <table>
+    <tr><th>Segment</th><th>Produits types</th><th>Fournisseur OEM de référence</th></tr>
+    <tr><td><strong>Articulations / mobilité</strong></td><td>glucosamine, chondroïtine, oméga-3</td><td>Naturacare (IT/FR/BE/NL) · cdVet (DE) · PLC (FR)</td></tr>
+    <tr><td><strong>Digestion</strong></td><td>probiotiques, prébiotiques, enzymes</td><td>AB7 (FR) · Canina (DE) · Nutriliq (BE)</td></tr>
+    <tr><td><strong>Peau / pelage</strong></td><td>oméga-3/6, zinc, biotine</td><td>Naturacare · cdVet · NutraPet (DE)</td></tr>
+    <tr><td><strong>Anti-stress / calme</strong></td><td>L-théanine, tryptophane, plantes</td><td>PLC (FR) · cdVet (DE) · Nutriliq (BE)</td></tr>
+    <tr><td><strong>Dentaire / urinaire / immunité / vitalité</strong></td><td>—</td><td>PLC (FR, 9 axes) · Naturacare (8 axes)</td></tr>
+    <tr><td><strong>Soins topiques / hygiène</strong></td><td>oreilles, yeux, coussinets, bucco-dentaire</td><td>AB7 (FR) · cdVet (DE) · Candioli (IT) · Dômes Pharma (FR)</td></tr>
+    <tr class="hl"><td><strong>NAC</strong> (oiseaux, rongeurs, reptiles)</td><td>compléments + soins</td><td>Candioli/Vetark (IT/UK) · cdVet (DE) · Canina (DE) · Nutriliq (BE)</td></tr>
+  </table>
+
+  <div class="callout">
+    <div class="t">Positionnement & potentiel</div>
+    <p style="margin:0 0 6px"><strong>« Le bien-être large spectre au cabinet »</strong> — extension du panier vétérinaire au-delà du diagnostic ; consommables récurrents, marges élevées.</p>
+    <p style="margin:0">Compléments Europe <strong>259,8 M$ (2024), CAGR 6,4-8 %</strong> <span class="tag">[V-2]</span> ; Naturacare décrit les compléments animaux comme « <em>strategic driver</em> » du secteur santé animale <span class="tag">[V]</span>.</p>
+  </div>
+
+  <div class="callout warn">
+    <div class="t">Points durs à assumer</div>
+    <ul style="margin:0">
+      <li><strong>Les marques connues ne sont pas des façonniers</strong> : Vetoquinol, Clément Thékan (Omega Pharma/Perrigo), MP Labo, Innovet (Swedencare) = marques, pas OEM.</li>
+      <li><strong>Aucun fabricant européen OEM de phéromones</strong> (Adaptil/Feliway = Ceva, Zenidog/Zenifel = Virbac). <span class="tag">[NON TROUVÉ]</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════ 04 — FOURNISSEURS ══════════ -->
+<div class="section">
+  <div class="sec-head">
+    <div class="idx">04 — FOURNISSEURS OEM EUROPÉENS</div>
+    <h2>26 fabricants identifiés</h2>
+    <div class="rule"></div>
+  </div>
+
+  <h3>Diagnostic — 11 fabricants</h3>
+  <table>
+    <tr><th>Fabricant</th><th>Pays</th><th>Catégorie</th><th>OEM</th></tr>
+    <tr><td><strong>Fassisi GmbH</strong></td><td>🇩🇪 Allemagne</td><td>Tests rapides LF chien/chat/NAC</td><td class="num">Confirmé</td></tr>
+    <tr><td><strong>Abingdon Health</strong></td><td>🇬🇧 UK</td><td>CDMO lateral flow (animal health)</td><td class="num">Confirmé</td></tr>
+    <tr><td><strong>SureScreen Diagnostics</strong></td><td>🇬🇧 UK</td><td>CDMO lateral flow</td><td class="num">Confirmé</td></tr>
+    <tr><td><strong>Biopanda Reagents</strong></td><td>🇬🇧 UK</td><td>Tests rapides + ELISA vétérinaires</td><td class="num">Tiers</td></tr>
+    <tr><td><strong>Coris BioConcept</strong></td><td>🇧🇪 Belgique</td><td>CDMO IVD (gamme vét. non trouvée)</td><td class="num">Confirmé (CDMO)</td></tr>
+    <tr><td><strong>Diatron MI (STRATEC)</strong></td><td>🇭🇺 Hongrie</td><td>Hématologie/biochimie (Abacus Vet5)</td><td class="num">Confirmé</td></tr>
+    <tr><td><strong>BPC BioSed (BIOLABO)</strong></td><td>🇮🇹 Italie</td><td>Biochimie/coagulation (VITROVET)</td><td class="num">Confirmé</td></tr>
+    <tr><td><strong>opTricon GmbH</strong></td><td>🇩🇪 Allemagne</td><td>Lecteurs LF/fluorescence</td><td class="num">Confirmé</td></tr>
+    <tr><td><strong>Bio-X Diagnostics</strong></td><td>🇧🇪 Belgique</td><td>ELISA/PCR/IFA vétérinaires</td><td class="num">À confirmer</td></tr>
+    <tr><td><strong>PRIMA Lab</strong></td><td>🇨🇭 Suisse</td><td>Tests rapides humains + vétérinaires</td><td class="num">À confirmer</td></tr>
+    <tr><td><strong>PLC Nutraceutic</strong></td><td>🇫🇷 France</td><td>Compléments chiens/chats</td><td class="num">À confirmer</td></tr>
+  </table>
+  <p class="small">Point dur : la combinaison « catalogue large spectre + OEM produit fini + fabriqué en Europe » n'est revendiquée <strong>que par Fassisi</strong> → dépendance mono-fournisseur à sécuriser. Hors Europe (à ne pas confondre) : Coretests (Chine), Bionote/GenBody (Corée), IDEXX/Zoetis/Heska (US), Vitrosens (Turquie).</p>
+
+  <h3>Confort de santé — 15 fabricants</h3>
+  <p><strong>11 OEM vérifiés sur site :</strong> AB7 Group (FR) · Candioli Pharma (IT) · Teknofarma (IT) · Naturacare (IT+FR/BE/NL) · <strong>Nutriliq (BE, Kortrijk)</strong> · PLC Nutraceutic (FR) · cdVet (DE) · Canina pharma (DE) · NutraPet (DE) · Dômes Pharma Manufacturing (FR) · ReaVET (DE).</p>
+  <p><strong>+3 à confirmer :</strong> Andreotti Farmaceutica (IT) · Millpledge Veterinary (UK) · Duepipharma (IT). <strong>+1 NAC sans OEM public :</strong> Vetark Products (UK).</p>
+
+  <div class="callout">
+    <div class="t">Guichets uniques recommandés</div>
+    <ul style="margin:0">
+      <li><strong>AB7 (FR)</strong> — compléments + soins + antiparasitaire, « clés en main ».</li>
+      <li><strong>cdVet (DE)</strong> — compléments + hygiène + NAC (rongeurs/oiseaux/reptiles).</li>
+      <li><strong>Naturacare (multi-pays)</strong> — 8 axes, lancement ≈ 4 mois.</li>
+      <li><strong>PLC Nutraceutic (FR)</strong> — 9 axes, faibles MOQ. <strong>Nutriliq (BE)</strong> — proximité + NAC oiseaux, ≈ 6 semaines.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════ 05 — MARCHÉ ══════════ -->
+<div class="section">
+  <div class="sec-head">
+    <div class="idx">05 — CADRE MARCHÉ</div>
+    <h2>Les chiffres à retenir</h2>
+    <div class="rule"></div>
+  </div>
+
+  <table>
+    <tr><th>Indicateur</th><th>Chiffre</th><th>Source</th></tr>
+    <tr><td>Diagnostic vétérinaire mondial</td><td class="num"><strong>3,42 → 5,36 Md$ (2030)</strong> · +7,8 %/an</td><td class="num">MarketsandMarkets [V]</td></tr>
+    <tr><td>Poids de l'Europe</td><td class="num"><strong>28,5 %</strong> du marché mondial</td><td class="num">Grand View [V-2]</td></tr>
+    <tr><td>Diagnostic Europe (produits)</td><td class="num"><strong>2,37 → 4,51 Md$ (2031)</strong> · +9,7 %/an</td><td class="num">Insight Partners [V-2]</td></tr>
+    <tr><td>POC vétérinaire (le + rapide)</td><td class="num"><strong>+10,1-10,4 %/an</strong> · 2,0 à 5,7 Md$</td><td class="num">FMI/GVR/SNS [D]</td></tr>
+    <tr><td>Santé animale Europe</td><td class="num"><strong>18,0 Md$ (2025)</strong></td><td class="num">GlobeNewswire [V-2]</td></tr>
+    <tr><td>Pet care mondial</td><td class="num"><strong>197,6 Md$ (2024)</strong> · +5,9 %</td><td class="num">Euromonitor [V-2]</td></tr>
+    <tr><td>Population animale Europe</td><td class="num"><strong>299 M</strong> animaux · <strong>139 M</strong> foyers · 49 %</td><td class="num">FEDIAF 2025 [V]</td></tr>
+    <tr><td>Chiens / chats Europe</td><td class="num"><strong>89,6 M</strong> chiens / <strong>108 M</strong> chats</td><td class="num">FEDIAF 2025 [V-2]</td></tr>
+    <tr><td>Vétérinaires en Europe</td><td class="num"><strong>328 494</strong> (+6 % depuis 2018)</td><td class="num">FVE [V-2]</td></tr>
+  </table>
+
+  <h3>Concurrents (CA 2024)</h3>
+  <table>
+    <tr><th>Acteur</th><th>CA</th><th>Note</th></tr>
+    <tr><td>Zoetis</td><td class="num">9,256 Md$ (+8 %)</td><td>Companion = 68 % du CA</td></tr>
+    <tr><td>Boehringer Ingelheim AH</td><td class="num">4 749 M€</td><td>+0,5 %</td></tr>
+    <tr><td>IDEXX</td><td class="num">≈ 3,90 Md$</td><td>≈ la moitié du marché mondial du diagnostic</td></tr>
+    <tr><td>Ceva Santé Animale</td><td class="num">1,77 Md€</td><td>7 000+ collaborateurs</td></tr>
+  </table>
+
+  <h3>Priorité pays</h3>
+  <table>
+    <tr><th>Pays</th><th>Priorité</th><th>Justification</th></tr>
+    <tr><td>🇩🇪 Allemagne</td><td class="num">P1 — volume</td><td>1ᵉʳ marché diagnostic EU</td></tr>
+    <tr><td>🇫🇷 France</td><td class="num">P1 — distribution</td><td>5 centrales = 90 % des praticiens, 7 226 établissements</td></tr>
+    <tr><td>🇮🇹 Italie</td><td class="num">P2 — NAC</td><td>12,88 M d'oiseaux (1ᵉʳ d'Europe)</td></tr>
+    <tr><td>🇪🇸 Espagne</td><td class="num">P2 — croissance</td><td>CAGR POC 5,9 % (le + élevé UE5)</td></tr>
+    <tr><td>🇧🇪 Belgique</td><td class="num">P0 — réglementaire</td><td>Siège + AFMPS/FAMHP</td></tr>
+  </table>
+</div>
+
+<!-- ══════════ 06 — RÉGLEMENTAIRE ══════════ -->
+<div class="section">
+  <div class="sec-head">
+    <div class="idx">06 — CADRE RÉGLEMENTAIRE</div>
+    <h2>Les verrous à connaître</h2>
+    <div class="rule"></div>
+  </div>
+
+  <ol>
+    <li><strong>Il n'existe pas de « produit de santé vétérinaire » générique mais 5 paniers juridiques</strong> : médicament vétérinaire (règl. UE 2019/6), aliment/additif (767/2009 + 1831/2003), biocide (528/2012), <strong>dispositif — sans aucun cadre UE</strong> (MDR 2017/745 et IVDR 2017/746 sont limités à l'humain), droit commun GPSR. <span class="tag">[V]</span></li>
+    <li><strong>La qualification dépend de la présentation/allégation plus que de la formule</strong> → le positionnement « santé à large spectre » est <strong>structurellement risqué</strong> : une allégation thérapeutique bascule le produit en médicament. <span class="tag">[V]</span></li>
+    <li><strong>Verrou OEM médicament :</strong> art. 21 (lettre d'accès private label) + art. 5(4) (titulaire AMM établi dans l'UE) — et l'<strong>exemption NAC de l'art. 5(6) n'est pas opérationnelle en Belgique</strong> (« National regulation pending », tableau CMDv 16/10/2025). <span class="tag">[V]</span></li>
+  </ol>
+
+  <div class="callout">
+    <div class="t">Conséquence pratique</div>
+    <p style="margin:0">La voie la moins risquée pour VETALYX est le <strong>dispositif de diagnostic vétérinaire</strong> (tests rapides) — non harmonisé UE, marquage CE en auto-déclaration de fait — à <strong>faire valider par un conseil réglementaire avant toute allégation</strong>. Les <strong>compléments</strong> relèvent du droit de l'alimentation animale (pas d'allégation santé sans justification).</p>
+  </div>
+  <p class="small">Checklist détaillée de 40 points bloquants dans l'annexe réglementaire.</p>
+</div>
+
+<!-- ══════════ 07 — GARDE-FOUS ══════════ -->
+<div class="section">
+  <div class="sec-head">
+    <div class="idx">07 — GARDE-FOUS DE RÉUNION</div>
+    <h2>Ce qu'il ne faut pas affirmer</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="gf">
+    <div class="bad"><span class="lab">À ne pas dire</span>« Le marché du diagnostic vétérinaire pèse 17 Md$ »</div>
+    <div class="good"><span class="lab">Formulation correcte</span>« ≈ 3,4 Md$ en 2024, +7,8 %/an (MarketsandMarkets) »</div>
+  </div>
+  <div class="gf">
+    <div class="bad"><span class="lab">À ne pas dire</span>« Le POC pèse 5,7 Md$ »</div>
+    <div class="good"><span class="lab">Formulation correcte</span>« de l'ordre de 2 à 5 Md$ selon périmètre, +10 %/an »</div>
+  </div>
+  <div class="gf">
+    <div class="bad"><span class="lab">À ne pas dire</span>« IDEXX détient 60 % du marché »</div>
+    <div class="good"><span class="lab">Formulation correcte</span>« IDEXX ≈ la moitié du marché mondial »</div>
+  </div>
+  <div class="gf">
+    <div class="bad"><span class="lab">À ne pas dire</span>« Le test IgE diagnostique l'allergie alimentaire »</div>
+    <div class="good"><span class="lab">Formulation correcte</span>« carte de sensibilisation allergénique pour appuyer la conduite clinique »</div>
+  </div>
+  <div class="gf">
+    <div class="bad"><span class="lab">À ne pas dire</span>« Le marché du diagnostic NAC pèse X M€ »</div>
+    <div class="good"><span class="lab">Formulation correcte</span>« segment non dimensionné publiquement ; CAGR le + élevé du companion (9,86 %, GVR) »</div>
+  </div>
+  <div class="gf">
+    <div class="bad"><span class="lab">À ne pas dire</span>« Une courbe Gartner existe pour le pet »</div>
+    <div class="good"><span class="lab">Formulation correcte</span>« pas de courbe Gartner dédiée ; chiffres Market Research (cabinets) »</div>
+  </div>
+</div>
+
+<!-- ══════════ 08 — RECOMMANDATIONS ══════════ -->
+<div class="section">
+  <div class="sec-head">
+    <div class="idx">08 — RECOMMANDATIONS</div>
+    <h2>Prochaines étapes</h2>
+    <div class="rule"></div>
+  </div>
+
+  <ol>
+    <li><strong>Ouvrir le sourcing avec Fassisi GmbH</strong> (Allemagne) comme fournisseur OEM de référence des tests rapides, et <strong>désamorcer la dépendance mono-fournisseur</strong> en qualifiant en parallèle un CDMO (Abingdon Health / SureScreen) pour un test maison différenciant.</li>
+    <li><strong>Construire la gamme Tier 1 avant tout instrument</strong> : le couple « infectieux + hormonal » est le seul aligné sur la stratégie VETALYX et sur l'exigence « fabriqué en Europe + OEM confirmé ».</li>
+    <li><strong>Trancher la qualification réglementaire de chaque produit avant de le référencer</strong> (dispositif vs médicament vs complément) — le « large spectre » se tient par le panel, pas par des allégations santé.</li>
+    <li><strong>Ne pas intégrer l'assurance animaux ni le monitoring B2C au plan à 3 ans</strong> (drivers différés ou hors modèle).</li>
+    <li><strong>Confort-santé : démarrer le pilote compléments par un façonnier français ou belge</strong> (PLC Nutraceutic FR — 9 axes, faibles MOQ — ou Nutriliq BE — proximité + NAC), puis élargir au NAC via cdVet (DE) / Candioli (IT). Exiger exclusivité de formule et non-concurrence dès le contrat.</li>
+  </ol>
+</div>
+
+<!-- ══════════ 09 — ANNEXES ══════════ -->
+<div class="section">
+  <div class="sec-head">
+    <div class="idx">09 — ANNEXES & SOURCES</div>
+    <h2>Recherches complètes</h2>
+    <div class="rule"></div>
+  </div>
+
+  <table>
+    <tr><th>#</th><th>Fichier</th><th>Contenu</th></tr>
+    <tr><td class="num">1</td><td class="mono">2026-12-08_vetalyx-oem-fabricants-europeens.md</td><td>11 fabricants diagnostic UE + 12 hors Europe, fiches sourcées</td></tr>
+    <tr><td class="num">2</td><td class="mono">2026-12-08_vetalyx-oem-confort-sante.md</td><td>15 fabricants confort-santé, grille de 10 questions OEM</td></tr>
+    <tr><td class="num">3</td><td class="mono">2026-12-08_vetalyx-marche-potentiel.md</td><td>45 sources, tags de fiabilité, concurrentiel, pays</td></tr>
+    <tr><td class="num">4</td><td class="mono">2026-12-08_vetalyx-reglementaire-oem.md</td><td>5 paniers juridiques, verrous art. 21/5(4)/5(6), checklist 40 points</td></tr>
+    <tr><td class="num">5</td><td class="mono">2026-12-08_vetalyx-gartner-pet-tech.md</td><td>Verdict Gartner détaillé (14 requêtes, preuve 404)</td></tr>
+  </table>
+
+  <p class="small" style="margin-top:14px">Localisation : annexes dans <span class="mono">TEAM_Inbox/</span> · synthèse et fiche fournisseur dans <span class="mono">JCH_Inbox/03_PROJECTS/08_VETALYX/strategie/</span>.</p>
+
+  <div class="callout" style="margin-top:18px">
+    <div class="t">Méthode & limites</div>
+    <p style="margin:0">4 recherches expertes indépendantes (sous-agents) + cross-check Dobby. Chaque chiffre et nom est sourcé (URL dans les annexes) ; aucun chiffre produit de mémoire. Ce document ne remplace ni une due diligence fournisseur, ni un avis réglementaire, ni l'achat de rapports de marché pour les données par pays.</p>
+  </div>
+</div>
+
+</body>
+</html>

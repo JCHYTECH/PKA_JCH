@@ -1,5 +1,5 @@
 ---
-date: 2026-10-19
+date: 2026-12-08
 model: DeepSeek V4
 type: wikilink-dry-run
 status: proposal
@@ -9,9 +9,305 @@ status: proposal
 
 > Proposal only. No source note has been modified.
 
-- scanned notes: 2393
+- scanned notes: 3154
 - files with suggestions: 25
-- line suggestions: 245
+- line suggestions: 302
+
+## `JCH_Inbox/00_INBOX/2026-11-30_grillplats-enceintes-rapport-appairage.md`
+
+### Line 4
+
+- terms: 11_IOT
+- before:
+  `project: 11_IOT`
+- after:
+  `project: [[11_IOT]]`
+
+### Line 6
+
+- terms: Apple
+- before:
+  `scope: M5, iPhone sous iOS 26, Apple TV, RPi Home Assistant, IKEA GRILLPLATS`
+- after:
+  `scope: M5, iPhone sous iOS 26, [[Apple]] TV, RPi Home Assistant, IKEA GRILLPLATS`
+
+### Line 13
+
+- terms: Apple
+- before:
+  `L’objectif est d’allumer automatiquement les enceintes du bureau lorsque le M5 joue du son avec **Google Chrome ou Apple Music au premier plan**, puis de les éteindre après une période d’inactivité.`
+- after:
+  `L’objectif est d’allumer automatiquement les enceintes du bureau lorsque le M5 joue du son avec **Google Chrome ou [[Apple]] Music au premier plan**, puis de les éteindre après une période d’inactivité.`
+
+### Line 19
+
+- terms: Trace
+- before:
+  `**Constat technique important :** les journaux consultés du Matter Server ne contiennent aucune trace visible de demande de commissionnement après les tentatives. Cela oriente le diagnostic vers l’iPhone, Bluetooth, Thread ou la transmission de la demande vers Home Assistant. Ce n’est pas une preuve suffisante pour désigner un composant défectueux.`
+- after:
+  `**Constat technique important :** les journaux consultés du Matter Server ne contiennent aucune [[Trace]] visible de demande de commissionnement après les tentatives. Cela oriente le diagnostic vers l’iPhone, Bluetooth, Thread ou la transmission de la demande vers Home Assistant. Ce n’est pas une preuve suffisante pour désigner un composant défectueux.`
+
+### Line 36
+
+- terms: Apple, Apple, Apple
+- before:
+  `| Apple TV « Salle de loisirs » | Concentrateur Apple Home « Default » | Compatible Thread sur le papier ; téléviseur non allumé sans importance si l’Apple TV reste alimentée |`
+- after:
+  `| [[Apple]] TV « Salle de loisirs » | Concentrateur [[Apple]] Home « Default » | Compatible Thread sur le papier ; téléviseur non allumé sans importance si l’[[Apple]] TV reste alimentée |`
+
+### Line 37
+
+- terms: Apple
+- before:
+  `| Apple TV « Chambre » | Alternative évoquée, non caractérisée | Modèle, rôle de concentrateur et réseau non vérifiés |`
+- after:
+  `| [[Apple]] TV « Chambre » | Alternative évoquée, non caractérisée | Modèle, rôle de concentrateur et réseau non vérifiés |`
+
+### Line 53
+
+- terms: Apple
+- before:
+  `Le Bluetooth de l’iPhone ne sert qu’au commissionnement initial. L’Apple TV sert de passerelle Thread ; **aucun son ne doit passer par elle**.`
+- after:
+  `Le Bluetooth de l’iPhone ne sert qu’au commissionnement initial. L’[[Apple]] TV sert de passerelle Thread ; **aucun son ne doit passer par elle**.`
+
+### Line 60
+
+- terms: Apple
+- before:
+  `- détection volontairement limitée à Chrome/Music, sans détection YouTube précise ni activation de « JavaScript from Apple Events » dans Chrome.`
+- after:
+  `- détection volontairement limitée à Chrome/Music, sans détection YouTube précise ni activation de « JavaScript from [[Apple]] Events » dans Chrome.`
+
+### Line 132
+
+- terms: Apple, Apple, Apple
+- before:
+  `- Le concentrateur Apple a été vérifié dans **Apple Home → Home Settings → Home Hubs & Bridges** : Apple TV « Salle de loisirs » affichée comme `Default`.`
+- after:
+  `- Le concentrateur [[Apple]] a été vérifié dans **[[Apple]] Home → Home Settings → Home Hubs & Bridges** : [[Apple]] TV « Salle de loisirs » affichée comme `Default`.`
+
+### Line 141
+
+- terms: Apple
+- before:
+  `2. Bluetooth de l’iPhone activé et proximité de la prise/Apple TV ;`
+- after:
+  `2. Bluetooth de l’iPhone activé et proximité de la prise/[[Apple]] TV ;`
+
+### Line 162
+
+- terms: Apple
+- before:
+  `| Rôle de l’Apple TV mal compris | Elle sert de routeur Thread, jamais de sortie audio | Clarifié |`
+- after:
+  `| Rôle de l’[[Apple]] TV mal compris | Elle sert de routeur Thread, jamais de sortie audio | Clarifié |`
+
+### Line 163
+
+- terms: Apple
+- before:
+  `| Apple TV non « allumée » | `Default` est le statut utile ; elle peut être en veille si alimentée | Clarifié |`
+- after:
+  `| [[Apple]] TV non « allumée » | `Default` est le statut utile ; elle peut être en veille si alimentée | Clarifié |`
+
+### Line 188
+
+- terms: Apple
+- before:
+  `3. Redémarrer l’Apple TV sans réinitialisation d’usine.`
+- after:
+  `3. Redémarrer l’[[Apple]] TV sans réinitialisation d’usine.`
+
+### Line 195
+
+- terms: Apple
+- before:
+  `### Piste B — Vérifier le réseau de l’Apple TV`
+- after:
+  `### Piste B — Vérifier le réseau de l’[[Apple]] TV`
+
+### Line 197
+
+- terms: Apple, Apple
+- before:
+  `Apple recommande, en cas de problème Thread avec une Apple TV connectée en Ethernet, de la connecter temporairement au **même Wi-Fi que l’iPhone**.`
+- after:
+  `[[Apple]] recommande, en cas de problème Thread avec une [[Apple]] TV connectée en Ethernet, de la connecter temporairement au **même Wi-Fi que l’iPhone**.`
+
+### Line 201
+
+- terms: Apple
+- before:
+  `- Apple TV actuellement en Ethernet ou Wi-Fi ;`
+- after:
+  `- [[Apple]] TV actuellement en Ethernet ou Wi-Fi ;`
+
+### Line 202
+
+- terms: Apple
+- before:
+  `- iPhone, Apple TV et RPi sur le même LAN/VLAN ;`
+- after:
+  `- iPhone, [[Apple]] TV et RPi sur le même LAN/VLAN ;`
+
+### Line 209
+
+- terms: Apple
+- before:
+  `### Piste C — Tester l’appairage dans Apple Home, puis partager vers Home Assistant`
+- after:
+  `### Piste C — Tester l’appairage dans [[Apple]] Home, puis partager vers Home Assistant`
+
+### Line 211
+
+- terms: Apple
+- before:
+  `Cette piste permet de séparer un problème matériel/Apple d’un problème Companion/Home Assistant :`
+- after:
+  `Cette piste permet de séparer un problème matériel/[[Apple]] d’un problème Companion/Home Assistant :`
+
+### Line 213
+
+- terms: Apple
+- before:
+  `1. Essayer d’ajouter la prise directement dans **Apple Home**.`
+- after:
+  `1. Essayer d’ajouter la prise directement dans **[[Apple]] Home**.`
+
+### Line 214
+
+- terms: Apple, Apple
+- before:
+  `2. Si Apple Home échoue aussi, poursuivre sur la prise, le Bluetooth, le réseau Thread ou le concentrateur Apple.`
+- after:
+  `2. Si [[Apple]] Home échoue aussi, poursuivre sur la prise, le Bluetooth, le réseau Thread ou le concentrateur [[Apple]].`
+
+### Line 215
+
+- terms: Apple
+- before:
+  `3. Si Apple Home réussit, la prise et Thread sont au moins partiellement validés.`
+- after:
+  `3. Si [[Apple]] Home réussit, la prise et Thread sont au moins partiellement validés.`
+
+### Line 216
+
+- terms: Apple
+- before:
+  `4. Dans Home Assistant, utiliser **Matter → Add device → Yes. It’s already in use**, puis partager l’accessoire depuis Apple Home vers Home Assistant.`
+- after:
+  `4. Dans Home Assistant, utiliser **Matter → Add device → Yes. It’s already in use**, puis partager l’accessoire depuis [[Apple]] Home vers Home Assistant.`
+
+### Line 218
+
+- terms: Apple
+- before:
+  `Un succès dans Apple Home ne garantit pas encore toute la chaîne multi-contrôleurs : le RPi devra toujours atteindre la prise via le routeur Thread.`
+- after:
+  `Un succès dans [[Apple]] Home ne garantit pas encore toute la chaîne multi-contrôleurs : le RPi devra toujours atteindre la prise via le routeur Thread.`
+
+### Line 224
+
+- terms: Apple
+- before:
+  `- Si elle devient accessible dans Apple Home, rechercher une mise à jour firmware par le canal constructeur.`
+- after:
+  `- Si elle devient accessible dans [[Apple]] Home, rechercher une mise à jour firmware par le canal constructeur.`
+
+### Line 227
+
+- terms: Apple
+- before:
+  `### Piste E — Autre routeur Thread, seulement si la piste Apple reste bloquée`
+- after:
+  `### Piste E — Autre routeur Thread, seulement si la piste [[Apple]] reste bloquée`
+
+### Line 236
+
+- terms: Apple
+- before:
+  `- Ne pas réinitialiser l’Apple TV ni les réglages réseau de l’iPhone pour le moment.`
+- after:
+  `- Ne pas réinitialiser l’[[Apple]] TV ni les réglages réseau de l’iPhone pour le moment.`
+
+### Line 237
+
+- terms: Apple
+- before:
+  `- Ne pas activer JavaScript from Apple Events dans Chrome.`
+- after:
+  `- Ne pas activer JavaScript from [[Apple]] Events dans Chrome.`
+
+### Line 254
+
+- terms: Trace, Apple, Apple
+- before:
+  `Commencer par la **piste A**, en capturant le message exact et les journaux d’une tentative unique. Si elle échoue sans nouvelle trace Matter, utiliser la **piste C — Apple Home puis partage** comme test discriminant, tout en vérifiant la piste B si l’Apple TV est en Ethernet.`
+- after:
+  `Commencer par la **piste A**, en capturant le message exact et les journaux d’une tentative unique. Si elle échoue sans nouvelle [[Trace]] Matter, utiliser la **piste C — [[Apple]] Home puis partage** comme test discriminant, tout en vérifiant la piste B si l’[[Apple]] TV est en Ethernet.`
+
+### Line 261
+
+- terms: Apple, Apple
+- before:
+  `- Apple — alertes « Thread Border Router Required / Needs Thread Network » : https://support.apple.com/en-us/102078`
+- after:
+  `- [[Apple]] — alertes « Thread Border Router Required / Needs Thread Network » : https://support.[[Apple]].com/en-us/102078`
+
+### Line 262
+
+- terms: Apple, Apple, Apple
+- before:
+  `- Apple — configurer une Apple TV comme concentrateur : https://support.apple.com/en-us/HT207057`
+- after:
+  `- [[Apple]] — configurer une [[Apple]] TV comme concentrateur : https://support.[[Apple]].com/en-us/HT207057`
+
+### Line 266
+
+- terms: Dobby
+- before:
+  `Rapport interne Dobby / Kimi Code. Aucun mot de passe, jeton, QR Matter ou identifiant Thread n’est inclus. Les préférences affichées sur iOS sont rapportées par JC ; les états du RPi et des capteurs sont issus de contrôles techniques en lecture seule.`
+- after:
+  `Rapport interne [[Dobby]] / Kimi Code. Aucun mot de passe, jeton, QR Matter ou identifiant Thread n’est inclus. Les préférences affichées sur iOS sont rapportées par JC ; les états du RPi et des capteurs sont issus de contrôles techniques en lecture seule.`
+
+## `JCH_Inbox/00_INBOX/email_triage/Autres/2026-11-30_140507_jc-havaux.md`
+
+### Line 3
+
+- terms: Dobby
+- before:
+  `- **De :** Dobby <jc.havaux@gmail.com>`
+- after:
+  `- **De :** [[Dobby]] <jc.havaux@gmail.com>`
+
+## `JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/2026-12-03_081448_fw-cyber-monday-encore-low-prices-continue-save-more-with-al.md`
+
+### Line 132
+
+- terms: Apple
+- before:
+  `[[GaN Tech] Blitzwolf® BW-S36 1200W 12 Ports USB PD Charger LED LIGHT 8USB-C+4USB-A QC PD Fast Charging Desktop Charging Station for iPhone 17 16 16 Pro 15 14 13 Pro Max for MacBook Pro for Airpods for Apple Watch] <https://news.banggood.com/u/nrd.php?p=BcA0btvyyw_271560_7298395_1_2624&ems_l=10623686&i=1&d=bWFpbF8yNmN5YmVyMDJfZW1haWw%3D%7CbmV3c2xldHRlcmVtYXJzeXM%3D%7CZThhYTM1ODVjYzY4YmU0NDE%3D%7CNjcxNTAxMjcy%7CQmNBMGJ0dnl5dw%3D%3D%7C&_esuh=_11_b23e268dab769365f6339e9f0517a90adfa545d57b155c5e70eded336b140aa5>`
+- after:
+  `[[GaN Tech] Blitzwolf® BW-S36 1200W 12 Ports USB PD Charger LED LIGHT 8USB-C+4USB-A QC PD Fast Charging Desktop Charging Station for iPhone 17 16 16 Pro 15 14 13 Pro Max for MacBook Pro for Airpods for [[Apple]] Watch] <https://news.banggood.com/u/nrd.php?p=BcA0btvyyw_271560_7298395_1_2624&ems_l=10623686&i=1&d=bWFpbF8yNmN5YmVyMDJfZW1haWw%3D%7CbmV3c2xldHRlcmVtYXJzeXM%3D%7CZThhYTM1ODVjYzY4YmU0NDE%3D%7CNjcxNTAxMjcy%7CQmNBMGJ0dnl5dw%3D%3D%7C&_esuh=_11_b23e268dab769365f6339e9f0517a90adfa545d57b155c5e70eded336b140aa5>`
+
+### Line 175
+
+- terms: ChatGPT, Claude
+- before:
+  `[AI Smart Speaker Robot OverseasVersion ChatGPT/Claude/Gemini 66 Languages Supported Voice Assistant 52MM Speaker 1000mAh Type-C Interactive Companion Educational Toy English Learning Parental Control] <https://news.banggood.com/u/nrd.php?p=BcA0btvyyw_271560_7298395_1_2638&ems_l=10623686&i=1&d=bWFpbF8yNmN5YmVyMDJfZW1haWw%3D%7CbmV3c2xldHRlcmVtYXJzeXM%3D%7CZThhYTM1ODVjYzY4YmU0NDE%3D%7CNjcxNTAxMjg2%7CQmNBMGJ0dnl5dw%3D%3D%7C&_esuh=_11_14e4af6d6e4ba1f6799fcc60a77d90d73c2eec8c4910d3c9e476dbf3291f6473>`
+- after:
+  `[AI Smart Speaker Robot OverseasVersion [[ChatGPT]]/[[Claude]]/Gemini 66 Languages Supported Voice Assistant 52MM Speaker 1000mAh Type-C Interactive Companion Educational Toy English Learning Parental Control] <https://news.banggood.com/u/nrd.php?p=BcA0btvyyw_271560_7298395_1_2638&ems_l=10623686&i=1&d=bWFpbF8yNmN5YmVyMDJfZW1haWw%3D%7CbmV3c2xldHRlcmVtYXJzeXM%3D%7CZThhYTM1ODVjYzY4YmU0NDE%3D%7CNjcxNTAxMjg2%7CQmNBMGJ0dnl5dw%3D%3D%7C&_esuh=_11_14e4af6d6e4ba1f6799fcc60a77d90d73c2eec8c4910d3c9e476dbf3291f6473>`
+
+## `JCH_Inbox/00_INBOX/email_triage/_UNSUBSCRIBE/README.md`
+
+### Line 5
+
+- terms: Dobby
+- before:
+  `Dobby les détecte automatiquement (≤ 30 min), extrait le lien de désabonnement, et te demande validation (notification ntfy). Après ton « go », il :`
+- after:
+  `[[Dobby]] les détecte automatiquement (≤ 30 min), extrait le lien de désabonnement, et te demande validation (notification ntfy). Après ton « go », il :`
 
 ## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-07-03_dobby_analyse-threads-memory-system.md`
 
@@ -939,6 +1235,364 @@ status: proposal
 - after:
   `| [[Claude]] Code — commandes /goal et /loop | Documentation [[Claude]] Code | ✅ Confirmé |`
 
+## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-10-22_dobby_veille-potentialites.md`
+
+### Line 2
+
+- terms: Dobby
+- before:
+  `> 2026-10-22 · Dobby 🦉 · source : veille web (MCP, mémoire agent, orchestration, observabilité)`
+- after:
+  `> 2026-10-22 · [[Dobby]] 🦉 · source : veille web (MCP, mémoire agent, orchestration, observabilité)`
+
+### Line 8
+
+- terms: Dobby
+- before:
+  `| Orchestration | Dobby + 31 spécialistes, `team.db`, sub-agents |`
+- after:
+  `| Orchestration | [[Dobby]] + 31 spécialistes, `team.db`, sub-agents |`
+
+### Line 13
+
+- terms: Graphify
+- before:
+  `| Graphe | graphify (25 685 nœuds) |`
+- after:
+  `| Graphe | [[Graphify]] (25 685 nœuds) |`
+
+### Line 34
+
+- terms: Jade
+- before:
+  `- 50 à 100 questions réelles sur notre corpus (ex. « quel modèle pour la traduction Jade ? »,`
+- after:
+  `- 50 à 100 questions réelles sur notre corpus (ex. « quel modèle pour la traduction [[Jade]] ? »,`
+
+### Line 62
+
+- terms: Git
+- before:
+  `3. **Principe de moindre privilège** : les serveurs d'écriture (git, filesystem, plane) en`
+- after:
+  `3. **Principe de moindre privilège** : les serveurs d'écriture ([[Git]], filesystem, plane) en`
+
+### Line 98
+
+- terms: LoRa
+- before:
+  `(Hermes, OpenClaw, Letta) ou pour l'entraînement LoRA M1.`
+- after:
+  `(Hermes, OpenClaw, Letta) ou pour l'entraînement [[LoRa]] M1.`
+
+## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_mobile_optimisation-tokens-et-installation.md`
+
+### Line 1
+
+- terms: Dobby
+- before:
+  `# Dobby mobile — optimisation des tokens et procédure d’installation`
+- after:
+  `# [[Dobby]] mobile — optimisation des tokens et procédure d’installation`
+
+### Line 3
+
+- terms: Dobby
+- before:
+  `> 2026-11-30 · Dobby · Projet `01_AI_IT_TOOLS``
+- after:
+  `> 2026-11-30 · [[Dobby]] · Projet `01_AI_IT_TOOLS``
+
+### Line 9
+
+- terms: Dobby
+- before:
+  `L’objectif est de dialoguer avec Dobby depuis un iPhone ou un iPad, hors du bureau, avec :`
+- after:
+  `L’objectif est de dialoguer avec [[Dobby]] depuis un iPhone ou un iPad, hors du bureau, avec :`
+
+### Line 34
+
+- terms: Dobby
+- before:
+  `Kiro de Renaud Dékode n’est pas retenu pour ce besoin : sa version documentée fonctionne dans un navigateur et ne fournit pas nativement l’agent Dobby distant, son espace de travail ou CarPlay.`
+- after:
+  `Kiro de Renaud Dékode n’est pas retenu pour ce besoin : sa version documentée fonctionne dans un navigateur et ne fournit pas nativement l’agent [[Dobby]] distant, son espace de travail ou CarPlay.`
+
+### Line 128
+
+- terms: Tailscale
+- before:
+  `| Exécution et fichiers conservés sur le M5 | Le M5 doit être allumé, non en veille et joignable | Surveiller Tailscale, la veille et la disponibilité du service |`
+- after:
+  `| Exécution et fichiers conservés sur le M5 | Le M5 doit être allumé, non en veille et joignable | Surveiller [[Tailscale]], la veille et la disponibilité du service |`
+
+### Line 129
+
+- terms: Tailscale
+- before:
+  `| Accès distant sans exposition publique | Une mauvaise configuration réseau ou d’authentification créerait un risque | Appairage, accès limité à Tailscale et lecture seule au premier pilote |`
+- after:
+  `| Accès distant sans exposition publique | Une mauvaise configuration réseau ou d’authentification créerait un risque | Appairage, accès limité à [[Tailscale]] et lecture seule au premier pilote |`
+
+### Line 131
+
+- terms: Dobby
+- before:
+  `| Siri permet un déclenchement vocal simple | La passerelle Dobby sécurisée n’existe pas encore et le dialogue reste tour par tour | Développement limité puis test dans le véhicule à l’arrêt |`
+- after:
+  `| Siri permet un déclenchement vocal simple | La passerelle [[Dobby]] sécurisée n’existe pas encore et le dialogue reste tour par tour | Développement limité puis test dans le véhicule à l’arrêt |`
+
+### Line 140
+
+- terms: Tailscale
+- before:
+  `- Tailscale actif ;`
+- after:
+  `- [[Tailscale]] actif ;`
+
+### Line 148
+
+- terms: Tailscale
+- before:
+  `- Tailscale installé et connecté ;`
+- after:
+  `- [[Tailscale]] installé et connecté ;`
+
+### Line 152
+
+- terms: Tailscale
+- before:
+  `L’appairage initial de Cherry Studio doit être réalisé sur le même réseau local que le M5. Le fonctionnement ultérieur via Tailscale devra être testé réellement.`
+- after:
+  `L’appairage initial de Cherry Studio doit être réalisé sur le même réseau local que le M5. Le fonctionnement ultérieur via [[Tailscale]] devra être testé réellement.`
+
+### Line 213
+
+- terms: Tailscale
+- before:
+  `1. Vérifier que Tailscale est actif sur le M5 et l’iPhone.`
+- after:
+  `1. Vérifier que [[Tailscale]] est actif sur le M5 et l’iPhone.`
+
+### Line 217
+
+- terms: Tailscale
+- before:
+  `5. Répéter le test sur l’iPad après avoir reconnecté Tailscale.`
+- after:
+  `5. Répéter le test sur l’iPad après avoir reconnecté [[Tailscale]].`
+
+### Line 236
+
+- terms: Dobby
+- before:
+  `Cette phase est **à développer** : la passerelle Dobby authentifiée n’existe pas encore.`
+- after:
+  `Cette phase est **à développer** : la passerelle [[Dobby]] authentifiée n’existe pas encore.`
+
+### Line 238
+
+- terms: Tailscale
+- before:
+  `1. Créer un service sur le M5, joignable uniquement via Tailscale.`
+- after:
+  `1. Créer un service sur le M5, joignable uniquement via [[Tailscale]].`
+
+### Line 240
+
+- terms: Dobby
+- before:
+  `3. Relier ce service à une session Dobby utilisant le bootstrap complet.`
+- after:
+  `3. Relier ce service à une session [[Dobby]] utilisant le bootstrap complet.`
+
+### Line 243
+
+- terms: Dobby
+- before:
+  `6. Tester « Dis Siri, Dobby » sur l’iPhone, puis avec les commandes vocales du véhicule à l’arrêt.`
+- after:
+  `6. Tester « Dis Siri, [[Dobby]] » sur l’iPhone, puis avec les commandes vocales du véhicule à l’arrêt.`
+
+### Line 244
+
+- terms: Dobby
+- before:
+  `7. Commencer par un dialogue tour par tour ; ne pas promettre l’écoute continue ou l’interruption naturelle de Dobby.`
+- after:
+  `7. Commencer par un dialogue tour par tour ; ne pas promettre l’écoute continue ou l’interruption naturelle de [[Dobby]].`
+
+### Line 248
+
+- terms: Apple
+- before:
+  `Une future application CarPlay conversationnelle native nécessiterait iOS 26.4 ou ultérieur et l’autorisation Apple correspondante. Elle n’est pas nécessaire pour le premier pilote.`
+- after:
+  `Une future application CarPlay conversationnelle native nécessiterait iOS 26.4 ou ultérieur et l’autorisation [[Apple]] correspondante. Elle n’est pas nécessaire pour le premier pilote.`
+
+### Line 256
+
+- terms: Dobby
+- before:
+  `- Dobby donne les projets actifs et l’inbox après lecture des fichiers courants ;`
+- after:
+  `- [[Dobby]] donne les projets actifs et l’inbox après lecture des fichiers courants ;`
+
+### Line 260
+
+- terms: Tailscale
+- before:
+  `- une demande distante aboutit en 4G/5G avec Tailscale ;`
+- after:
+  `- une demande distante aboutit en 4G/5G avec [[Tailscale]] ;`
+
+### Line 295
+
+- terms: Tailscale
+- before:
+  `- Test Tailscale hors du bureau : à réaliser.`
+- after:
+  `- Test [[Tailscale]] hors du bureau : à réaliser.`
+
+## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/2026-11-30_dobby_pocket-launcher-apports-installation.md`
+
+### Line 1
+
+- terms: Dobby
+- before:
+  `# Dobby Pocket & mobile — apports, défauts et procédure d'installation`
+- after:
+  `# [[Dobby]] Pocket & mobile — apports, défauts et procédure d'installation`
+
+### Line 3
+
+- terms: Dobby
+- before:
+  `> 2026-11-30 · Dobby · Projet `01_AI_IT_TOOLS``
+- after:
+  `> 2026-11-30 · [[Dobby]] · Projet `01_AI_IT_TOOLS``
+
+### Line 15
+
+- terms: Dobby
+- before:
+  `Dialoguer avec Dobby hors du bureau (iPhone / iPad), en voix mains-libres (CarPlay), avec un`
+- after:
+  `Dialoguer avec [[Dobby]] hors du bureau (iPhone / iPad), en voix mains-libres (CarPlay), avec un`
+
+### Line 16
+
+- terms: Dobby
+- before:
+  `bootstrap complet, en maîtrisant coût et latence. Réponse de cette session : Dobby est **texte`
+- after:
+  `bootstrap complet, en maîtrisant coût et latence. Réponse de cette session : [[Dobby]] est **texte`
+
+### Line 24
+
+- terms: Dobby
+- before:
+  `| Prompt mobile (voix) | `JCH_Inbox/99_SYSTEM/dobby-mobile-prompt.md` | Dobby conversationnel, sans workspace, optimisé voix |`
+- after:
+  `| Prompt mobile (voix) | `JCH_Inbox/99_SYSTEM/dobby-mobile-prompt.md` | [[Dobby]] conversationnel, sans workspace, optimisé voix |`
+
+### Line 25
+
+- terms: Dobby
+- before:
+  `| Prompt pocket (terminal) | `JCH_Inbox/99_SYSTEM/dobby-pocket-prompt.md` | Dobby léger, outils disponibles, contexte réduit |`
+- after:
+  `| Prompt pocket (terminal) | `JCH_Inbox/99_SYSTEM/dobby-pocket-prompt.md` | [[Dobby]] léger, outils disponibles, contexte réduit |`
+
+### Line 38
+
+- terms: Dobby
+- before:
+  `- **Dobby hors bureau** : un seul condensé (~10 Ko) porte l'identité, les règles absolues, le`
+- after:
+  `- **[[Dobby]] hors bureau** : un seul condensé (~10 Ko) porte l'identité, les règles absolues, le`
+
+### Line 42
+
+- terms: Dobby
+- before:
+  `- **Lancement léger** : `./bin/dobby.sh --pocket` démarre Dobby sans régénérer le bootstrap`
+- after:
+  `- **Lancement léger** : `./bin/dobby.sh --pocket` démarre [[Dobby]] sans régénérer le bootstrap`
+
+### Line 51
+
+- terms: Apple
+- before:
+  `- **CarPlay verrouillé sur Siri** : Apple n'a pas encore ouvert CarPlay aux IA vocales tierces.`
+- after:
+  `- **CarPlay verrouillé sur Siri** : [[Apple]] n'a pas encore ouvert CarPlay aux IA vocales tierces.`
+
+### Line 57
+
+- terms: Dobby
+- before:
+  `  fichiers — Dobby « de poche » conseille et prépare, il n'opère pas.`
+- after:
+  `  fichiers — [[Dobby]] « de poche » conseille et prépare, il n'opère pas.`
+
+### Line 90
+
+- terms: Dobby
+- before:
+  `   - **Cherry Studio mobile** (TestFlight officiel) : créer un agent « Dobby ».`
+- after:
+  `   - **Cherry Studio mobile** (TestFlight officiel) : créer un agent « [[Dobby]] ».`
+
+### Line 97
+
+- terms: Dobby
+- before:
+  `4. Tester une dictée ; vérifier que Dobby répond par « JC, » et reste concis.`
+- after:
+  `4. Tester une dictée ; vérifier que [[Dobby]] répond par « JC, » et reste concis.`
+
+### Line 103
+
+- terms: Dobby
+- before:
+  `1. Créer un raccourci Siri « Dobby » : action « Dicter du texte » → action « Récupérer le contenu`
+- after:
+  `1. Créer un raccourci Siri « [[Dobby]] » : action « Dicter du texte » → action « Récupérer le contenu`
+
+### Line 107
+
+- terms: Dobby
+- before:
+  `3. Activer « Hey Siri » + autoriser le raccourci en CarPlay (bouton volant → « Dis Siri, Dobby… »).`
+- after:
+  `3. Activer « Hey Siri » + autoriser le raccourci en CarPlay (bouton volant → « Dis Siri, [[Dobby]]… »).`
+
+### Line 123
+
+- terms: Dobby
+- before:
+  `  tel quel en voix ; pas besoin d'un modèle audio séparé pour « être Dobby ».`
+- after:
+  `  tel quel en voix ; pas besoin d'un modèle audio séparé pour « être [[Dobby]] ».`
+
+### Line 127
+
+- terms: Apple
+- before:
+  `- **CarPlay = Siri-only tant qu'Apple n'ouvre pas CarPlay aux IA tierces** (annoncé, pas livré).`
+- after:
+  `- **CarPlay = Siri-only tant qu'[[Apple]] n'ouvre pas CarPlay aux IA tierces** (annoncé, pas livré).`
+
+### Line 129
+
+- terms: Dobby
+- before:
+  `*Document généré par Dobby 🦉 — 2026-11-30.*`
+- after:
+  `*Document généré par [[Dobby]] 🦉 — 2026-11-30.*`
+
 ## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/99_INBOX_NOTES/2026-05-18_1_npm_easiest_if_you_already_use_Node_The_package_downloads.md`
 
 ### Line 3
@@ -1233,6 +1887,442 @@ status: proposal
 - after:
   `Pour démarrer au plus vite dès aujourd'hui, préférez-vous que je vous aide à **rédiger le prompt exact et parfait pour [[ChatGPT]]/[[Claude]]** adapté à vos habitudes, ou souhaitez-vous des détails sur les tarifs des **plateformes pros comme PartsBox** ?  `
 
+## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/99_REFERENCES/2026-11-16_transcript-le-harnais-ce-qui-transforme-un-modele-en-agent.md`
+
+### Line 979
+
+- terms: Trace
+- before:
+  `[18:43] tourne en rond sur la même action a souvent dans son historique la trace de`
+- after:
+  `[18:43] tourne en rond sur la même action a souvent dans son historique la [[Trace]] de`
+
+### Line 980
+
+- terms: Trace
+- before:
+  `[18:46] souvent dans son historique la trace de`
+- after:
+  `[18:46] souvent dans son historique la [[Trace]] de`
+
+### Line 981
+
+- terms: Trace
+- before:
+  `[18:46] souvent dans son historique la trace de tentatives précédentes qui ressemblent`
+- after:
+  `[18:46] souvent dans son historique la [[Trace]] de tentatives précédentes qui ressemblent`
+
+## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/99_REFERENCES/2026-12-03_transcript-comment-chatgpt-dots-peut-changer-votre-vie-en-1.md`
+
+### Line 1
+
+- terms: ChatGPT
+- before:
+  `# Transcript — « Comment ChatGPT Dots peut changer votre vie en 11min ? »`
+- after:
+  `# Transcript — « Comment [[ChatGPT]] Dots peut changer votre vie en 11min ? »`
+
+### Line 12
+
+- terms: ChatGPT
+- before:
+  `[00:02] OpenAI vient de rendre ChatGPT Dots`
+- after:
+  `[00:02] OpenAI vient de rendre [[ChatGPT]] Dots`
+
+### Line 13
+
+- terms: ChatGPT
+- before:
+  `[00:02] OpenAI vient de rendre ChatGPT Dots disponible en France et si vous`
+- after:
+  `[00:02] OpenAI vient de rendre [[ChatGPT]] Dots disponible en France et si vous`
+
+### Line 39
+
+- terms: ChatGPT, Claude
+- before:
+  `[00:26] principale différence avec une IA classique comme ChatGPT ou Claude, c'est`
+- after:
+  `[00:26] principale différence avec une IA classique comme [[ChatGPT]] ou [[Claude]], c'est`
+
+### Line 40
+
+- terms: ChatGPT, Claude
+- before:
+  `[00:28] classique comme ChatGPT ou Claude, c'est`
+- after:
+  `[00:28] classique comme [[ChatGPT]] ou [[Claude]], c'est`
+
+### Line 41
+
+- terms: ChatGPT, Claude
+- before:
+  `[00:28] classique comme ChatGPT ou Claude, c'est la proactivité. En fait, votre agent IA`
+- after:
+  `[00:28] classique comme [[ChatGPT]] ou [[Claude]], c'est la proactivité. En fait, votre agent IA`
+
+### Line 109
+
+- terms: ChatGPT
+- before:
+  `[01:30] client; et bien, vous allez utiliser ChatGPT classique pour préparer l'appel`
+- after:
+  `[01:30] client; et bien, vous allez utiliser [[ChatGPT]] classique pour préparer l'appel`
+
+### Line 110
+
+- terms: ChatGPT
+- before:
+  `[01:31] ChatGPT classique pour préparer l'appel`
+- after:
+  `[01:31] [[ChatGPT]] classique pour préparer l'appel`
+
+### Line 111
+
+- terms: ChatGPT
+- before:
+  `[01:31] ChatGPT classique pour préparer l'appel et. Donc, vous allez lui demander de`
+- after:
+  `[01:31] [[ChatGPT]] classique pour préparer l'appel et. Donc, vous allez lui demander de`
+
+### Line 123
+
+- terms: ChatGPT
+- before:
+  `[01:40] l'appel», et cetera. Donc vous allez solliciter ChatGPT pour réfléchir en`
+- after:
+  `[01:40] l'appel», et cetera. Donc vous allez solliciter [[ChatGPT]] pour réfléchir en`
+
+### Line 124
+
+- terms: ChatGPT
+- before:
+  `[01:42] solliciter ChatGPT pour réfléchir en`
+- after:
+  `[01:42] solliciter [[ChatGPT]] pour réfléchir en`
+
+### Line 125
+
+- terms: ChatGPT
+- before:
+  `[01:42] solliciter ChatGPT pour réfléchir en amont de l'appel et si dans une semaine`
+- after:
+  `[01:42] solliciter [[ChatGPT]] pour réfléchir en amont de l'appel et si dans une semaine`
+
+### Line 131
+
+- terms: ChatGPT
+- before:
+  `[01:47] avec Marc, et bien vous allez devoir reposer les mêmes questions à ChatGPT.`
+- after:
+  `[01:47] avec Marc, et bien vous allez devoir reposer les mêmes questions à [[ChatGPT]].`
+
+### Line 132
+
+- terms: ChatGPT
+- before:
+  `[01:49] reposer les mêmes questions à ChatGPT.`
+- after:
+  `[01:49] reposer les mêmes questions à [[ChatGPT]].`
+
+### Line 133
+
+- terms: ChatGPT
+- before:
+  `[01:49] reposer les mêmes questions à ChatGPT. Avec un agent IA, il va pouvoir accéder`
+- after:
+  `[01:49] reposer les mêmes questions à [[ChatGPT]]. Avec un agent IA, il va pouvoir accéder`
+
+### Line 189
+
+- terms: Claude
+- before:
+  `[02:37] différence, c'est le système de mémoire. En fait, Chat GPT ou Claude quand vous`
+- after:
+  `[02:37] différence, c'est le système de mémoire. En fait, Chat GPT ou [[Claude]] quand vous`
+
+### Line 190
+
+- terms: Claude
+- before:
+  `[02:39] En fait, Chat GPT ou Claude quand vous`
+- after:
+  `[02:39] En fait, Chat GPT ou [[Claude]] quand vous`
+
+### Line 191
+
+- terms: Claude
+- before:
+  `[02:39] En fait, Chat GPT ou Claude quand vous l'utilisez, il y a déjà une mémoire qui`
+- after:
+  `[02:39] En fait, Chat GPT ou [[Claude]] quand vous l'utilisez, il y a déjà une mémoire qui`
+
+### Line 295
+
+- terms: ChatGPT
+- before:
+  `[04:08] notre agent IA. Pour cela, vous allez sur chatgpt.com/dots`
+- after:
+  `[04:08] notre agent IA. Pour cela, vous allez sur [[ChatGPT]].com/dots`
+
+### Line 296
+
+- terms: ChatGPT
+- before:
+  `[04:10] sur chatgpt.com/dots`
+- after:
+  `[04:10] sur [[ChatGPT]].com/dots`
+
+### Line 297
+
+- terms: ChatGPT
+- before:
+  `[04:10] sur chatgpt.com/dots et vous pouvez euh le configurer ici. Ça`
+- after:
+  `[04:10] sur [[ChatGPT]].com/dots et vous pouvez euh le configurer ici. Ça`
+
+### Line 325
+
+- terms: ChatGPT
+- before:
+  `[04:31] jour. Et ensuite, dans le menu de ChatGPT, vous aurez un nouvel onglet`
+- after:
+  `[04:31] jour. Et ensuite, dans le menu de [[ChatGPT]], vous aurez un nouvel onglet`
+
+### Line 326
+
+- terms: ChatGPT
+- before:
+  `[04:32] ChatGPT, vous aurez un nouvel onglet`
+- after:
+  `[04:32] [[ChatGPT]], vous aurez un nouvel onglet`
+
+### Line 327
+
+- terms: ChatGPT
+- before:
+  `[04:32] ChatGPT, vous aurez un nouvel onglet dots que vous pourrez configurer sur`
+- after:
+  `[04:32] [[ChatGPT]], vous aurez un nouvel onglet dots que vous pourrez configurer sur`
+
+### Line 343
+
+- terms: ChatGPT
+- before:
+  `[04:47] aux outils qui sont déjà connectés à ChatGPT. Donc moi, ces outils sont déjà`
+- after:
+  `[04:47] aux outils qui sont déjà connectés à [[ChatGPT]]. Donc moi, ces outils sont déjà`
+
+### Line 344
+
+- terms: ChatGPT
+- before:
+  `[04:49] ChatGPT. Donc moi, ces outils sont déjà`
+- after:
+  `[04:49] [[ChatGPT]]. Donc moi, ces outils sont déjà`
+
+### Line 345
+
+- terms: ChatGPT
+- before:
+  `[04:49] ChatGPT. Donc moi, ces outils sont déjà connectés de mon côté. Vous, si c'est`
+- after:
+  `[04:49] [[ChatGPT]]. Donc moi, ces outils sont déjà connectés de mon côté. Vous, si c'est`
+
+### Line 385
+
+- terms: Claude, Codex
+- before:
+  `[05:24] 24, 7 jours sur 7. Donc contrairement à Claude Code par exemple ou Codex où il`
+- after:
+  `[05:24] 24, 7 jours sur 7. Donc contrairement à [[Claude]] Code par exemple ou [[Codex]] où il`
+
+### Line 386
+
+- terms: Claude, Codex
+- before:
+  `[05:25] Claude Code par exemple ou Codex où il`
+- after:
+  `[05:25] [[Claude]] Code par exemple ou [[Codex]] où il`
+
+### Line 387
+
+- terms: Claude, Codex
+- before:
+  `[05:25] Claude Code par exemple ou Codex où il fallait que votre ordinateur soit allumé`
+- after:
+  `[05:25] [[Claude]] Code par exemple ou [[Codex]] où il fallait que votre ordinateur soit allumé`
+
+### Line 409
+
+- terms: ChatGPT
+- before:
+  `[05:43] ordinateur local et du coup, il faudra l'application ChatGPT. Moi, je vais pas`
+- after:
+  `[05:43] ordinateur local et du coup, il faudra l'application [[ChatGPT]]. Moi, je vais pas`
+
+### Line 410
+
+- terms: ChatGPT
+- before:
+  `[05:44] l'application ChatGPT. Moi, je vais pas`
+- after:
+  `[05:44] l'application [[ChatGPT]]. Moi, je vais pas`
+
+### Line 411
+
+- terms: ChatGPT
+- before:
+  `[05:44] l'application ChatGPT. Moi, je vais pas le faire par mesure de sécurité. Là, je`
+- after:
+  `[05:44] l'application [[ChatGPT]]. Moi, je vais pas le faire par mesure de sécurité. Là, je`
+
+### Line 459
+
+- terms: ChatGPT
+- before:
+  `[06:22] réalité, c'est un peu comme le mode vocal sur ChatGPT classique,`
+- after:
+  `[06:22] réalité, c'est un peu comme le mode vocal sur [[ChatGPT]] classique,`
+
+### Line 460
+
+- terms: ChatGPT
+- before:
+  `[06:23] vocal sur ChatGPT classique,`
+- after:
+  `[06:23] vocal sur [[ChatGPT]] classique,`
+
+### Line 461
+
+- terms: ChatGPT
+- before:
+  `[06:23] vocal sur ChatGPT classique, c'est-à-dire que on peut parler avec`
+- after:
+  `[06:23] vocal sur [[ChatGPT]] classique, c'est-à-dire que on peut parler avec`
+
+### Line 563
+
+- terms: Claude
+- before:
+  `[07:45] newsletter, j'ai comparé Gemini 4 Neon avec Claude Opus 5.5 ou encore, j'ai`
+- after:
+  `[07:45] newsletter, j'ai comparé Gemini 4 Neon avec [[Claude]] Opus 5.5 ou encore, j'ai`
+
+### Line 564
+
+- terms: Claude
+- before:
+  `[07:47] avec Claude Opus 5.5 ou encore, j'ai`
+- after:
+  `[07:47] avec [[Claude]] Opus 5.5 ou encore, j'ai`
+
+### Line 565
+
+- terms: Claude
+- before:
+  `[07:47] avec Claude Opus 5.5 ou encore, j'ai répondu à la question est-ce que l'IA`
+- after:
+  `[07:47] avec [[Claude]] Opus 5.5 ou encore, j'ai répondu à la question est-ce que l'IA`
+
+### Line 617
+
+- terms: ChatGPT
+- before:
+  `[08:30] prises de notes là-dessus, Vercel si vous voulez que ChatGPT puisse mettre en`
+- after:
+  `[08:30] prises de notes là-dessus, Vercel si vous voulez que [[ChatGPT]] puisse mettre en`
+
+### Line 618
+
+- terms: ChatGPT
+- before:
+  `[08:32] vous voulez que ChatGPT puisse mettre en`
+- after:
+  `[08:32] vous voulez que [[ChatGPT]] puisse mettre en`
+
+### Line 619
+
+- terms: ChatGPT
+- before:
+  `[08:32] vous voulez que ChatGPT puisse mettre en ligne des sites qui ont été vibe codés.`
+- after:
+  `[08:32] vous voulez que [[ChatGPT]] puisse mettre en ligne des sites qui ont été vibe codés.`
+
+### Line 725
+
+- terms: ChatGPT
+- before:
+  `[10:00] utilise vos données et les données de ChatGPT Dots pour l'entraînement des IA.`
+- after:
+  `[10:00] utilise vos données et les données de [[ChatGPT]] Dots pour l'entraînement des IA.`
+
+### Line 726
+
+- terms: ChatGPT
+- before:
+  `[10:02] ChatGPT Dots pour l'entraînement des IA.`
+- after:
+  `[10:02] [[ChatGPT]] Dots pour l'entraînement des IA.`
+
+### Line 727
+
+- terms: ChatGPT
+- before:
+  `[10:02] ChatGPT Dots pour l'entraînement des IA. Donc pour éviter que des données`
+- after:
+  `[10:02] [[ChatGPT]] Dots pour l'entraînement des IA. Donc pour éviter que des données`
+
+### Line 795
+
+- terms: ChatGPT
+- before:
+  `[10:59] aux agents IA Dots, mais si vous voulez utiliser ChatGPT pour créer cette fois`
+- after:
+  `[10:59] aux agents IA Dots, mais si vous voulez utiliser [[ChatGPT]] pour créer cette fois`
+
+### Line 796
+
+- terms: ChatGPT
+- before:
+  `[11:01] utiliser ChatGPT pour créer cette fois`
+- after:
+  `[11:01] utiliser [[ChatGPT]] pour créer cette fois`
+
+### Line 797
+
+- terms: ChatGPT
+- before:
+  `[11:01] utiliser ChatGPT pour créer cette fois des fichiers, des livrables, pour`
+- after:
+  `[11:01] utiliser [[ChatGPT]] pour créer cette fois des fichiers, des livrables, pour`
+
+### Line 801
+
+- terms: ChatGPT
+- before:
+  `[11:04] produire des choses, et bien il faut que vous testiez ChatGPT Work et dans cette`
+- after:
+  `[11:04] produire des choses, et bien il faut que vous testiez [[ChatGPT]] Work et dans cette`
+
+### Line 802
+
+- terms: ChatGPT
+- before:
+  `[11:06] vous testiez ChatGPT Work et dans cette`
+- after:
+  `[11:06] vous testiez [[ChatGPT]] Work et dans cette`
+
+### Line 803
+
+- terms: ChatGPT
+- before:
+  `[11:06] vous testiez ChatGPT Work et dans cette vidéo, je vous montre des exemples`
+- after:
+  `[11:06] vous testiez [[ChatGPT]] Work et dans cette vidéo, je vous montre des exemples`
+
 ## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/99_REFERENCES/Prompt_Dobby_PKA_JCH_Master_Architecture.md`
 
 ### Line 5
@@ -1339,686 +2429,52 @@ status: proposal
 - after:
   `- [[Obsidian]]`
 
-## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/INDEX.md`
+## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/99_REFERENCES/amazon-ergo_2026-12-03/2026-12-03_transcript-jeff-bezos-offre-une-ia-geante-amazon-ergo.md`
 
-### Line 14
+### Line 461
 
-- terms: Obsidian
+- terms: Nova
 - before:
-  `| `knowledge-graph/` | Projet wikilinks Obsidian : gouvernance, roadmap, dry-runs |`
+  `[08:46] terrain. Ses propres modèles, la gamme Nova, n'ont jamais inquiété ni OpenAI,`
 - after:
-  `| `knowledge-graph/` | Projet wikilinks [[Obsidian]] : gouvernance, roadmap, dry-runs |`
+  `[08:46] terrain. Ses propres modèles, la gamme [[Nova]], n'ont jamais inquiété ni OpenAI,`
 
-## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/executive-summary.md`
+### Line 462
 
-### Line 4
-
-- terms: Dobby
+- terms: Nova
 - before:
-  `> Généré le 2026-07-03 par Dobby 🦉. Version 1.0.`
+  `[08:48] Nova, n'ont jamais inquiété ni OpenAI,`
 - after:
-  `> Généré le 2026-07-03 par [[Dobby]] 🦉. Version 1.0.`
+  `[08:48] [[Nova]], n'ont jamais inquiété ni OpenAI,`
 
-### Line 24
+### Line 463
 
-- terms: Dobby
+- terms: Nova
 - before:
-  `| **Dobby 🦉** | Orchestrateur central — route les demandes vers 30 spécialistes |`
+  `[08:48] Nova, n'ont jamais inquiété ni OpenAI, ni Anthropic, ni Google. Ce qu'Amazon`
 - after:
-  `| **[[Dobby]] 🦉** | Orchestrateur central — route les demandes vers 30 spécialistes |`
+  `[08:48] [[Nova]], n'ont jamais inquiété ni OpenAI, ni Anthropic, ni Google. Ce qu'Amazon`
 
-### Line 25
-
-- terms: SQLite
-- before:
-  `| **team.db** (SQLite) | Base de données relationnelle — membres, mémoire, skills, décisions |`
-- after:
-  `| **team.db** ([[SQLite]]) | Base de données relationnelle — membres, mémoire, skills, décisions |`
-
-### Line 28
+### Line 665
 
 - terms: Claude
 - before:
-  `| **Hub OpenRouter** | Accès unifié à 5 modèles (DeepSeek, Claude, Gemini, Qwen, Kimi) |`
+  `[12:39] partenaires. Traduction, demain c'est peut-être Claude qui tournera à 2000`
 - after:
-  `| **Hub OpenRouter** | Accès unifié à 5 modèles (DeepSeek, [[Claude]], Gemini, Qwen, Kimi) |`
+  `[12:39] partenaires. Traduction, demain c'est peut-être [[Claude]] qui tournera à 2000`
 
-### Line 29
-
-- terms: Graphify
-- before:
-  `| **Graphify** | Knowledge graph extraction automatique |`
-- after:
-  `| **[[Graphify]]** | Knowledge graph extraction automatique |`
-
-### Line 31
-
-- terms: Obsidian
-- before:
-  `| **Obsidian Vault** | Wiki interlinké — navigation knowledge graph |`
-- after:
-  `| **[[Obsidian]] Vault** | Wiki interlinké — navigation knowledge graph |`
-
-### Line 56
+### Line 666
 
 - terms: Claude
 - before:
-  `| Claude | Code review, documents longs |`
+  `[12:41] peut-être Claude qui tournera à 2000`
 - after:
-  `| [[Claude]] | Code review, documents longs |`
+  `[12:41] peut-être [[Claude]] qui tournera à 2000`
 
-### Line 58
-
-- terms: Python
-- before:
-  `| Qwen | Code, scripts Python |`
-- after:
-  `| Qwen | Code, scripts [[Python]] |`
-
-## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation/AI_Data_Governance.md`
-
-### Line 102
-
-- terms: Docker
-- before:
-  `### 5.3 Docker et ports`
-- after:
-  `### 5.3 [[Docker]] et ports`
-
-### Line 104
-
-- terms: Docker
-- before:
-  `Docker est autorisé pour les services déjà existants, notamment Plane, mais ne valide pas l'ajout d'une nouvelle stack.`
-- after:
-  `[[Docker]] est autorisé pour les services déjà existants, notamment Plane, mais ne valide pas l'ajout d'une nouvelle stack.`
-
-### Line 111
-
-- terms: n8n, Qdrant, Redis, PostgreSQL
-- before:
-  `- aucune nouvelle brique Hermes/n8n/Qdrant/Redis/PostgreSQL hors Plane sans phase technique validée.`
-- after:
-  `- aucune nouvelle brique Hermes/[[n8n]]/[[Qdrant]]/[[Redis]]/[[PostgreSQL]] hors Plane sans phase technique validée.`
-
-### Line 147
-
-- terms: Docker
-- before:
-  `- lancement de Docker/stack nouvelle ;`
-- after:
-  `- lancement de [[Docker]]/stack nouvelle ;`
-
-## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation/AI_Runtime_Audit.md`
-
-### Line 52
-
-- terms: Docker
-- before:
-  `5. Plane tourne via Docker et expose `8088` et `4443` sur toutes les interfaces (`0.0.0.0`), ce qui contredit la préférence sécurité "local-only" sauf validation explicite.`
-- after:
-  `5. Plane tourne via [[Docker]] et expose `8088` et `4443` sur toutes les interfaces (`0.0.0.0`), ce qui contredit la préférence sécurité "local-only" sauf validation explicite.`
-
-### Line 91
-
-- terms: Docker, Docker
-- before:
-  `| 1299 | Docker Desktop | Support Plane / Docker | Actif |`
-- after:
-  `| 1299 | [[Docker]] Desktop | Support Plane / [[Docker]] | Actif |`
-
-### Line 103
-
-- terms: Docker
-- before:
-  `| 8088 | `0.0.0.0` / IPv6 | Plane proxy Docker | À risque si non validé |`
-- after:
-  `| 8088 | `0.0.0.0` / IPv6 | Plane proxy [[Docker]] | À risque si non validé |`
-
-### Line 104
-
-- terms: Docker
-- before:
-  `| 4443 | `0.0.0.0` / IPv6 | Plane proxy Docker TLS | À risque si non validé |`
-- after:
-  `| 4443 | `0.0.0.0` / IPv6 | Plane proxy [[Docker]] TLS | À risque si non validé |`
-
-### Line 111
-
-- terms: Docker
-- before:
-  `## 5. Docker / Plane`
-- after:
-  `## 5. [[Docker]] / Plane`
-
-### Line 113
-
-- terms: Docker
-- before:
-  `Docker est actif. Plane tourne avec les conteneurs suivants :`
-- after:
-  `[[Docker]] est actif. Plane tourne avec les conteneurs suivants :`
-
-### Line 128
-
-- terms: PostgreSQL, Redis, Docker
-- before:
-  `Observation importante : Plane utilise déjà PostgreSQL, Redis, MinIO et MQ dans Docker. Cela ne doit pas être confondu avec une validation d'infrastructure Hermes. C'est un runtime existant à gouverner, pas une permission d'ajouter une nouvelle stack.`
-- after:
-  `Observation importante : Plane utilise déjà [[PostgreSQL]], [[Redis]], MinIO et MQ dans [[Docker]]. Cela ne doit pas être confondu avec une validation d'infrastructure Hermes. C'est un runtime existant à gouverner, pas une permission d'ajouter une nouvelle stack.`
-
-### Line 203
-
-- terms: n8n, Redis, Qdrant
-- before:
-  `> Ne pas ajouter Hermes, n8n, Redis, Qdrant ou nouvelle orchestration tant que les P0 runtime ne sont pas résolus.`
-- after:
-  `> Ne pas ajouter Hermes, [[n8n]], [[Redis]], [[Qdrant]] ou nouvelle orchestration tant que les P0 runtime ne sont pas résolus.`
-
-## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation/AI_System_Blueprint.md`
-
-### Line 55
-
-- terms: Python
-- before:
-  `- des scripts Python et shell ;`
-- after:
-  `- des scripts [[Python]] et shell ;`
-
-### Line 58
-
-- terms: Tailscale
-- before:
-  `- des connecteurs externes partiels : Dropbox, Gmail, Outlook, Google Calendar, Plane, Telegram, Tailscale ;`
-- after:
-  `- des connecteurs externes partiels : Dropbox, Gmail, Outlook, Google Calendar, Plane, Telegram, [[Tailscale]] ;`
-
-### Line 71
-
-- terms: Python
-- before:
-  `| Scripts automatisés | Python/shell sous `scripts/` et `bin/`. | L1-L2 selon script | Confirmé |`
-- after:
-  `| Scripts automatisés | [[Python]]/shell sous `scripts/` et `bin/`. | L1-L2 selon script | Confirmé |`
-
-### Line 74
+### Line 667
 
 - terms: Claude
 - before:
-  `| Modèles AI | Claude, Ollama, NVIDIA/DeepSeek, OpenAI, Google, autres providers configurés. | Dépend de l'appelant | Confirmé |`
+  `[12:41] peut-être Claude qui tournera à 2000 tokens par seconde sur du matériel`
 - after:
-  `| Modèles AI | [[Claude]], Ollama, NVIDIA/DeepSeek, OpenAI, Google, autres providers configurés. | Dépend de l'appelant | Confirmé |`
-
-### Line 107
-
-- terms: BirdNET
-- before:
-  `| [[Chouette]] | Terrain, caméras, bioacoustique. | L1 | Élevée pour WILDNEXUS | RPi, BirdNET, terrain, matériel | Confirmé |`
-- after:
-  `| [[Chouette]] | Terrain, caméras, bioacoustique. | L1 | Élevée pour WILDNEXUS | RPi, [[BirdNET]], terrain, matériel | Confirmé |`
-
-### Line 121
-
-- terms: Claude
-- before:
-  `| `email_digest.py` | Digest [[email]]. | Claude Haiku configuré pour `email_digest` | Emails / configs | Digest/logs | 09:00, 14:00, 20:00 | L2 | Moyenne | Observé, mais MEMORY indique digest suspendu |`
-- after:
-  `| `email_digest.py` | Digest [[email]]. | [[Claude]] Haiku configuré pour `email_digest` | Emails / configs | Digest/logs | 09:00, 14:00, 20:00 | L2 | Moyenne | Observé, mais MEMORY indique digest suspendu |`
-
-### Line 128
-
-- terms: Claude
-- before:
-  `| Telegram bot | Interface [[Dobby]] Telegram. | Claude Sonnet configuré pour `telegram_bot` | Telegram, contexte [[Dobby]] | Réponses, conversation DB | Potentiellement permanent | L2 | Élevée | Observé |`
-- after:
-  `| Telegram bot | Interface [[Dobby]] Telegram. | [[Claude]] Sonnet configuré pour `telegram_bot` | Telegram, contexte [[Dobby]] | Réponses, conversation DB | Potentiellement permanent | L2 | Élevée | Observé |`
-
-### Line 145
-
-- terms: Codex
-- before:
-  `| Codex session courante | OpenAI | GPT-5 | Confirmé par runtime |`
-- after:
-  `| [[Codex]] session courante | OpenAI | GPT-5 | Confirmé par runtime |`
-
-### Line 172
-
-- terms: Python
-- before:
-  `| `scripts/__pycache__/` | Cache Python. | Bruit documentaire | Confirmé |`
-- after:
-  `| `scripts/__pycache__/` | Cache [[Python]]. | Bruit documentaire | Confirmé |`
-
-### Line 218
-
-- terms: BirdNET
-- before:
-  `| WildNexus bioacoustique | Protocoles RPi/BirdNET, QC audio, terrain. | WILDNEXUS, audio, scripts InsectNet | [[Chouette]], [[Clio]], [[Forge]] | Partiel | Élevée | Confirmé |`
-- after:
-  `| WildNexus bioacoustique | Protocoles RPi/[[BirdNET]], QC audio, terrain. | WILDNEXUS, audio, scripts InsectNet | [[Chouette]], [[Clio]], [[Forge]] | Partiel | Élevée | Confirmé |`
-
-### Line 241
-
-- terms: Claude, Codex
-- before:
-  `| AI tools | Claude, Codex, Gemini, DeepSeek, Ollama, NVIDIA. | Modèle utilisé pas toujours tracé. | Confirmé |`
-- after:
-  `| AI tools | [[Claude]], [[Codex]], Gemini, DeepSeek, Ollama, NVIDIA. | Modèle utilisé pas toujours tracé. | Confirmé |`
-
-### Line 268
-
-- terms: Docker, PostgreSQL, Redis, Qdrant
-- before:
-  `| Surcomplexification précoce | Élevée | Docker/PostgreSQL/Redis/Qdrant/Hermes avant stabilisation | Freeze technique jusqu'à validation blueprint. |`
-- after:
-  `| Surcomplexification précoce | Élevée | [[Docker]]/[[PostgreSQL]]/[[Redis]]/[[Qdrant]]/Hermes avant stabilisation | Freeze technique jusqu'à validation blueprint. |`
-
-### Line 314
-
-- terms: Docker, PostgreSQL, Redis, Qdrant, n8n
-- before:
-  `| Docker/PostgreSQL/Redis/Qdrant/n8n/Hermes | Gelé | Phase technique ultérieure seulement. |`
-- after:
-  `| [[Docker]]/[[PostgreSQL]]/[[Redis]]/[[Qdrant]]/[[n8n]]/Hermes | Gelé | Phase technique ultérieure seulement. |`
-
-### Line 322
-
-- terms: Docker
-- before:
-  `- Docker Desktop pour ce projet ;`
-- after:
-  `- [[Docker]] Desktop pour ce projet ;`
-
-### Line 323
-
-- terms: PostgreSQL
-- before:
-  `- PostgreSQL ;`
-- after:
-  `- [[PostgreSQL]] ;`
-
-### Line 324
-
-- terms: Redis
-- before:
-  `- Redis ;`
-- after:
-  `- [[Redis]] ;`
-
-### Line 325
-
-- terms: Qdrant
-- before:
-  `- Qdrant ;`
-- after:
-  `- [[Qdrant]] ;`
-
-### Line 326
-
-- terms: n8n
-- before:
-  `- n8n ;`
-- after:
-  `- [[n8n]] ;`
-
-## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation/Inbox_Deliverables_PostMigration_Report.md`
-
-### Line 63
-
-- terms: SQLite
-- before:
-  `| Intégrité SQLite | `ok` |`
-- after:
-  `| Intégrité [[SQLite]] | `ok` |`
-
-### Line 119
-
-- terms: SQLite
-- before:
-  `Ne pas inclure les backups SQLite.`
-- after:
-  `Ne pas inclure les backups [[SQLite]].`
-
-## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation/Inbox_Deliverables_PreMigration_Audit.md`
-
-### Line 125
-
-- terms: SQLite
-- before:
-  `Un simple `ALTER TABLE ADD COLUMN` ne suffit pas. Pour autoriser les nouveaux statuts, SQLite nécessite une migration contrôlée par reconstruction de table :`
-- after:
-  `Un simple `ALTER TABLE ADD COLUMN` ne suffit pas. Pour autoriser les nouveaux statuts, [[SQLite]] nécessite une migration contrôlée par reconstruction de table :`
-
-### Line 144
-
-- terms: SQLite
-- before:
-  `3. accepter une reconstruction SQLite de la table `inbox`, pas seulement des `ALTER TABLE`;`
-- after:
-  `3. accepter une reconstruction [[SQLite]] de la table `inbox`, pas seulement des `ALTER TABLE`;`
-
-## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation/Local_Infrastructure_Setup.md`
-
-### Line 30
-
-- terms: Git
-- before:
-  `| Git | `2.50.1 (Apple Git-155)` | `/usr/bin/git` | ✅ Validé |`
-- after:
-  `| [[Git]] | `2.50.1 (Apple Git-155)` | `/usr/bin/git` | ✅ Validé |`
-
-### Line 31
-
-- terms: Python
-- before:
-  `| Python | `3.13.13` | `/Library/Frameworks/Python.framework/Versions/3.13/bin/python3` | ✅ Validé |`
-- after:
-  `| [[Python]] | `3.13.13` | `/Library/Frameworks/Python.framework/Versions/3.13/bin/python3` | ✅ Validé |`
-
-### Line 33
-
-- terms: Docker
-- before:
-  `| Docker CLI | `29.4.3` | `/usr/local/bin/docker` | ✅ Validé |`
-- after:
-  `| [[Docker]] CLI | `29.4.3` | `/usr/local/bin/docker` | ✅ Validé |`
-
-### Line 34
-
-- terms: Docker
-- before:
-  `| Docker Desktop | — | `/Applications/Docker.app` | ✅ Validé |`
-- after:
-  `| [[Docker]] Desktop | — | `/Applications/Docker.app` | ✅ Validé |`
-
-### Line 36
-
-- terms: Tailscale
-- before:
-  `| Tailscale CLI | `1.98.2` | `/usr/local/bin/tailscale` | ✅ Validé (CLI aligné sur app) |`
-- after:
-  `| [[Tailscale]] CLI | `1.98.2` | `/usr/local/bin/tailscale` | ✅ Validé (CLI aligné sur app) |`
-
-### Line 37
-
-- terms: Tailscale
-- before:
-  `| Tailscale app | — | `/Applications/Tailscale.app` | ✅ Validé |`
-- after:
-  `| [[Tailscale]] app | — | `/Applications/Tailscale.app` | ✅ Validé |`
-
-### Line 43
-
-- terms: Tailscale
-- before:
-  `## 2. Réseau Tailscale`
-- after:
-  `## 2. Réseau [[Tailscale]]`
-
-### Line 45
-
-- terms: Tailscale
-- before:
-  `| Nœud | IP Tailscale | IP locale |`
-- after:
-  `| Nœud | IP [[Tailscale]] | IP locale |`
-
-### Line 62
-
-- terms: Docker
-- before:
-  `## 3. Docker — conteneurs actifs`
-- after:
-  `## 3. [[Docker]] — conteneurs actifs`
-
-### Line 67
-
-- terms: Redis
-- before:
-  `| Plane API / web / workers / db / redis / mq / minio | internes | Acceptés comme runtime existant |`
-- after:
-  `| Plane API / web / workers / db / [[Redis]] / mq / minio | internes | Acceptés comme runtime existant |`
-
-### Line 69
-
-- terms: PostgreSQL, Redis
-- before:
-  `**Règle ferme :** les composants internes de Plane (PostgreSQL, Redis) ne doivent pas être réutilisés comme socle Hermes. Toute Phase 4 déploiera ses propres conteneurs isolés.`
-- after:
-  `**Règle ferme :** les composants internes de Plane ([[PostgreSQL]], [[Redis]]) ne doivent pas être réutilisés comme socle Hermes. Toute Phase 4 déploiera ses propres conteneurs isolés.`
-
-### Line 129
-
-- terms: PostgreSQL, Redis, Qdrant, n8n
-- before:
-  `3. Aucune installation de PostgreSQL, Redis, Qdrant, n8n, ni agent persistant nouveau en dehors de la Phase 4 définie.`
-- after:
-  `3. Aucune installation de [[PostgreSQL]], [[Redis]], [[Qdrant]], [[n8n]], ni agent persistant nouveau en dehors de la Phase 4 définie.`
-
-## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation/Persistent_Memory_Architecture.md`
-
-### Line 23
-
-- terms: PostgreSQL, Redis, Qdrant
-- before:
-  `Il évalue PostgreSQL, Redis et Qdrant au regard des besoins réels du système PKA_JCH, et définit l'architecture de mémoire à adopter.`
-- after:
-  `Il évalue [[PostgreSQL]], [[Redis]] et [[Qdrant]] au regard des besoins réels du système PKA_JCH, et définit l'architecture de mémoire à adopter.`
-
-### Line 36
-
-- terms: SQLite
-- before:
-  `| Mémoire relationnelle | `TEAM/team.db` (SQLite) | Actif — source de vérité |`
-- after:
-  `| Mémoire relationnelle | `TEAM/team.db` ([[SQLite]]) | Actif — source de vérité |`
-
-### Line 56
-
-- terms: PostgreSQL
-- before:
-  `### 2.1 PostgreSQL`
-- after:
-  `### 2.1 [[PostgreSQL]]`
-
-### Line 61
-
-- terms: SQLite
-- before:
-  `- `TEAM/team.db` (SQLite) couvre l'intégralité des besoins relationnels actuels.`
-- after:
-  `- `TEAM/team.db` ([[SQLite]]) couvre l'intégralité des besoins relationnels actuels.`
-
-### Line 63
-
-- terms: PostgreSQL, Docker
-- before:
-  `- Plane dispose déjà de son propre PostgreSQL interne Docker — à ne pas réutiliser (règle Phase 1).`
-- after:
-  `- Plane dispose déjà de son propre [[PostgreSQL]] interne [[Docker]] — à ne pas réutiliser (règle Phase 1).`
-
-### Line 67
-
-- terms: SQLite, PostgreSQL, Docker
-- before:
-  `SQLite est suffisant pour la taille et l'usage actuel. PostgreSQL n'apporterait aucun bénéfice concret et ajouterait un conteneur Docker supplémentaire à maintenir.`
-- after:
-  `[[SQLite]] est suffisant pour la taille et l'usage actuel. [[PostgreSQL]] n'apporterait aucun bénéfice concret et ajouterait un conteneur [[Docker]] supplémentaire à maintenir.`
-
-### Line 71
-
-- terms: Redis
-- before:
-  `### 2.2 Redis`
-- after:
-  `### 2.2 [[Redis]]`
-
-### Line 78
-
-- terms: Redis, Docker
-- before:
-  `- Plane dispose déjà de son propre Redis interne Docker — à ne pas réutiliser.`
-- after:
-  `- Plane dispose déjà de son propre [[Redis]] interne [[Docker]] — à ne pas réutiliser.`
-
-### Line 79
-
-- terms: Redis
-- before:
-  `- Le problème que Redis résoudrait n'existe pas encore dans PKA.`
-- after:
-  `- Le problème que [[Redis]] résoudrait n'existe pas encore dans PKA.`
-
-### Line 87
-
-- terms: Qdrant
-- before:
-  `### 2.3 Qdrant (base vectorielle)`
-- after:
-  `### 2.3 [[Qdrant]] (base vectorielle)`
-
-### Line 94
-
-- terms: Qdrant, Docker
-- before:
-  `- Qdrant existe en version légère mono-conteneur Docker.`
-- after:
-  `- [[Qdrant]] existe en version légère mono-conteneur [[Docker]].`
-
-### Line 99
-
-- terms: Qdrant, SQLite
-- before:
-  `Qdrant devient justifié quand `knowledge` dépasse 100 entrées **et** qu'une requête sémantique concrète ne peut pas être satisfaite par SQLite `LIKE` ou `FTS5`. Déclencher l'évaluation à ce seuil.`
-- after:
-  `[[Qdrant]] devient justifié quand `knowledge` dépasse 100 entrées **et** qu'une requête sémantique concrète ne peut pas être satisfaite par [[SQLite]] `LIKE` ou `FTS5`. Déclencher l'évaluation à ce seuil.`
-
-### Line 109
-
-- terms: SQLite
-- before:
-  `La mémoire persistante de PKA repose déjà sur SQLite + fichiers Markdown. Le travail de Phase 4a consiste à **alimenter systématiquement les tables existantes** et à **rendre la mémoire procédurale active**.`
-- after:
-  `La mémoire persistante de PKA repose déjà sur [[SQLite]] + fichiers Markdown. Le travail de Phase 4a consiste à **alimenter systématiquement les tables existantes** et à **rendre la mémoire procédurale active**.`
-
-### Line 125
-
-- terms: Qdrant
-- before:
-  `| `knowledge` ≥ 100 entrées | Évaluer Qdrant light |`
-- after:
-  `| `knowledge` ≥ 100 entrées | Évaluer [[Qdrant]] light |`
-
-### Line 131
-
-- terms: Qdrant
-- before:
-  `## 4. Architecture Phase 4b (conditionnelle — Qdrant)`
-- after:
-  `## 4. Architecture Phase 4b (conditionnelle — [[Qdrant]])`
-
-### Line 139
-
-- terms: Qdrant, Docker
-- before:
-  `| Qdrant light | Stockage et recherche vectorielle sur `knowledge` | 1 conteneur Docker isolé, port `127.0.0.1:6333` |`
-- after:
-  `| [[Qdrant]] light | Stockage et recherche vectorielle sur `knowledge` | 1 conteneur [[Docker]] isolé, port `127.0.0.1:6333` |`
-
-### Line 141
-
-- terms: SQLite, Qdrant, Python
-- before:
-  `| Script d'indexation | Lit `knowledge` depuis SQLite, envoie embeddings à Qdrant | Python, [[Forge]] |`
-- after:
-  `| Script d'indexation | Lit `knowledge` depuis [[SQLite]], envoie embeddings à [[Qdrant]] | [[Python]], [[Forge]] |`
-
-### Line 145
-
-- terms: Qdrant
-- before:
-  `- Qdrant est **read-only depuis les agents** — seul le script d'indexation écrit.`
-- after:
-  `- [[Qdrant]] est **read-only depuis les agents** — seul le script d'indexation écrit.`
-
-### Line 146
-
-- terms: Qdrant
-- before:
-  `- `TEAM/team.db` reste la source de vérité — Qdrant est un index dérivé, reconstituable.`
-- after:
-  `- `TEAM/team.db` reste la source de vérité — [[Qdrant]] est un index dérivé, reconstituable.`
-
-### Line 155
-
-- terms: n8n
-- before:
-  `- Elle ne relie pas Hermes, n8n ou tout framework d'orchestration externe.`
-- after:
-  `- Elle ne relie pas Hermes, [[n8n]] ou tout framework d'orchestration externe.`
-
-## `JCH_Inbox/03_PROJECTS/01_AI_IT_TOOLS/hermisation/Phase_1_Closure_Report.md`
-
-### Line 25
-
-- terms: n8n, Qdrant, Redis, PostgreSQL
-- before:
-  `> Ne pas ajouter d'infrastructure Hermes, n8n, Qdrant, Redis, PostgreSQL ou agents persistants avant validation explicite de la Phase technique minimale.`
-- after:
-  `> Ne pas ajouter d'infrastructure Hermes, [[n8n]], [[Qdrant]], [[Redis]], [[PostgreSQL]] ou agents persistants avant validation explicite de la Phase technique minimale.`
-
-### Line 41
-
-- terms: Codex, Claude
-- before:
-  `| Runtimes AI | Codex/GPT-5, Claude, Ollama, NVIDIA/DeepSeek, OpenAI, Google et autres providers configurés. |`
-- after:
-  `| Runtimes AI | [[Codex]]/GPT-5, [[Claude]], Ollama, NVIDIA/DeepSeek, OpenAI, Google et autres providers configurés. |`
-
-### Line 44
-
-- terms: Docker
-- before:
-  `| Services | LaunchAgents, cron, Docker/Plane, Ollama, Dropbox client. |`
-- after:
-  `| Services | LaunchAgents, cron, [[Docker]]/Plane, Ollama, Dropbox client. |`
-
-### Line 57
-
-- terms: Docker
-- before:
-  `| Plane proxy | Ports Docker restreints à `127.0.0.1`; `plane.env` passé en `0600`. | Plane local-only sur `8088` et `4443`. |`
-- after:
-  `| Plane proxy | Ports [[Docker]] restreints à `127.0.0.1`; `plane.env` passé en `0600`. | Plane local-only sur `8088` et `4443`. |`
-
-### Line 104
-
-- terms: PostgreSQL, Redis
-- before:
-  `| Plane stack complexe | Moyenne | Acceptée comme runtime existant; pas de réutilisation PostgreSQL/Redis pour Hermes. |`
-- after:
-  `| Plane stack complexe | Moyenne | Acceptée comme runtime existant; pas de réutilisation [[PostgreSQL]]/[[Redis]] pour Hermes. |`
-
-### Line 114
-
-- terms: Qdrant, Redis, PostgreSQL
-- before:
-  `3. Aucun Qdrant, Redis, PostgreSQL additionnel.`
-- after:
-  `3. Aucun [[Qdrant]], [[Redis]], [[PostgreSQL]] additionnel.`
-
-### Line 115
-
-- terms: n8n
-- before:
-  `4. Aucun n8n.`
-- after:
-  `4. Aucun [[n8n]].`
-
-### Line 117
-
-- terms: Git, Python, Docker, Tailscale
-- before:
-  `6. Vérifier seulement l'existant : Git, Python, Docker Desktop, VS Code, Tailscale, backups.`
-- after:
-  `6. Vérifier seulement l'existant : [[Git]], [[Python]], [[Docker]] Desktop, VS Code, [[Tailscale]], backups.`
+  `[12:41] peut-être [[Claude]] qui tournera à 2000 tokens par seconde sur du matériel`
