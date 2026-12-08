@@ -1,0 +1,22 @@
+MOSEL·E V2 — ROADTRIP (départ dimanche 13/12/2026)
+=================================================
+
+Contenu du dossier :
+
+1. Moselle_v2_Roadtrip.pdf
+   Le document de voyage complet (14 pages A4) : circuit, étapes jour par jour,
+   spots photo, réserves naturelles, logistique van, plans B météo.
+
+2. Moselle_v2_Circuit_et_points.kml
+   À ouvrir dans Google Maps / Google Earth (Fichier → Importer).
+   Contient : le circuit (ligne bleue) + 13 arrêts (étapes/nuits) + 31 réserves
+   naturelles (vert) + 6 découvertes à moins de 20 km (violet).
+
+3. Moselle_v2_Carte_interactive.html
+   Carte à ouvrir dans un navigateur (double-clic) : tracé + arrêts + réserves
+   (vert) + découvertes (orange), avec légende et infobulles au clic.
+
+Itinéraire : Schengen → source de la Moselle → Ballon d'Alsace → Koblenz →
+vallée viticole → Schengen. ≈ 1 350 km, 8 nuits / 9 jours.
+
+Généré le 07/12/2026 — PKA_JCH (Dobby).

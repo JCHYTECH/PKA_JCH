@@ -223,12 +223,21 @@ def main() -> int:
     args = ap.parse_args()
 
     spots, stats = collect()
+    # Préserver les roadtrips existants (enrichissement roadtrip écrit séparément
+    # par bin/pka-roadtrip-enrich) — la régénération ne doit pas les écraser.
+    existing_roadtrips = []
+    try:
+        import json as _json
+        prev = _json.loads(Path(args.out).read_text(encoding="utf-8"))
+        existing_roadtrips = prev.get("roadtrips", [])
+    except Exception:
+        pass
     data = {
         "version": 1,
         "exportedAt": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "source": "PKA-DECOUVERTES",
         "spots": spots,
-        "roadtrips": [],
+        "roadtrips": existing_roadtrips,
     }
 
     print(f"spots_van       : {stats['spots_van_ok']}/{stats['spots_van_total']} convertis")

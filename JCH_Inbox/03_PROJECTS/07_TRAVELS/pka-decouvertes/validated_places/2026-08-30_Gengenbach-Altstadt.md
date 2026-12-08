@@ -10,7 +10,7 @@ pays: Allemagne
 region: Bade-Wurtemberg
 ville: Gengenbach
 nom_lieu: Gengenbach Altstadt
-gps: "48.4915153, 7.901487"
+gps: "48.4035425, 8.0153059"
 confidence: 0.98
 tags:
   - decouvertes

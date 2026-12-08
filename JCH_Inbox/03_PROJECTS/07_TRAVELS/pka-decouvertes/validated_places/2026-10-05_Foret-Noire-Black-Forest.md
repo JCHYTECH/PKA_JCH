@@ -10,7 +10,7 @@ pays: Allemagne
 region: Bade-Wurtemberg
 ville: Baiersbronn
 nom_lieu: Forêt-Noire (Black Forest)
-gps: "48.027873, 7.5850546"
+gps: "48.5069519, 8.3720124"
 van_friendly: incertain
 parking: incertain
 interet_photo: 5

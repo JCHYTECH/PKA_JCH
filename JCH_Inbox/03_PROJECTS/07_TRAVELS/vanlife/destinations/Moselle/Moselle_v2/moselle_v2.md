@@ -338,7 +338,61 @@ Distances **routières estimées** sur itinéraires connus (jamais de lignes dro
 
 ---
 
-## 13. Retour d'expérience
+## 13. Découvertes à proximité (détour ≤ 20 km)
+
+> Généré par `bin/pka-roadtrip-enrich` le 07/12/2026 — 6 points d'intérêt de la base **DÉCOUVERTES**, accessibles en s'écartant de **≤ 20 km** (distance routière, OSRM) du tracé. **Aucun ne modifie le tracé** : ce sont des détours optionnels, à prendre selon la météo, la lumière et l'envie.
+
+| Lieu | Détour | Intérêts (photo/nature/patrimoine) | Étape proche |
+|---|---|---|---|
+| **Urzig (Ürzig)** — vallée de la Moselle (DE) | 0,2 km | 4/3/3 | Étape 4 — Moselweinstraße |
+| **Cathédrale de Liège** (BE) | 1,9 km | 4/0/5 | Départ — Liège |
+| **Abbaye de Brialmont** — Tilff (BE) | 9,3 km | 4/3/5 | Départ — Liège |
+| **Château de Franchimont** — Theux (BE) | 15,6 km | 4/3/5 | Départ — Liège |
+| **Château d'Ehrenfels** — Bingen am Rhein (DE) | 16,9 km | 5/3/5 | Étape 3 — Koblenz |
+| **Monreal** — vallée de l'Elz (DE) | 18,9 km | 5/4/4 | Étape 4 — Moselweinstraße |
+
+Les scores sont ceux des fiches DÉCOUVERTES (photo/nature/patrimoine sur 5). L'axe de ce voyage étant la photo wildlife, les châteaux / cathédrale / abbaye sont surtout des **options patrimoine** — à réserver aux créneaux où la lumière ou la météo bloque les spots photo. Urzig et Monreal, en revanche, sont des points de vue directement utiles au fil de la vallée.
+
+### Réserves naturelles à proximité (≤ 25 km à vol d'oiseau)
+
+> **Le cœur wildlife du voyage.** 32 réserves naturelles à moins de 25 km **à vol d'oiseau** du tracé (signalées en **vert** sur la carte) — dont les Naturschutzgebiete de la vallée de la Moselle (Trier, Cochem), les RNN des Vosges (Ballons Comtois, tourbière de Machais) et **Haff Réimech** (Luxembourg, sur le tracé). Les plus proches hors Moselle sont concentrées autour de Liège et de la vallée de la Meuse. Prioriser selon la lumière et les espèces de saison.
+
+| Réserve | Pays | Distance |
+|---|---|---|
+| **Haff Réimech** — arrêt nuit, sur le tracé | Luxembourg | 0 km |
+| Naturschutzgebiet Brauselay | Allemagne | 0,2 km |
+| Réserve Naturelle de l'Île aux Corsaires | Belgique | 0,3 km |
+| Naturschutzgebiet Kenner Flur | Allemagne | 0,4 km |
+| Naturschutzgebiet Kiesgrube bei Oberkirch | Allemagne | 0,7 km |
+| Naturschutzgebiet Gillenbachtal | Allemagne | 1,7 km |
+| Heid Des Gattes | Belgique | 2,1 km |
+| Naturschutzgebiet Dortebachtal | Allemagne | 2,7 km |
+| Étang De L'Ilé | Belgique | 4,7 km |
+| Réserve naturelle des Ballons Comtois | France | 5,5 km |
+| Les Roches Noires | Belgique | 7,9 km |
+| Le Hemlot | Belgique | 9,8 km |
+| Étangs de La Julienne | Belgique | 10,8 km |
+| Lac de la Gravière Brock | Belgique | 10,8 km |
+| Réserve naturelle du thier de Boirs | Belgique | 12,7 km |
+| Tourbière de Machais | France | 14,0 km |
+| Ruisseau d'oxhe | Belgique | 15,5 km |
+| Marais de la Cussigniere | France | 15,7 km |
+| Grand Étang des Épioux | Belgique | 16,8 km |
+| Réserve naturelle de Val Dieu | Belgique | 17,2 km |
+| Heyoule | Belgique | 17,7 km |
+| Montagne Saint-Pierre | Belgique | 18,9 km |
+| La Gravière | Belgique | 19,0 km |
+| Biotope de la Guizette | Belgique | 19,1 km |
+| La Frayère de Lanaye | Belgique | 19,2 km |
+| Écluse de Lanaye | Belgique | 19,6 km |
+| Point de vue Petit-Lanaye | Belgique | 19,8 km |
+| Thommerweiher | Belgique | 19,8 km |
+| Reserve naturelle de Eijsden | Pays-Bas | 20,2 km |
+| Petite Suisse Luxembourgeoise | Luxembourg | 20,6 km |
+| Recht | Belgique | 22,7 km |
+| Bois de Hees | Belgique | 24,7 km |
+
+## 14. Retour d'expérience
 
 *(À remplir après le séjour)*
 

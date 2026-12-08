@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""pka-graph-query — Requêtes de structure via l'index local (graphe), sans lire le contenu des notes.
+
+But (décision P1 — session 2026-12-07, transcript « Obsidian connecteurs IA ») :
+répondre aux questions de structure du vault (relations, liens, chemins, orphelines)
+en interrogeant l'index local — `graphify` (graphe sémantique) + `pka_vault_health`
+(liens morts / notes orphelines) — au lieu de lire les fichiers un par un, pour
+ne pas envoyer le contenu des notes au modèle LLM.
+
+Le principe est celui des connecteurs Obsidian : l'agent interroge l'index,
+l'index répond avec des *pointeurs* (fichiers, lignes, communautés), pas des corps de notes.
+
+Usage :
+    bin/pka-graph-query ask "question"     → graphe sémantique (pointeurs fichiers, pas contenu)
+    bin/pka-graph-query path "A" "B"       → plus court chemin entre deux nœuds
+    bin/pka-graph-query explain "X"        → voisinage d'un nœud
+    bin/pka-graph-query structure          → liens morts + notes orphelines (local, sans LLM)
+    bin/pka-graph-query status             → état du graphe (dispo + fraîcheur graph.json)
+    bin/pka-graph-query --json <cmd> ...   → sortie machine (JSON)
+
+Options :
+    --budget N       budget tokens de `graphify query` (défaut 2000)
+    --graph PATH     chemin du graph.json (défaut graphify-out/graph.json)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+PKA_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_GRAPH = PKA_ROOT / "graphify-out" / "graph.json"
+VAULT_HEALTH = PKA_ROOT / "scripts" / "pka_vault_health.py"
+
+# Ligne de sortie `graphify query` :  NODE <label> [src=<path> loc=L<ligne> community=<n>]
+NODE_RE = re.compile(r"^NODE\s+(?P<label>.*?)\s+\[src=(?P<src>\S+)\s+loc=L(?P<loc>\d+)\s+community=(?P<community>\d+)\]$")
+
+
+def _sh(cmd: list[str]) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, cwd=str(PKA_ROOT), capture_output=True, text=True)
+
+
+def _graphify(args: list[str], budget: int | None, graph: Path) -> str:
+    cmd = ["graphify"] + args
+    if budget is not None and "query" in args:
+        cmd += ["--budget", str(budget)]
+    cmd += ["--graph", str(graph)]
+    return _sh(cmd).stdout
+
+
+def _parse_nodes(raw: str) -> list[dict]:
+    nodes: list[dict] = []
+    for line in raw.splitlines():
+        m = NODE_RE.match(line.strip())
+        if m:
+            nodes.append({
+                "label": m.group("label").strip(),
+                "src": m.group("src"),
+                "loc": int(m.group("loc")),
+                "community": int(m.group("community")),
+            })
+    return nodes
+
+
+def cmd_ask(question: str, budget: int, graph: Path, as_json: bool) -> int:
+    raw = _graphify(["query", question], budget, graph)
+    nodes = _parse_nodes(raw)
+    # Pointeurs uniques (fichier), ordonnés par occurrence — jamais le contenu des notes.
+    files: list[str] = []
+    for n in nodes:
+        if n["src"] not in files:
+            files.append(n["src"])
+
+    if as_json:
+        print(json.dumps({
+            "question": question,
+            "graph": str(graph),
+            "node_count": len(nodes),
+            "files": files,
+        }, ensure_ascii=False, indent=2))
+        return 0
+
+    print(f"🕸️  graphify query — {len(nodes)} nœuds → {len(files)} fichiers (pointeurs)")
+    print(f"   question : {question}\n")
+    for f in files:
+        print(f"  • {f}")
+    if not files:
+        print("   (aucun résultat — le graphe peut être à rafraîchir : bin/pka-graphify-auto --run)")
+    return 0
+
+
+def cmd_path(a: str, b: str, graph: Path, as_json: bool) -> int:
+    raw = _graphify(["path", a, b], None, graph).strip()
+    if as_json:
+        print(json.dumps({"source": a, "target": b, "path": raw.splitlines()}, ensure_ascii=False, indent=2))
+    else:
+        print(f"🕸️  plus court chemin « {a} » → « {b} »\n")
+        print(raw if raw else "(aucun chemin)")
+    return 0
+
+
+def cmd_explain(x: str, graph: Path, as_json: bool) -> int:
+    raw = _graphify(["explain", x], None, graph).strip()
+    if as_json:
+        print(json.dumps({"concept": x, "explanation": raw.splitlines()}, ensure_ascii=False, indent=2))
+    else:
+        print(f"🕸️  voisinage de « {x} »\n")
+        print(raw if raw else "(nœud introuvable)")
+    return 0
+
+
+def cmd_structure(as_json: bool) -> int:
+    # Local, sans LLM : liens morts + notes orphelines (couche connaissance compilée).
+    extra = ["--json"] if as_json else []
+    r = _sh([sys.executable, str(VAULT_HEALTH), "--skip-search"] + extra)
+    if r.returncode != 0:
+        print(r.stderr, file=sys.stderr)
+        return r.returncode
+    print(r.stdout.rstrip())
+    return 0
+
+
+def cmd_status(graph: Path, as_json: bool) -> int:
+    ok_graphify = _sh(["which", "graphify"]).returncode == 0
+    exists = graph.exists()
+    age_days = None
+    if exists:
+        age_days = round((datetime.now().timestamp() - graph.stat().st_mtime) / 86400, 1)
+    data = {
+        "graphify": "available" if ok_graphify else "missing",
+        "graph": str(graph),
+        "exists": exists,
+        "age_days": age_days,
+    }
+    if as_json:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+        return 0
+    print(f"graphify        : {'✅ disponible' if ok_graphify else '❌ absent (pip install graphify)'}")
+    print(f"graph.json      : {'✅ présent' if exists else '❌ absent'}", end="")
+    if age_days is not None:
+        flag = "⚠️  > 7 j" if age_days > 7 else "ok"
+        print(f" · {age_days} j ({flag})")
+    else:
+        print()
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        description="Requête de structure via l'index local (graphe) — pointeurs, pas contenu.",
+        add_help=False,
+    )
+    ap.add_argument("--json", action="store_true", help="sortie machine (JSON)")
+    ap.add_argument("--budget", type=int, default=2000, help="budget tokens graphify query")
+    ap.add_argument("--graph", type=Path, default=DEFAULT_GRAPH, help="chemin graph.json")
+    ap.add_argument("-h", "--help", action="store_true", help="aide")
+    ap.add_argument("cmd", nargs="?", help="ask | path | explain | structure | status")
+    ap.add_argument("args", nargs="*", help="arguments du sous-commande")
+
+    ns, unknown = ap.parse_known_args()
+
+    if ns.help or not ns.cmd:
+        print(__doc__)
+        return 0
+
+    cmd = ns.cmd.lower()
+    if cmd == "ask":
+        if not ns.args:
+            print("usage : bin/pka-graph-query ask \"question\"", file=sys.stderr)
+            return 2
+        return cmd_ask(" ".join(ns.args), ns.budget, ns.graph, ns.json)
+    if cmd == "path":
+        if len(ns.args) < 2:
+            print("usage : bin/pka-graph-query path \"A\" \"B\"", file=sys.stderr)
+            return 2
+        return cmd_path(ns.args[0], ns.args[1], ns.graph, ns.json)
+    if cmd == "explain":
+        if not ns.args:
+            print("usage : bin/pka-graph-query explain \"X\"", file=sys.stderr)
+            return 2
+        return cmd_explain(" ".join(ns.args), ns.graph, ns.json)
+    if cmd == "structure":
+        return cmd_structure(ns.json)
+    if cmd == "status":
+        return cmd_status(ns.graph, ns.json)
+    print(f"commande inconnue : {cmd}", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

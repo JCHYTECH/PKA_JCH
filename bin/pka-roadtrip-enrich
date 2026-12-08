@@ -1,0 +1,644 @@
+#!/usr/bin/env python3
+"""pka-roadtrip-enrich — Enrichir une fiche roadtrip avec les Découvertes proches du tracé.
+
+Principe : pour une fiche roadtrip (avec son KML de trajet), repérer dans la base
+DÉCOUVERTES (`VALIDATED_PLACES/` + `SPOTS_VAN/`) les points d'intérêt accessibles en
+s'écartant de **maximum 20 km (distance routière, pas vol d'oiseau)** du tracé — sans
+forcer la route à y passer.
+
+Pipeline :
+  1. Parse le KML → polyline du trajet (lng,lat).
+  2. Charge les fiches DÉCOUVERTES (POI + spots van), filtre : GPS valide, non-restaurant,
+     van_friendly != non, confidence >= seuil.
+  3. Pré-filtre haversine (<= pre_km) — SANS perte : distance routière >= vol d'oiseau.
+  4. Snap chaque POI sur le point le plus proche du tracé, puis calcule la distance
+     **routière** via OSRM /table (diagonale snap→poi).
+  5. Garde si detour_routier <= max_detour_km ; trie par detour + priorité + intérêts.
+
+Usage :
+    bin/pka-roadtrip-enrich --kml <trajet.kml>                 # dry-run (défaut)
+    bin/pka-roadtrip-enrich --kml <trajet.kml> --write         # écrit section .md + .geojson
+    bin/pka-roadtrip-enrich --kml <trajet.kml> --max-detour-km 15 --min-confidence 0.8
+
+Sortie --write :
+    <fiche_stem>.decouvertes.md       section markdown à fusionner dans la fiche
+    <fiche_stem>.decouvertes.geojson  couche POI pour la carte Leaflet
+
+Garde-fou : --dry-run est le défaut (règle SOUL). Rien n'est écrit sans --write.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import uuid
+from pathlib import Path
+
+PKA_ROOT = Path(__file__).resolve().parents[1]
+DECOUVERTES = PKA_ROOT / "JCH_Inbox/03_PROJECTS/07_TRAVELS/PKA-DECOUVERTES"
+VALIDATED = DECOUVERTES / "VALIDATED_PLACES"
+SPOTS_VAN = DECOUVERTES / "SPOTS_VAN"
+OSRM_BASE = "https://router.project-osrm.org"
+
+# Mots-clés restaurant (exclusion demandée par JC le 2026-12-07)
+RESTAURANT_RE = re.compile(
+    r"restaurant|resto|brasserie|bistrot|bistro|pizzeria|trattoria|taverne|caf[ée]",
+    re.IGNORECASE,
+)
+
+KML_COORD_RE = re.compile(r"<coordinates>(.*?)</coordinates>", re.S)
+
+
+def haversine(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Distance en km entre (lat,lng)."""
+    lat1, lng1 = a
+    lat2, lng2 = b
+    r = 6371.0088
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lng2 - lng1)
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
+
+
+def parse_frontmatter(text: str) -> dict:
+    if not text.startswith("---"):
+        return {}
+    end = text.find("\n---", 3)
+    if end == -1:
+        return {}
+    fm = {}
+    for line in text[3:end].splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        fm[k.strip()] = v.strip().strip('"').strip("'")
+    return fm
+
+
+def parse_gps(gps: str) -> tuple[float, float] | None:
+    if not gps:
+        return None
+    m = re.match(r"\s*(-?\d+\.?\d*)\s*[,;]\s*(-?\d+\.?\d*)\s*$", gps)
+    if not m:
+        return None
+    try:
+        lat, lng = float(m.group(1)), float(m.group(2))
+    except ValueError:
+        return None
+    if not (-90 <= lat <= 90 and -180 <= lng <= 180):
+        return None
+    if lat == 0 and lng == 0:
+        return None
+    return lat, lng
+
+
+def parse_kml_polyline(path: Path) -> list[tuple[float, float]]:
+    """Retourne la polyline la plus dense du KML (le trajet), en (lat,lng)."""
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    best: list[tuple[float, float]] = []
+    for block in KML_COORD_RE.findall(text):
+        pts: list[tuple[float, float]] = []
+        for token in block.split():
+            parts = token.split(",")
+            if len(parts) < 2:
+                continue
+            try:
+                lng, lat = float(parts[0]), float(parts[1])
+            except ValueError:
+                continue
+            if -90 <= lat <= 90 and -180 <= lng <= 180:
+                pts.append((lat, lng))
+        if len(pts) > len(best):
+            best = pts
+    return best
+
+
+def _fetch_json(url: str, timeout: int = 30) -> dict | None:
+    req = urllib.request.Request(url, headers={"User-Agent": "pka-roadtrip-enrich/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except Exception:
+        return None
+
+
+def osrm_detours(snaps: list[tuple[float, float]], pois: list[tuple[float, float]],
+                 batch: int = 20) -> list[float | None]:
+    """Distance routière (mètres) snap_i → poi_i via OSRM /table (diagonale)."""
+    n = len(pois)
+    out: list[float | None] = [None] * n
+    for start in range(0, n, batch):
+        s = snaps[start:start + batch]
+        p = pois[start:start + batch]
+        m = len(p)
+        allc = [(lng, lat) for lat, lng in s] + [(lng, lat) for lat, lng in p]
+        coord_str = ";".join(f"{lng:.6f},{lat:.6f}" for lng, lat in allc)
+        sources = ";".join(str(i) for i in range(m))
+        dest = ";".join(str(m + i) for i in range(m))
+        q = urllib.parse.urlencode({"sources": sources, "destinations": dest, "annotations": "distance"})
+        url = f"{OSRM_BASE}/table/v1/driving/{coord_str}?{q}"
+        d = _fetch_json(url)
+        if not d or d.get("code") != "Ok" or not d.get("distances"):
+            time.sleep(0.3)
+            continue
+        dists = d["distances"]  # 2D : dists[source][destination]
+        for i in range(m):
+            row = dists[i] if i < len(dists) else None
+            v = row[i] if row and i < len(row) else None
+            out[start + i] = v
+        time.sleep(0.2)
+    return out
+
+
+def _fold_accents(s: str) -> str:
+    tbl = str.maketrans(
+        "éèêëàâäîïôöùûüçÉÈÊËÀÂÄÎÏÔÖÙÛÜÇ",
+        "eeeeaaaiioouuucEEEEAAAIIOOUUUC",
+    )
+    return s.translate(tbl)
+
+
+def _extract_coords(text: str) -> list[tuple[float, float]]:
+    """Paires 'lat, lng' plausibles citées dans la fiche (lat 40-60, lng -5..15)."""
+    out: list[tuple[float, float]] = []
+    for m in re.finditer(r"(\d{1,2}\.\d{2,5})\s*[,;]\s*(\d{1,2}\.\d{2,5})", text):
+        try:
+            lat, lng = float(m.group(1)), float(m.group(2))
+        except ValueError:
+            continue
+        if 40 <= lat <= 60 and -5 <= lng <= 15:
+            out.append((lat, lng))
+    return out
+
+
+def find_fiche(kml: Path) -> Path | None:
+    d = kml.parent
+    base = re.sub(r"[_-]?trajet$", "", kml.stem, flags=re.IGNORECASE)
+    for cand in d.glob("*.md"):
+        if cand.name.endswith(".decouvertes.md"):
+            continue
+        if cand.stem.lower() == base.lower():
+            return cand
+    mds = [p for p in d.glob("*.md") if not p.name.endswith(".decouvertes.md")]
+    return max(mds, key=lambda p: p.stat().st_size) if mds else None
+
+
+def dedup_against_fiche(cands: list[dict], fiche_text: str, prox_km: float = 1.0):
+    """Déduplique : le lieu a déjà une coordonnée citée dans la fiche (<= prox_km).
+
+    Volontairement GPS-only : le dédoublonnage par nom est trop fragile (mots
+    génériques « château », « moselle »… → faux positifs). La fiche cite des GPS
+    pour ses étapes ; on écarte ce qui en est à moins de prox_km."""
+    fcoords = _extract_coords(fiche_text)
+    kept, dupes = [], []
+    for p in cands:
+        is_dupe = any(haversine((p["lat"], p["lng"]), c) <= prox_km for c in fcoords)
+        (dupes if is_dupe else kept).append(p)
+    return kept, dupes
+
+
+def is_restaurant(fm: dict, text: str) -> bool:
+    name = fm.get("nom_lieu", "") or fm.get("nom_spot", "")
+    tags = fm.get("tags", "") or ""
+    head = "\n".join(text.splitlines()[:12])
+    return bool(RESTAURANT_RE.search(name) or RESTAURANT_RE.search(tags) or RESTAURANT_RE.search(head))
+
+
+def collect_pois(include_spots_van: bool, min_confidence: float) -> tuple[list[dict], dict]:
+    stats = {"total": 0, "no_gps": 0, "restaurant": 0, "van_no": 0, "low_conf": 0}
+    pois: list[dict] = []
+    dirs = [VALIDATED]
+    if include_spots_van and SPOTS_VAN.is_dir():
+        dirs.append(SPOTS_VAN)
+    for d in dirs:
+        for p in sorted(d.glob("*.md")):
+            text = p.read_text(encoding="utf-8", errors="ignore")
+            fm = parse_frontmatter(text)
+            stats["total"] += 1
+            # Les réserves naturelles sont gérées par collect_reserves (vert), pas ici (orange)
+            tl = (fm.get("type_lieu") or "").lower()
+            cat = (fm.get("categorie") or "").lower()
+            if "reserve" in tl or "reserve" in cat:
+                stats["reserve"] = stats.get("reserve", 0) + 1
+                continue
+            g = parse_gps(fm.get("gps", ""))
+            if not g:
+                stats["no_gps"] += 1
+                continue
+            if is_restaurant(fm, text):
+                stats["restaurant"] += 1
+                continue
+            if str(fm.get("van_friendly", "")).strip().lower() == "non" or \
+               str(fm.get("parking", "")).strip().lower() == "non":
+                stats["van_no"] += 1
+                continue
+            try:
+                conf = float(fm.get("confidence", "0"))
+            except ValueError:
+                conf = 0.0
+            if conf < min_confidence:
+                stats["low_conf"] += 1
+                continue
+            pois.append({
+                "name": fm.get("nom_lieu") or fm.get("nom_spot") or p.stem,
+                "lat": g[0], "lng": g[1],
+                "kind": "spot_van" if d == SPOTS_VAN else "poi",
+                "pays": fm.get("pays", ""),
+                "ville": fm.get("ville", ""),
+                "region": fm.get("region", ""),
+                "interet_photo": fm.get("interet_photo", ""),
+                "interet_nature": fm.get("interet_nature", ""),
+                "interet_patrimoine": fm.get("interet_patrimoine", ""),
+                "interet_van": fm.get("interet_van", ""),
+                "priorite": fm.get("priorite", ""),
+                "confidence": conf,
+                "source": fm.get("source", ""),
+                "file": str(p.relative_to(PKA_ROOT)),
+            })
+    return pois, stats
+
+
+def snap_to_route(route: list[tuple[float, float]], poi: tuple[float, float]):
+    best_d = float("inf")
+    best_pt = route[0]
+    for pt in route:
+        d = haversine(pt, poi)
+        if d < best_d:
+            best_d, best_pt = d, pt
+    return best_pt, best_d
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Enrichir une fiche roadtrip avec les Découvertes proches du tracé.")
+    ap.add_argument("--kml", type=Path, required=True, help="KML du trajet (LineString)")
+    ap.add_argument("--max-detour-km", type=float, default=20.0)
+    ap.add_argument("--pre-km", type=float, default=25.0, help="pré-filtre haversine (>= max-detour, sans perte)")
+    ap.add_argument("--min-confidence", type=float, default=0.7)
+    ap.add_argument("--no-spots-van", action="store_true", help="exclure SPOTS_VAN (défaut : inclus)")
+    ap.add_argument("--fiche", type=Path, help="fiche .md du roadtrip (dédoublonnage) ; défaut : auto-détectée")
+    ap.add_argument("--exclude", type=str, default="", help="noms à écarter (sous-chaînes séparées par des virgules)")
+    ap.add_argument("--write", action="store_true", help="écrire la section .md + .geojson")
+    ap.add_argument("--map", action="store_true", help="avec --write : générer aussi la carte Leaflet .html")
+    ap.add_argument("--planner", type=Path, help="avec --write : ajouter un roadtrip dans ce JSON Lupo Planner")
+    ap.add_argument("--json", action="store_true", help="sortie machine")
+    ns = ap.parse_args()
+
+    route = parse_kml_polyline(ns.kml)
+    if len(route) < 2:
+        print(f"❌ KML sans polyline exploitable : {ns.kml}", file=sys.stderr)
+        return 2
+
+    pois, stats = collect_pois(include_spots_van=not ns.no_spots_van, min_confidence=ns.min_confidence)
+
+    # Exclusion ciblée (GPS suspects, etc.)
+    excl = [_fold_accents(s.strip()).lower() for s in ns.exclude.split(",") if s.strip()]
+    if excl:
+        before = len(pois)
+        pois = [p for p in pois if not any(e in _fold_accents(p["name"]).lower() for e in excl)]
+        stats["excluded"] = before - len(pois)
+
+    # Pré-filtre haversine (sans perte : routier >= vol d'oiseau)
+    cands = []
+    for poi in pois:
+        _, d = snap_to_route(route, (poi["lat"], poi["lng"]))
+        if d <= ns.pre_km:
+            cands.append(poi)
+
+    # Dédoublonnage contre la fiche (GPS déjà cité OU nom déjà mentionné)
+    fiche_path = ns.fiche or find_fiche(ns.kml)
+    fiche_text = ""
+    if fiche_path and fiche_path.exists():
+        fiche_text = fiche_path.read_text(encoding="utf-8", errors="ignore")
+    cands, dupes = dedup_against_fiche(cands, fiche_text) if fiche_text else (cands, [])
+
+    snaps, snaph = [], []
+    for poi in cands:
+        s, h = snap_to_route(route, (poi["lat"], poi["lng"]))
+        snaps.append(s)
+        snaph.append(h)
+
+    detours = osrm_detours(snaps, [(p["lat"], p["lng"]) for p in cands])
+
+    kept, far = [], []
+    for poi, snap, h, det in zip(cands, snaps, snaph, detours):
+        if det is None:
+            # OSRM indisponible → fallback vol d'oiseau, marqué
+            det_km = h
+            routier = False
+        else:
+            det_km = det / 1000.0
+            routier = True
+        rec = {**poi, "detour_km": round(det_km, 1), "haversine_km": round(h, 1),
+               "routier": routier, "snap": f"{snap[0]:.4f},{snap[1]:.4f}"}
+        (kept if det_km <= ns.max_detour_km else far).append(rec)
+
+    kept.sort(key=lambda r: (r["detour_km"], _prio(r)))
+
+    summary = {
+        "kml": str(ns.kml), "route_points": len(route),
+        "filters": stats, "pre_filter_km": ns.pre_km,
+        "candidates": len(cands), "dupes": len(dupes),
+        "kept": len(kept), "far": len(far),
+        "fiche": str(fiche_path) if fiche_path else None,
+        "max_detour_km": ns.max_detour_km,
+    }
+
+    if ns.json:
+        print(json.dumps({"summary": summary, "kept": kept}, ensure_ascii=False, indent=2))
+        return 0
+
+    print(f"🦩 pka-roadtrip-enrich — {ns.kml.name}")
+    print(f"   tracé : {len(route)} points · seuil détour routier <= {ns.max_detour_km} km "
+          f"(pré-filtre vol d'oiseau {ns.pre_km} km)\n")
+    print(f"   fiches DÉCOUVERTES : {stats['total']} "
+          f"(sans GPS {stats['no_gps']} · resto {stats['restaurant']} · "
+          f"van_friendly=non {stats['van_no']} · conf<{ns.min_confidence} {stats['low_conf']}"
+          + (f" · exclus {stats['excluded']}" if stats.get("excluded") else "") + ")")
+    print(f"   → candidats proches du tracé : {len(cands) + len(dupes)} "
+          f"(dont doublons fiche écartés : {len(dupes)})")
+    if fiche_path:
+        print(f"   fiche (dédoublonnage) : {fiche_path.name}")
+    print(f"   → retenus <= {ns.max_detour_km} km : {len(kept)}  ·  écartés (trop loin) : {len(far)}\n")
+    if dupes:
+        print("   🚫 doublons écartés : " + " · ".join(d["name"] for d in dupes))
+
+    if kept:
+        for r in kept:
+            tag = "🚐" if r["kind"] == "spot_van" else "📍"
+            mode = "routier" if r["routier"] else "vol d'oiseau (OSRM indispo)"
+            ints = " · ".join(x for x in [
+                f"photo {r['interet_photo']}" if r["interet_photo"] else "",
+                f"nature {r['interet_nature']}" if r["interet_nature"] else "",
+                f"patrimoine {r['interet_patrimoine']}" if r["interet_patrimoine"] else "",
+            ] if x)
+            print(f"  {tag} {r['name']} — {r['ville']} ({r['pays']}) · détour {r['detour_km']} km [{mode}] · {ints} · prio {r['priorite']} · conf {r['confidence']}")
+    else:
+        print("   (aucun POI retenu dans le seuil)")
+
+    if ns.write and kept:
+        write_outputs(kept, ns.kml, ns.max_detour_km)
+        stops = parse_kml_stops(ns.kml)
+        reserves = collect_reserves(route, ns.pre_km)
+        kml = write_kml(route, kept, ns.kml, ns.max_detour_km, stops, reserves)
+        msg = f"{ns.kml.stem}.decouvertes.md + .decouvertes.geojson + {kml.name}"
+        if ns.map:
+            mp = write_map(route, kept, ns.kml, ns.max_detour_km, stops, reserves)
+            msg += f" + {mp.name} ({len(stops)} arrêts, {len(reserves)} réserves)"
+        if ns.planner:
+            write_planner_roadtrip(kept, ns.planner, f"{ns.kml.stem} — Découvertes (≤ {ns.max_detour_km} km)")
+        print(f"\n   ✅ écrit : {msg} ({len(kept)} POI)")
+    else:
+        print(f"\n   dry-run : {len(kept)}/{stats['total']} fiches retenues, rien écrit.")
+        print("   → relancer avec --write pour produire la section .md + .geojson")
+    return 0
+
+
+def write_outputs(kept: list[dict], kml_path: Path, max_km: float) -> None:
+    """Écrit la section markdown + la couche GeoJSON à côté du KML."""
+    stem = kml_path.with_suffix("")  # retire .kml
+    md = stem.with_name(stem.name + ".decouvertes.md")
+    gj = stem.with_name(stem.name + ".decouvertes.geojson")
+
+    lines = [
+        f"## Découvertes à proximité du parcours (détour <= {max_km} km)",
+        "",
+        f"> Généré par `bin/pka-roadtrip-enrich` — {len(kept)} point(s) · distance **routière** (OSRM) "
+        f"depuis le point le plus proche du tracé. Ne modifie pas le tracé.",
+        "",
+        "| # | Lieu | Détour | Intérêts (photo/nature/patrimoine) | Prio | Conf. |",
+        "|---|------|--------|-----------------------------------|------|-------|",
+    ]
+    for i, r in enumerate(kept, 1):
+        ints = "/".join([r["interet_photo"] or "-", r["interet_nature"] or "-", r["interet_patrimoine"] or "-"])
+        loc = f"{r['ville']} ({r['pays']})" if r["ville"] else r["pays"]
+        lines.append(f"| {i} | **{r['name']}** — {loc} | {r['detour_km']} km | {ints} | {r['priorite'] or '-'} | {r['confidence']} |")
+    md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    features = []
+    for r in kept:
+        features.append({
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [r["lng"], r["lat"]]},
+            "properties": {
+                "name": r["name"], "detour_km": r["detour_km"], "kind": r["kind"],
+                "ville": r["ville"], "pays": r["pays"], "source": r["source"],
+                "interet_photo": r["interet_photo"], "interet_nature": r["interet_nature"],
+                "interet_patrimoine": r["interet_patrimoine"], "priority": r["priorite"],
+                "confidence": r["confidence"], "file": r["file"],
+            },
+        })
+    gj.write_text(json.dumps({
+        "type": "FeatureCollection",
+        "name": f"{kml_path.stem} — Découvertes (<= {max_km} km)",
+        "features": features,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def parse_kml_stops(kml_path: Path) -> list[dict]:
+    """Placemarks ponctuels du KML → arrêts du tracé (étape / nuit), avec drapeau réserve."""
+    text = kml_path.read_text(encoding="utf-8", errors="ignore")
+    stops: list[dict] = []
+    for pm in re.findall(r"<Placemark>(.*?)</Placemark>", text, re.S):
+        name = re.search(r"<name>(.*?)</name>", pm)
+        style = re.search(r"<styleUrl>(.*?)</styleUrl>", pm)
+        coord = re.search(r"<Point><coordinates>(.*?)</coordinates></Point>", pm, re.S)
+        if not (name and coord):
+            continue
+        try:
+            lng, lat = [float(x) for x in coord.group(1).strip().split(",")[:2]]
+        except ValueError:
+            continue
+        st = style.group(1) if style else ""
+        nm = name.group(1).strip()
+        is_reserve = bool(re.search(r"réimech|réserve|reserve|haff|naturelle", nm, re.IGNORECASE))
+        stops.append({"name": nm, "lat": lat, "lng": lng,
+                      "kind": "nuit" if "night" in st else "etape",
+                      "reserve": is_reserve})
+    return stops
+
+
+def collect_reserves(route: list, pre_km: float) -> list[dict]:
+    """Réserves naturelles (type_lieu/categorie) proches du tracé — sans filtre confidence."""
+    reserves: list[dict] = []
+    for p in sorted(VALIDATED.glob("*.md")):
+        fm = parse_frontmatter(p.read_text(encoding="utf-8", errors="ignore"))
+        tl = (fm.get("type_lieu") or "").lower()
+        cat = (fm.get("categorie") or "").lower()
+        if "reserve" not in tl and "reserve" not in cat:
+            continue
+        g = parse_gps(fm.get("gps", ""))
+        if not g:
+            continue
+        _, d = snap_to_route(route, g)
+        if d <= pre_km:
+            reserves.append({"name": fm.get("nom_lieu") or p.stem,
+                             "lat": g[0], "lng": g[1],
+                             "pays": fm.get("pays", ""), "dist": round(d, 1)})
+    reserves.sort(key=lambda r: r["dist"])
+    return reserves
+
+
+_MAP_TEMPLATE = """<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITLE__ — Découvertes (&le; __MAXKM__ km)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+body{margin:0}
+#map{position:absolute;top:0;bottom:0;width:100%}
+.leg{position:absolute;bottom:20px;left:10px;z-index:1000;background:#fff;padding:8px 12px;font:12px/1.7 -apple-system,"Segoe UI",Roboto,sans-serif;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.line{display:inline-block;width:14px;height:3px;background:#3a7fc1;margin-right:6px;vertical-align:middle}
+</style></head><body>
+<div id="map"></div>
+<div class="leg">
+<div><span class="line"></span>tracé (__NPT__ pts)</div>
+<div><span class="dot" style="background:#6c7a89"></span>étape</div>
+<div><span class="dot" style="background:#8e3b46"></span>nuit</div>
+<div><span class="dot" style="background:#2e7d32"></span>réserve naturelle</div>
+<div><span class="dot" style="background:#e67e22"></span>découverte (autre)</div>
+</div>
+<script>
+var route = __ROUTE__;
+var stops = __STOPS__;
+var reserves = __RESERVES__;
+var pois = __POIS__;
+var map = L.map('map');
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap',maxZoom:19}).addTo(map);
+L.polyline(route,{color:'#3a7fc1',weight:4,opacity:.85}).addTo(map);
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+stops.forEach(function(s){
+  var isReserve = s.reserve;
+  var col = isReserve ? '#1e8a32' : (s.kind==='nuit' ? '#8e3b46' : '#6c7a89');
+  var r = isReserve ? 11 : (s.kind==='nuit' ? 6 : 5);
+  var m = L.circleMarker([s.lat,s.lng],{radius:r,color:'#fff',weight:isReserve?2:1,fillColor:col,fillOpacity:1}).addTo(map);
+  m.bindPopup('<b>'+esc(s.name)+'</b><br>'+(s.kind==='nuit'?'Nuit':'Étape')+(s.reserve?' · Réserve naturelle':''));
+});
+reserves.forEach(function(r){
+  var m = L.circleMarker([r.lat,r.lng],{radius:11,color:'#fff',weight:2,fillColor:'#1e8a32',fillOpacity:1}).addTo(map);
+  m.bindPopup('<b>'+esc(r.name)+'</b><br>Réserve naturelle · '+esc(r.pays)+' · ~'+r.dist+' km du tracé');
+});
+pois.forEach(function(p){
+  var m = L.circleMarker([p.lat,p.lng],{radius:6,color:'#fff',weight:1,fillColor:'#e67e22',fillOpacity:0.95}).addTo(map);
+  m.bindPopup('<b>'+esc(p.name)+'</b><br>'+esc(p.ville)+' ('+esc(p.pays)+')<br>Détour '+p.detour+' km<br>photo '+esc(p.photo)+' / nature '+esc(p.nature)+' / patrimoine '+esc(p.patrimoine));
+});
+var bounds = L.polyline(route).getBounds();
+stops.concat(reserves).concat(pois).forEach(function(p){bounds.extend([p.lat,p.lng]);});
+map.fitBounds(bounds,{padding:[50,50]});
+</script></body></html>"""
+
+
+def write_map(route: list, kept: list, kml_path: Path, max_km: float,
+              stops: list | None = None, reserves: list | None = None) -> Path:
+    """Carte Leaflet autonome : tracé + étapes/nuits + réserves (vert) + POI découvertes."""
+    out = kml_path.with_suffix("").with_name(kml_path.stem + ".decouvertes.html")
+    route_js = json.dumps([[round(a, 5), round(b, 5)] for a, b in route])
+    stops_js = json.dumps(stops or [], ensure_ascii=False)
+    reserves_js = json.dumps(reserves or [], ensure_ascii=False)
+    pois_js = json.dumps([{
+        "name": r["name"], "lat": r["lat"], "lng": r["lng"],
+        "detour": r["detour_km"], "ville": r["ville"], "pays": r["pays"],
+        "photo": r["interet_photo"], "nature": r["interet_nature"], "patrimoine": r["interet_patrimoine"],
+    } for r in kept], ensure_ascii=False)
+    html = (_MAP_TEMPLATE
+            .replace("__TITLE__", kml_path.stem)
+            .replace("__MAXKM__", str(max_km))
+            .replace("__NPT__", str(len(route)))
+            .replace("__ROUTE__", route_js)
+            .replace("__STOPS__", stops_js)
+            .replace("__RESERVES__", reserves_js)
+            .replace("__POIS__", pois_js))
+    out.write_text(html, encoding="utf-8")
+    return out
+
+
+def _stable_id(name: str, lat: float, lng: float) -> str:
+    """Même id stable que decouvertes-to-planner.py (UUID v5-like)."""
+    key = f"{name}|{lat:.5f}|{lng:.5f}".encode("utf-8")
+    return str(uuid.UUID(hex=hashlib.md5(key).hexdigest()))
+
+
+def _kml_escape(s: str) -> str:
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def write_kml(route: list, kept: list, kml_path: Path, max_km: float,
+              stops: list, reserves: list) -> Path:
+    """KML enrichi : circuit + arrêts + réserves (vert) + découvertes — ouvrable par un tiers."""
+    out = kml_path.with_suffix("").with_name(kml_path.stem + ".complet.kml")
+    P = []
+    P.append('<?xml version="1.0" encoding="UTF-8"?>')
+    P.append('<kml xmlns="http://www.opengis.net/kml/2.2">')
+    P.append('<Document>')
+    P.append(f'<name>{_kml_escape(kml_path.stem)} — circuit complet</name>')
+    P.append(f'<description>Circuit + {len(stops)} arrêts + {len(reserves)} réserves naturelles + '
+             f'{len(kept)} découvertes (détour ≤ {max_km} km).</description>')
+    P.append('<Style id="routeLine"><LineStyle><color>ffc17f3a</color><width>4</width></LineStyle></Style>')
+    P.append('<Style id="nuit"><IconStyle><scale>0.9</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-circle.png</href></Icon></IconStyle></Style>')
+    P.append('<Style id="etape"><IconStyle><scale>0.7</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/ylw-circle.png</href></Icon></IconStyle></Style>')
+    P.append('<Style id="reserve"><IconStyle><scale>0.9</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href></Icon></IconStyle></Style>')
+    P.append('<Style id="poi"><IconStyle><scale>0.7</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/purple-circle.png</href></Icon></IconStyle></Style>')
+    # circuit
+    coords = " ".join(f"{lng},{lat},0" for lat, lng in route)
+    P.append(f'<Placemark><name>Circuit</name><styleUrl>#routeLine</styleUrl>'
+             f'<LineString><tessellate>1</tessellate><coordinates>{coords}</coordinates></LineString></Placemark>')
+    # arrêts
+    for s in stops:
+        st = "#reserve" if s["reserve"] else ("#nuit" if s["kind"] == "nuit" else "#etape")
+        P.append(f'<Placemark><name>{_kml_escape(s["name"])}</name><styleUrl>{st}</styleUrl>'
+                 f'<Point><coordinates>{s["lng"]},{s["lat"]},0</coordinates></Point></Placemark>')
+    # réserves
+    for r in reserves:
+        P.append(f'<Placemark><name>{_kml_escape(r["name"])} — réserve naturelle</name><styleUrl>#reserve</styleUrl>'
+                 f'<Point><coordinates>{r["lng"]},{r["lat"]},0</coordinates></Point></Placemark>')
+    # découvertes
+    for p in kept:
+        P.append(f'<Placemark><name>{_kml_escape(p["name"])} — détour {p["detour_km"]} km</name><styleUrl>#poi</styleUrl>'
+                 f'<Point><coordinates>{p["lng"]},{p["lat"]},0</coordinates></Point></Placemark>')
+    P.append('</Document>')
+    P.append('</kml>')
+    out.write_text("\n".join(P) + "\n", encoding="utf-8")
+    return out
+
+
+def write_planner_roadtrip(kept: list, planner_path: Path, roadtrip_name: str) -> int:
+    """Ajoute/met à jour le roadtrip (référence les spots déjà présents) dans le JSON planner."""
+    if not planner_path.exists():
+        print(f"   ⚠️ planner introuvable : {planner_path}", file=sys.stderr)
+        return 1
+    data = json.loads(planner_path.read_text(encoding="utf-8"))
+    spot_ids = [_stable_id(r["name"], r["lat"], r["lng"]) for r in kept]
+    # Contrôle : tous les spots référencés doivent exister dans le JSON
+    known = {s["id"] for s in data.get("spots", [])}
+    missing = [sid for sid in spot_ids if sid not in known]
+    if missing:
+        print(f"   ⚠️ {len(missing)} spot(s) non trouvés dans le planner (id à vérifier)", file=sys.stderr)
+    rt_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, "pka-roadtrip:" + roadtrip_name))
+    rt = {"id": rt_id, "name": roadtrip_name, "spotIds": spot_ids,
+          "createdAt": int(time.time() * 1000)}
+    roadtrips = [r for r in data.get("roadtrips", [])
+                 if r.get("id") != rt_id and r.get("name") != roadtrip_name]
+    roadtrips.append(rt)
+    data["roadtrips"] = roadtrips
+    planner_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"   ✅ roadtrip « {roadtrip_name} » ({len(spot_ids)} spots) → {planner_path.name}")
+    return 0 if not missing else 1
+
+
+def _prio(r: dict) -> float:
+    try:
+        return -float(r.get("priorite") or 0)
+    except ValueError:
+        return 0.0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

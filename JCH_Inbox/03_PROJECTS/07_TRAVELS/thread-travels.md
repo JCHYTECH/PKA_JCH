@@ -66,6 +66,11 @@ workspace PKA.
 - [ ] **P2 · — · (Cigogne + Dobby)** Traiter 36 `skipped` (OCR échoué → vision forcée) + 9 `parked_routes` + 5 `rejected`
 - [ ] **P2 · — · (JC + Dobby)** Maquette boîte vélo pliant → marquer axes/boîtier/chainring → valider encoches
 - [ ] **P2 · — · (JC + Dobby)** Compléter l'inventaire matériel : colonnes `localisation` + `saison`, puis les 8 familles non techniques (éclairage, chauffage/clim, cuisine, couchage, camping, outillage, sport, divers)
+- [x] **P1 · — · (Dobby)** ✅ Enrichissement roadtrip ← Découvertes : `bin/pka-roadtrip-enrich` (détour routier ≤ 20 km via OSRM, dédoublonnage GPS fiche, exclusion GPS suspects). Premier run Moselle : 6 POI → `Moselle_v2_trajet.decouvertes.md` + `.geojson`.
+- [x] **P2 · — · (Dobby)** ✅ Fusion section Découvertes dans `moselle_v2.md` (## 13) + carte Leaflet `Moselle_v2_trajet.decouvertes.html` (tracé + 6 POI)
+- [x] **P2 · — · (Dobby)** ✅ GPS corrigés en base : Gengenbach → 48.4035,8.0153 ; Forêt-Noire → 48.5070,8.3720 (Nominatim/OSM)
+- [x] **P2 · second temps · (Dobby)** ✅ Roadtrip « Moselle_v2 — Découvertes ≤ 20 km » ajouté à `lupo-planner-import.json` (6 spots) ; `decouvertes-to-planner.py` préserve désormais les roadtrips ; planner régénéré (601 spots)
+- [x] **P1 · — · (Dobby)** ✅ Réserves Moselle sourcées : +5 Naturschutzgebiete (Trier/Cochem) + Haff Réimech → 30 réserves sur carte/fiche ; fiches `VALIDATED_PLACES/2026-12-07_*.md` ; PDF designé (14 p.) via `bin/pka-fiche-pdf`
 
 ## TTD — Done (session 2026-12-06)
 

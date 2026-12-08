@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Catalogue déclaratif des actions du harnais Dobby — source unique (décision A3). 8 actions en Phase 1 ; le catalogue est ouvert : on ajoute sans toucher au code.",
+  "description": "Catalogue déclaratif des actions du harnais Dobby — source unique (décision A3). 9 actions ; le catalogue est ouvert : on ajoute sans toucher au code.",
   "actions": [
     {
       "id": "inbox.route",
@@ -89,6 +89,19 @@
       "params": {
         "title": {"type": "string", "required": true},
         "content": {"type": "string", "required": true}
+      }
+    },
+    {
+      "id": "graph.query",
+      "label": "Interroger le graphe local (structure)",
+      "nature": "structurel",
+      "permission": "read",
+      "dry_run_default": false,
+      "runner": "bin/pka-graph-query",
+      "params": {
+        "cmd": {"type": "string", "enum": ["ask", "path", "explain", "structure", "status"], "required": true},
+        "args": {"type": "string", "default": ""},
+        "budget": {"type": "integer", "default": 2000}
       }
     }
   ]

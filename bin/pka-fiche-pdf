@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""pka-fiche-pdf — Fiche roadtrip (.md) → HTML designé (print) → PDF (weasyprint).
+
+Pipeline :
+  1. pandoc  .md → HTML (fidélité du contenu : sections, tableaux, listes)
+  2. remplace les emoji par des libellés typographiques (rendu PDF net)
+  3. enveloppe dans un gabarit print (page de garde, palette naturaliste, A4)
+  4. met en évidence la section « Découvertes » (détours optionnels)
+  5. weasyprint → PDF
+
+Usage :
+    bin/pka-fiche-pdf <fiche.md> [--map carte.png] [--title "…"] [--subtitle "…"] [--out fiche.pdf]
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+PKA_ROOT = Path(__file__).resolve().parents[1]
+
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+EMOJI_MAP = {
+    "🐕": "Chien", "✅": "Sûr", "⚠️": "À confirmer", "⚠": "À confirmer",
+    "🥐": "Petit-déj", "🥪": "Déj", "🍽️": "Dîner", "🍽": "Dîner",
+    "🦉": "", "🦩": "", "📍": "", "🚐": "", "🦚": "", "≈": "approx.",
+}
+EMOJI_RE = re.compile(
+    "[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F000-\U0001F02F\U0000FE00-\U0000FE0F]"
+)
+
+CSS = """
+@page { size: A4; margin: 15mm 15mm 16mm 15mm;
+  @bottom-center { content: counter(page) " / " counter(pages);
+    font: 8.5pt -apple-system, "Segoe UI", Roboto, sans-serif; color: #8a8a8a; } }
+* { box-sizing: border-box; }
+body { font: 10.6pt/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; color: #26302a; margin: 0; }
+h1, h2, h3 { font-weight: 600; color: #2f4a3e; line-height: 1.25; }
+h1 { font-size: 20pt; margin: 0 0 4pt; }
+h2 { font-size: 13.5pt; margin: 18pt 0 7pt; padding-bottom: 3pt;
+     border-bottom: 1.5pt solid #2f4a3e; }
+h2:first-of-type { margin-top: 0; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #1f2a44; }
+p { margin: 5pt 0; }
+ul, ol { margin: 4pt 0 6pt; padding-left: 16pt; }
+li { margin: 2.5pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 7pt 0; page-break-inside: avoid; }
+th, td { border: 0.5pt solid #c9d2cc; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+th { background: #eef2ef; color: #2f4a3e; font-weight: 600; }
+tr:nth-child(even) td { background: #f7f9f8; }
+blockquote { margin: 8pt 0; padding: 5pt 10pt; border-left: 3pt solid #b5651d;
+             background: #faf6f1; color: #4a4036; }
+blockquote p { margin: 2pt 0; }
+a { color: #2f4a3e; text-decoration: none; }
+strong { color: #1f2a44; }
+img { max-width: 100%; }
+
+.cover { padding-top: 60pt; text-align: left; page-break-after: always; }
+.cover .band { width: 100%; height: 6pt; background: #2f4a3e; margin-bottom: 26pt; }
+.cover .kicker { font-size: 10pt; letter-spacing: 2.5pt; text-transform: uppercase; color: #b5651d; margin-bottom: 10pt; }
+.cover h1 { font-size: 30pt; color: #1f2a44; line-height: 1.1; }
+.cover .subtitle { font-size: 13pt; color: #2f4a3e; margin: 12pt 0 0; line-height: 1.4; }
+.cover .meta { margin-top: 22pt; font-size: 11pt; color: #4a4036; }
+.cover .meta div { margin: 3pt 0; }
+.cover .badge { display: inline-block; margin-top: 20pt; padding: 5pt 12pt;
+  background: #f4e9dc; color: #b5651d; border: 1pt solid #d8b98a; border-radius: 3pt; font-weight: 600; }
+.cover .map { margin-top: 26pt; page-break-inside: avoid; }
+
+section.decouvertes { border: 1.2pt solid #b5651d; border-radius: 4pt;
+  background: #fdf8f1; padding: 10pt 12pt 6pt; margin: 16pt 0; }
+section.decouvertes h2 { border-bottom-color: #b5651d; color: #8a4a12; margin-top: 0; }
+section.decouvertes::before { content: "DÉTOUR OPTIONNEL — ne modifie pas le tracé";
+  display: block; font-size: 8.5pt; letter-spacing: 1.5pt; text-transform: uppercase;
+  color: #b5651d; font-weight: 700; margin-bottom: 6pt; }
+"""
+
+
+def _sh(cmd: list[str]) -> str:
+    r = subprocess.run(cmd, cwd=str(PKA_ROOT), capture_output=True, text=True)
+    if r.returncode != 0:
+        print(r.stderr, file=sys.stderr)
+    return r.stdout
+
+
+def emoji_to_text(html: str) -> str:
+    for k, v in EMOJI_MAP.items():
+        html = html.replace(k, v)
+    return EMOJI_RE.sub("", html)
+
+
+def chrome_pdf(html: Path, pdf: Path) -> bool:
+    """HTML → PDF via headless Chrome (weasyprint nécessite libgobject, absent ici)."""
+    if not Path(CHROME).exists():
+        return False
+    subprocess.run(
+        [CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+         "--print-to-pdf=" + str(pdf), "file://" + str(html.resolve())],
+        capture_output=True, text=True,
+    )
+    return pdf.exists()
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Fiche .md → HTML designé → PDF (weasyprint)")
+    ap.add_argument("fiche", type=Path)
+    ap.add_argument("--map", type=Path, default=None, help="image de carte à intégrer")
+    ap.add_argument("--title", default=None)
+    ap.add_argument("--subtitle", default=None)
+    ap.add_argument("--out", type=Path, default=None)
+    ns = ap.parse_args()
+
+    fiche = ns.fiche.resolve()
+    if not fiche.exists():
+        print(f"❌ fiche introuvable : {fiche}", file=sys.stderr)
+        return 2
+
+    title = ns.title or fiche.stem.replace("_", " ").title()
+    subtitle = ns.subtitle or ""
+    out = ns.out or fiche.with_suffix(".pdf")
+    html_out = out.with_suffix(".html")
+
+    # 1. pandoc md → HTML body
+    body = _sh(["pandoc", str(fiche), "-f", "gfm", "-t", "html"])
+    body = emoji_to_text(body)
+
+    # 2. encadrer la section « Découvertes » (de son <h2> jusqu'au <h2> suivant)
+    m = re.search(r'(<h2[^>]*>[^<]*Découvertes[^<]*</h2>)(.*?)(?=<h2|\Z)', body, re.S)
+    if m:
+        body = (body[:m.start()] + '<section class="decouvertes">'
+                + m.group(0) + "</section>" + body[m.end():])
+
+    map_html = ""
+    if ns.map and ns.map.exists():
+        map_html = f'<div class="map"><img src="{ns.map.name}" alt="carte"></div>'
+
+    doc = f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>{title}</title>
+<style>{CSS}</style></head><body>
+<div class="cover">
+  <div class="band"></div>
+  <div class="kicker">Roadtrip Lupo · fiche de voyage</div>
+  <h1>{title}</h1>
+  <p class="subtitle">{subtitle}</p>
+  <div class="meta">
+    <div>Départ <strong>13/12/2026</strong> · retour libre · <strong>hiver</strong></div>
+    <div>≈ 1 350 km en boucle · 8 nuits / 9 jours · JC seul + Dobby</div>
+  </div>
+  <div class="badge">Enrichi — Découvertes à ≤ 20 km du tracé</div>
+  {map_html}
+</div>
+{body}
+</body></html>"""
+
+    html_out.write_text(doc, encoding="utf-8")
+    print(f"✓ HTML → {html_out}")
+
+    # 3. PDF (Chrome headless ; repli weasyprint)
+    if not chrome_pdf(html_out, out):
+        _sh(["weasyprint", str(html_out), str(out)])
+    if out.exists():
+        print(f"✓ PDF  → {out} ({out.stat().st_size} octets)")
+    else:
+        print("❌ échec génération PDF", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
